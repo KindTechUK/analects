@@ -1,0 +1,139 @@
+{
+  "comment": "Slice 22: the graph as a log. Two agents stage work on a site; the county agent's lands, the press agent's waits. Then the whole graph is written out as bundles — one per changeset, the press agent's sealed with its rows still staged — and rebuilt into a new database, and the session carries on from the REBUILT graph. A late merge travels as a decisions bundle. The county's own record travels with its text; the company release and the local paper do not — they are quoted and hashed, and the audit says they are not held here rather than that they cannot be produced (D47c, D47d). Invented names (D29b).",
+  "today": "2026-09-23",
+  "write_policy": "confirm",
+  "documents": {
+    "news": "Kilbrae Compute develops the Alder campus in Loma County, Texas.",
+    "press": "LOMA COUNTY — The Alder campus will reach 240 MW, the county was told on Tuesday.",
+    "record": "Loma County Commissioners Court, minutes of 15 September 2026. Item 7: tax abatement agreement with Alder DC1, LLC for the Alder campus. Motion carried 4-1."
+  },
+  "ops": [
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "e",
+      "source": "https://kilbrae.example/news",
+      "type": "press_release",
+      "locator": "para. 1",
+      "document": "news",
+      "quote": "Kilbrae Compute develops the Alder campus in Loma County, Texas.",
+      "published_at": "2026-06-09"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "org",
+      "type": "organisation",
+      "from": "$e",
+      "fields": {"name": "Kilbrae Compute", "type": "company"},
+      "rejected_candidates": "none"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "alder",
+      "type": "data_center",
+      "from": "$e",
+      "fields": {"name": "Alder Campus", "country": "US", "region": "TX",
+                 "county": "Loma County", "status": "announced"},
+      "edges": {"developer": "$org"},
+      "rejected_candidates": "none"
+    },
+    {
+      "tool": "review",
+      "op": "merge",
+      "all": true,
+      "confirm": ["entity"],
+      "by": "user",
+      "why": "invented fixture site"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "minutes",
+      "who": "analyst/county",
+      "source": "https://loma-county.gov/commissioners/2026-09-15",
+      "type": "official_record",
+      "locator": "item 7",
+      "document": "record",
+      "quote": "Item 7: tax abatement agreement with Alder DC1, LLC for the Alder campus. Motion carried 4-1.",
+      "published_at": "2026-09-15"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "who": "analyst/county",
+      "entity": "$alder",
+      "property": "status",
+      "value": "permitted",
+      "from": "$minutes",
+      "valid_from": "2026-09-15"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "mw",
+      "who": "analyst/press",
+      "source": "https://loma-press.example/abatement",
+      "type": "reporting",
+      "locator": "para. 1",
+      "document": "press",
+      "quote": "The Alder campus will reach 240 MW, the county was told on Tuesday.",
+      "published_at": "2026-09-20"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "who": "analyst/press",
+      "entity": "$alder",
+      "property": "it_power_mw",
+      "value": "240",
+      "from": "$mw",
+      "kind": "projection"
+    },
+    {
+      "tool": "review",
+      "op": "merge",
+      "staged_by": "analyst/county",
+      "confirm": ["claim"],
+      "by": "user",
+      "why": "user: the county's own minutes"
+    },
+    {
+      "op": "roundtrip",
+      "comment": "THE LOG. Every changeset becomes a bundle; the press agent's is sealed with its claim still staged. Then a new database is built from the bundles alone, and everything below reads THAT one"
+    },
+    {
+      "tool": "review",
+      "op": "list",
+      "comment": "the rebuilt graph still holds the press agent's staged claim, owned and labelled as it was"
+    },
+    {
+      "tool": "review",
+      "op": "merge",
+      "staged_by": "analyst/press",
+      "by": "user",
+      "why": "user: the paper matches the county's figure"
+    },
+    {
+      "op": "roundtrip",
+      "comment": "a merge made after the press changeset was exported: it travels as a decisions bundle, and the second rebuild has it"
+    }
+  ],
+  "read": [
+    {
+      "op": "changesets",
+      "comment": "the setup, the county agent's and the press agent's changesets, all closed, read from the twice-rebuilt graph"
+    },
+    {
+      "op": "audit",
+      "comment": "THE OTHER PROOF. The county minutes travelled with their text and are re-checked here. The company release and the local paper did not: the audit says they were checked against a reading not shared, and how to re-check — not that the evidence cannot be produced"
+    },
+    {
+      "op": "trace",
+      "entity": "$alder",
+      "property": "it_power_mw",
+      "comment": "who staged it, who decided, and that its capture is not shared here"
+    }
+  ]
+}

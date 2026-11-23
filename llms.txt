@@ -1,0 +1,41 @@
+# Analects
+
+> An open research record: what you and your agents find about the world is kept per entity, in the source's own words, with every change on file. Every stored value cites a quoted, captured source. A person and their agents research entities (data centres, companies, permits, politicians), stage writes for review, and publish datasets and static sites. It runs as a CLI (`analects`) and an MCP server (`analects mcp`, tools: read, check, write, review).
+
+Every value cites an event (source, locator, verbatim quote checked against a saved copy of the page); nothing is overwritten; writes are staged and merged under a policy; a name is never treated as an identity. Code is Apache-2.0; datasets and sites are CC-BY-4.0.
+
+## Start here
+
+- [What Analects is](docs/index.md): the six rules, what it does, the data products built with it
+- [Install](docs/getting-started/install.md): `uv tool install`, the packs, optional extras
+- [Configure](docs/getting-started/configure.md): analects.yaml, where the graph lives, write policy, fetching, private terms
+- [Your first research run](docs/getting-started/first-research-run.md): check a page, ask the graph, corroborate, leave it better
+
+## For agents
+
+- [The Analects skill](skills/analects/SKILL.md): the research loop, the evidence rules, and every command — an agent's manual
+- [Research with an agent](docs/guides/research-with-an-agent.md): naming the agent, sweeps, refreshes, review
+- [Connect an MCP client](docs/guides/connect-mcp.md): Claude Code, Claude Desktop, claude.ai, other clients
+
+## Guides
+
+- [Import public sources](docs/guides/import-sources.md): planning portals and appeals, parliaments, Companies House, the grid queue, Epoch AI
+- [Publish a site](docs/guides/publish-a-site.md): a static public site for a scope
+- [Share a dataset](docs/guides/share-a-dataset.md): signed bundles in git, contributors, review
+- [Host a peer](docs/guides/host-a-peer.md): `analects serve`, GitHub sign-in, claude.ai
+- [Write a pack](docs/guides/write-a-pack.md): types, identity rules, expectations, channels
+
+## Reference
+
+- [CLI](docs/reference/cli.md): every command and option, generated from the CLI
+- [MCP tools](docs/reference/mcp.md): the four tools and their ops
+- [Packs](docs/reference/packs.md): the pack format
+- [Design](docs/reference/design.md): how Analects works now, section by section
+- [Decisions](docs/decisions/README.md): every decision record, and what replaced it
+
+## Optional
+
+- [Roadmap](docs/project/roadmap.md)
+- [Backlog](docs/project/backlog.md)
+- [History](docs/project/history.md)
+- [Contributing](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md): how changes are made

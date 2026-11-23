@@ -1,0 +1,52 @@
+{
+ "comment": "Slice 30: a research run that picks up where the last one stopped (D55). The graph writes one prompt for the scope; any researcher answers it with an ordinary cited report; the recorder reads the pages the report cites and records what they support, the searches that came up empty, the leads left over and what was learnt about a channel. The second prompt is built from what that left. Invented names and pages. A local-only channel and its candidate exist in this graph, and neither prompt carries them.",
+ "today": "2026-09-24",
+ "write_policy": "auto",
+ "fetch": "record",
+ "documents": {
+  "news": "Kilbrae Compute develops the Alder campus in Texas, the Birch campus in Missouri and the Cedar campus in Alberta. Kilbrae has five contracted campuses.",
+  "ledger": "LOMA — Work on the Alder campus has begun, a county official told the Loma Ledger."
+ },
+ "pages": {
+  "https://lomacounty.example/notices/alder": "sources/research-loop/loma-county-alder.html"
+ },
+ "ops": [
+  {"tool": "write", "op": "event", "as": "e", "source": "https://kilbrae.example/news", "type": "press_release", "locator": "para. 1", "document": "news", "quote": "Kilbrae Compute develops the Alder campus in Texas, the Birch campus in Missouri and the Cedar campus in Alberta.", "published_at": "2026-02-10"},
+  {"tool": "write", "op": "entity", "as": "org", "type": "organisation", "from": "$e", "fields": {"name": "Kilbrae Compute", "type": "company"}, "rejected_candidates": "none"},
+  {"tool": "write", "op": "entity", "as": "alder", "type": "data_center", "from": "$e", "fields": {"name": "Alder Campus", "country": "US", "region": "TX", "county": "Loma County", "status": "announced"}, "edges": {"developer": "$org"}, "rejected_candidates": "none"},
+  {"tool": "write", "op": "entity", "as": "birch", "type": "data_center", "from": "$e", "fields": {"name": "Birch Campus", "country": "US", "region": "MO", "county": "Ash County", "status": "announced"}, "edges": {"developer": "$org"}, "rejected_candidates": "$alder"},
+  {"tool": "write", "op": "entity", "as": "cedar", "type": "data_center", "from": "$e", "fields": {"name": "Cedar Campus", "country": "CA", "region": "AB", "status": "announced"}, "edges": {"developer": "$org"}, "rejected_candidates": "$alder,$birch"},
+  {"tool": "write", "op": "event", "as": "ledger", "source": "https://loma-ledger.example/alder", "type": "reporting", "locator": "para. 1", "document": "ledger", "quote": "Work on the Alder campus has begun", "published_at": "2026-08-01"},
+  {"tool": "write", "op": "claim", "entity": "$alder", "property": "status", "value": "construction", "from": "$ledger", "valid_from": "2026-07", "comment": "one local report: an unverified update, so the prompt asks for a second source"},
+  {"tool": "review", "op": "merge", "all": true, "confirm": ["entity"], "by": "user", "why": "invented fixture sites"},
+  {"tool": "write", "op": "scope_add", "name": "kilbrae-sites", "type": "data_center", "anchor": "$org", "anchor_edges": ["developer", "operator"], "criteria": "campuses Kilbrae develops or operates"},
+  {"tool": "write", "op": "channels_from_pack", "scope": "kilbrae-sites"},
+  {"tool": "write", "op": "channel_add", "scope": "kilbrae-sites", "name": "private-list", "channel_kind": "list", "local_only": true, "comment": "a list the user keeps to themselves"},
+  {"tool": "write", "op": "sweep_record", "scope": "kilbrae-sites", "results": {"checked": [{"channel": "private-list"}], "candidates": [{"name": "Quill Pad", "channel": "private-list"}]}, "comment": "a name only the private list gives: it stays open here, and never reaches a prompt"}
+ ],
+ "read": [
+  {"op": "sweep_brief", "set": "kilbrae-sites", "comment": "the first prompt: what we hold, Alder's unverified construction as the first thing to find, every channel never looked at, and how to answer. No private-list, no Quill Pad"}
+ ],
+ "then": [
+  {"tool": "write", "op": "sweep_record", "scope": "kilbrae-sites", "comment": "what the recorder made of the researcher's report: the county page it cites is fetched (fetch: record) and checked; the Ash County Courier refuses automated reads, so that citation becomes a search that could not be read; Cedar was searched and nothing was new; a lead the report did not follow; a trap about the Courier; and a channel the report found", "results": {
+    "researcher": "deep-research",
+    "report": "# Kilbrae sites, September 2026\n\nAlder: site work began on 20 July 2026 (Loma County engineer's report, https://lomacounty.example/notices/alder).\nBirch: the Ash County Courier says construction has started (https://ash-courier.example/birch), but the page would not load in full.\n\n## WHERE I LOOKED\n- Loma County notices: found the engineer's report.\n- Ash County Courier: blocked.\n- Alberta utilities commission: nothing new on Cedar.\n- Leads not followed: a Kilbrae SPV registered in Hollis County.",
+    "checked": [{"channel": "local-press", "note": "Loma Ledger and Loma County notices read in full; the Ash County Courier refuses automated reads"}],
+    "documents": [
+     {"url": "https://lomacounty.example/notices/alder", "source_type": "official_record", "published_at": "2026-08-04",
+      "mentions": [{"entity_text": "Alder Campus", "type": "data_center", "property": "status", "value": "construction", "valid_from": "2026-07-20", "locator": "Engineer's report, para. 1", "quote": "Crews began site work on the Alder campus on 20 July 2026"}]},
+     {"url": "https://ash-courier.example/birch", "source_type": "reporting",
+      "mentions": [{"entity_text": "Birch Campus", "type": "data_center", "property": "status", "value": "construction", "locator": "para. 1", "quote": "construction has started"}]}
+    ],
+    "outcomes": [{"entity": "$cedar", "property": "status", "outcome": "nothing_newer", "note": "Alberta Utilities Commission and Kilbrae's newsroom: nothing since February"}],
+    "leads": [{"text": "A Kilbrae SPV, Hollis DC1 LLC, registered in Hollis County in August; not followed", "url": "https://sos.example/hollis-dc1"}],
+    "lessons": [{"channel": "local-press", "kind": "trap", "text": "The Ash County Courier blocks automated reads; its print edition is on the county library's site"}],
+    "new_channels": [{"name": "utility-board", "kind": "register", "how": "the electric co-op board's monthly minutes, where load requests appear first"}]
+  }},
+  {"tool": "review", "op": "merge", "all": true, "by": "user", "why": "the run's evidence"}
+ ],
+ "read_after": [
+  {"op": "sweep_brief", "set": "kilbrae-sites", "comment": "the second prompt starts where the first stopped: Alder's construction now rests on two sources and is no longer a task; Cedar's status is held back as searched; Birch's blocked page is under ALREADY TRIED; the Hollis lead is carried; local-press shows the trap it taught and what the last run covered; the new channel is listed, never looked at"},
+  {"op": "brief", "entity": "Birch Campus", "comment": "and the entity's own brief says what was tried"}
+ ]
+}

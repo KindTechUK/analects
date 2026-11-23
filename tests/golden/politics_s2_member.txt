@@ -1,0 +1,73 @@
+warning: declared_by is an event with no --on date; it will be dated by its source, which may be later than it happened
+refused: relation — decision='maybe' is not allowed on cast. Allowed: aye, no, abstain, absent, teller, motion, amendment
+merged: 52 claims, 8 entities, 9 events
+
+Alex Morgan  [person]  <en_id>
+  name                  Alex Morgan  (0.85, 1 source)
+  aliases               Lord Morgan of Eastbridge
+  given_name            Alex  (0.85, 1 source)
+  surname               Morgan  (0.85, 1 source)
+  house                 lords
+  party                 Independent  (0.70, 1 source)  [stale: 1054d]
+                        ? rumoured: Labour (0.22, 1 source)
+  status                sitting  (0.85, 1 source)  [stale: 2261d]
+  whip_status           whip_suspended  (0.70, 1 source)  [stale: 1054d]
+  majority              4,211  [2019-12-12] (0.85, 1 source)
+  first_elected         2019-12-12  (0.85, 1 source)
+  parliament_member_id  9001  (0.85, 1 source)
+  relations:
+    cast       Energy Infrastructure Bill: second reading (decision=aye) — 2022-06-14
+    declared   Donation from Northwind Capital Ltd — 2022-03-20
+    made       data centres must pay their way on the grid — 2022-06-14
+
+Alex Morgan  [person]  <en_id>
+  name                  Alex Morgan  (0.85, 1 source)
+  aliases               Lord Morgan of Eastbridge
+  given_name            Alex  (0.85, 1 source)
+  surname               Morgan  (0.85, 1 source)
+  house                 commons  [may have ended by 2025-01-10]
+  party                 Labour  (0.85, 1 source)
+  constituency          Eastbridge  (0.85, 1 source)
+  status                sitting  (0.85, 1 source)
+  majority              4,211  [2019-12-12] (0.85, 1 source)
+  first_elected         2019-12-12  (0.85, 1 source)
+  parliament_member_id  9001  (0.85, 1 source)
+  relations:
+    member_of  Labour Party
+    holds      Parliamentary Under-Secretary of State for Energy
+    declared   Donation from Northwind Capital Ltd — 2022-03-20
+
+Donation from Northwind Capital Ltd  [interest]  <en_id>
+  summary        Donation from Northwind Capital Ltd  (0.85, 1 source)
+  category       donation  (0.85, 1 source)
+  value          GBP 25,000  (0.85, 1 source)
+  registered_at  2022-03-20  (0.85, 1 source)
+  received_at    2022-03-03  (0.85, 1 source)
+  donor_name     Northwind Capital Ltd  (0.85, 1 source)
+  relations:
+    declared_by  Alex Morgan — 2022-03-20
+    donor        Northwind Capital Ltd
+
+Energy Infrastructure Bill: second reading  [vote]  <en_id>
+  title        Energy Infrastructure Bill: second reading  (0.85, 1 source)
+  date         2022-06-14  (0.85, 1 source)
+  house        commons  (0.85, 1 source)
+  result       passed  (0.85, 1 source)
+  division_id  412  (0.85, 1 source)
+  relations:
+    ← person.cast  Alex Morgan (decision=aye) — 2022-06-14, Priya Shah (decision=no) — 2022-06-14
+
+Northwind Capital Ltd  [organisation]  <en_id>
+  name     Northwind Capital Ltd  (0.85, 1 source)
+  type     company  (0.85, 1 source)
+  country  GB  (0.85, 1 source)
+  relations:
+    ← interest.donor  Donation from Northwind Capital Ltd
+
+history party:
+2026-02-01  Labour  [rumoured]  valid 2026-02-01–…
+    politicstrade.test (reporting, w=0.225) para 3: “considering rejoining Labour, sources say”
+2023-05-01  Independent  valid 2023-05-01–…
+    labour.test (press_release, w=0.7) para 1: “The Labour whip was suspended from Alex Morgan on 1 May 2023”
+2019-12-12  Labour  valid 2019-12-12–2023-04-30
+    members-api.parliament.test (official_record, w=0.85) member 9001: “Alex Morgan, Member of Parliament for Eastbridge, Labour”

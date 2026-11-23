@@ -1,0 +1,31 @@
+{
+  "comment": "Slice 5, the politician pack. One real MP imported from a captured Members API response. Natalie Elphicke crossed the floor on 2024-05-08 and lost her seat at the 2024 dissolution; both are in the record, so both must be answerable by date rather than overwritten. Real people appear only through captured real sources (D29).",
+  "today": "2026-09-21",
+  "ops": [
+    {"tool": "write", "op": "import", "name": "parliament-member",
+     "path": "sources/members-api/4795.json", "published_at": "2026-09-18"}
+  ],
+  "read": [
+    {"op": "get", "entity": "Mrs Natalie Elphicke",
+     "comment": "today: a former member, so no current party or seat — and the engine says so rather than leaving 2024 standing"},
+    {"op": "history", "entity": "Mrs Natalie Elphicke", "property": "party",
+     "comment": "the defection: two adjoining ranges, not an edit"},
+    {"op": "get", "entity": "Mrs Natalie Elphicke", "as_of": "2022-01-01"},
+    {"op": "get", "entity": "Mrs Natalie Elphicke", "as_of": "2024-05-20"},
+    {"op": "brief", "entity": "Mrs Natalie Elphicke"}
+  ],
+  "then": [
+    {"tool": "write", "op": "import", "name": "parliament-member",
+     "path": "sources/members-api/4795.json", "published_at": "2026-09-18",
+     "comment": "again: unchanged, like the data-center import"},
+    {"tool": "write", "op": "import", "name": "parliament-member",
+     "path": "sources/members-api/1467.json", "published_at": "2026-09-18",
+     "comment": "a second member, a peer. Cameron sits in the Lords, so `house` differs and nothing collides with Elphicke."}
+  ],
+  "read_after": [
+    {"op": "get", "entity": "Lord Cameron of Chipping Norton"},
+    {"op": "find", "text": "Elphicke, Mrs Natalie", "type": "person",
+     "comment": "the API's list-form name was stored as an alias, so it resolves"},
+    {"op": "dupes", "type": "person"}
+  ]
+}

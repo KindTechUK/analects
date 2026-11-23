@@ -1,0 +1,26 @@
+[
+  {
+    "entity_text": "Ravenscraig",
+    "type": "data_center",
+    "property": "it_power_mw",
+    "value": "550",
+    "locator": "The project",
+    "quote": "We are proposing a 550MW sustainably designed data campus"
+  },
+  {
+    "entity_text": "Ravenscraig",
+    "type": "data_center",
+    "property": "status",
+    "value": "announced",
+    "locator": "The project",
+    "quote": "We are proposing a 550MW sustainably designed data campus"
+  },
+  {
+    "entity_text": "Ravenscraig",
+    "type": "data_center",
+    "property": "capex",
+    "value": "GBP 3.9bn",
+    "locator": "The project",
+    "quote": "a total investment of £3.9 billion"
+  }
+]

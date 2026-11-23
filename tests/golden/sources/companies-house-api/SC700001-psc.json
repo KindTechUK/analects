@@ -1,0 +1,37 @@
+{
+ "items": [
+  {
+   "kind": "corporate-entity-person-with-significant-control",
+   "name": "INVENTED FIRTH DC LTD",
+   "notified_on": "2024-03-01",
+   "natures_of_control": [
+    "ownership-of-shares-75-to-100-percent",
+    "voting-rights-75-to-100-percent",
+    "right-to-appoint-and-remove-directors"
+   ],
+   "address": {
+    "premises": "1",
+    "address_line_1": "Invented Street"
+   },
+   "identification": {
+    "legal_authority": "Companies Act 2006",
+    "legal_form": "Private Company Limited By Shares",
+    "place_registered": "Companies House",
+    "registration_number": "SC700000",
+    "country_registered": "Scotland"
+   },
+   "links": {
+    "self": "/x"
+   },
+   "etag": "e"
+  }
+ ],
+ "total_results": 1,
+ "active_count": 1,
+ "ceased_count": 0,
+ "items_per_page": 100,
+ "start_index": 0,
+ "links": {
+  "self": "/z"
+ }
+}

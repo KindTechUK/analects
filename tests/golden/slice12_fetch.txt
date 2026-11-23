@@ -1,0 +1,60 @@
+import epoch-data-centers: created 7  updated 52
+
+brief:
+OpenAI Stargate Abilene  [data_center]  <en_id>
+status: operational (since 2025-09-26)
+truth: (none yet — `analects truth <entity> --set "..."`)
+verify:
+  - 14 properties rest on epoch.ai alone and nothing corroborates them: name, country, address, region, locality, buildings, status, it_power_mw, grid_capacity_mw, compute_h100e, capex, owner, developer, served_by
+relations: owner Oracle · tenant OpenAI · developer Mortenson · served_by American Electric Power
+deferred:
+  - <df_id>  “Epoch cites 3 document(s) for this site that we have not read: Crusoe…”  (unread_source)
+
+check:
+  refused 1  corroborates 2
+  corroborates OpenAI Stargate Abilene locality=Abilene
+               locality is already Abilene; a second source helps
+  corroborates OpenAI Stargate Abilene developer=Mortenson
+               developer is already Mortenson; a second source helps
+  refused      OpenAI Stargate Abilene it_power_mw=1000
+               this quote is not in the document. Re-read it and copy the exact words, or drop the claim.
+  -> 4 op(s)
+
+--- later that week ---
+write --ops: 2 event, 1 claim, 1 relation
+merged: 2 claims, 2 events
+
+OpenAI Stargate Abilene  [data_center]  <en_id>
+  name              OpenAI Stargate Abilene  (0.40, 1 source)  [unverified]
+  country           US  (0.40, 1 source)  [unverified]
+  region            TX  (0.40, 1 source)  [unverified]
+  locality          Abilene  (0.79, 2 sources)
+  address           5502 Spinks Rd, Abilene, TX 79601  (0.40, 1 source)  [unverified]
+  status            operational  (0.40, 1 source)  [derived]  [unverified]
+                    > expected: operational (0.40, 1 source)
+  it_power_mw       421 MW  (0.40, 1 source)  [unverified]
+                    > expected: 843 MW (0.40, 1 source)
+  grid_capacity_mw  590 MW  (0.40, 1 source)  [unverified]
+                    > expected: 1,180 MW (0.40, 1 source)
+  compute_h100e     509,348 H100-eq  (0.40, 1 source)  [unverified]
+                    > expected: 1,018,696 H100-eq (0.40, 1 source)
+  capex             USD 15,948,322,000  (0.40, 1 source)  [unverified]
+                    > expected: USD 31,934,526,000 (0.40, 1 source)
+  buildings         4  (0.40, 1 source)  [unverified]
+                    > expected: 8 (0.40, 1 source)
+  relations:
+    owner      Oracle
+    tenant     OpenAI
+    developer  Mortenson
+    served_by  American Electric Power
+  verify: name, country, address, region, buildings, status, it_power_mw, grid_capacity_mw, compute_h100e, capex
+
+brief:
+OpenAI Stargate Abilene  [data_center]  <en_id>
+status: operational (since 2025-09-26)
+truth: (none yet — `analects truth <entity> --set "..."`)
+verify:
+  - 12 properties rest on epoch.ai alone and nothing corroborates them: name, country, address, region, buildings, status, it_power_mw, grid_capacity_mw, compute_h100e, capex, owner, served_by
+relations: owner Oracle · tenant OpenAI · developer Mortenson · served_by American Electric Power
+deferred:
+  - <df_id>  “Epoch cites 3 document(s) for this site that we have not read: Crusoe…”  (unread_source)

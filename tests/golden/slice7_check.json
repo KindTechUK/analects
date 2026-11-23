@@ -1,0 +1,66 @@
+{
+  "comment": "Slice 7. A document, a list of what an agent says it read, and the triage. The quote check runs first and refuses an invented sentence outright. Everything else is sorted by what it would do to the graph: a value we hold nothing for, a value that disagrees, a forecast that sits beside what we hold, a second source that corroborates, and a quote from this same document that would change nothing. Then the ops are staged and reviewed.",
+  "today": "2026-09-21",
+  "write_policy": "confirm",
+  "documents": {
+    "seed": "Epoch records the Abilene campus at 421 MW across four buildings, operated by Crusoe.",
+    "release": "Crusoe said the Abilene campus will reach 200 MW in 2026. It is under construction, and Crusoe operates it. A second phase is expected to bring the site to eight buildings."
+  },
+  "ops": [
+    {"tool": "write", "op": "event", "as": "seed", "source": "https://epoch.test/abilene",
+     "type": "aggregator", "locator": "row 1", "published_at": "2026-01-01",
+     "quote": "the Abilene campus at 421 MW across four buildings", "document": "seed"},
+    {"tool": "write", "op": "entity", "as": "org", "type": "organisation",
+     "from_event": "$seed", "rejected_candidates": "none",
+     "fields": {"name": "Crusoe", "type": "company"}},
+    {"tool": "write", "op": "entity", "as": "site", "type": "data_center",
+     "from_event": "$seed", "rejected_candidates": "none",
+     "edges": {"operator": "$org"},
+     "fields": {"name": "Abilene", "country": "US", "region": "TX",
+                "status": "construction", "it_power_mw": "421", "buildings": "4"}},
+    {"tool": "review", "op": "merge", "all": true, "confirm": ["entity"],
+     "comment": "a filled graph for the check to be checked against"}
+  ],
+  "read": [
+    {"op": "check", "as": "triage", "document": "release",
+     "source": "https://crusoe.test/abilene", "type": "press_release",
+     "published_at": "2026-02-01",
+     "mentions": [
+       {"entity_text": "Abilene", "type": "data_center", "property": "it_power_mw",
+        "value": "200", "locator": "¶1",
+        "quote": "the Abilene campus will reach 200 MW in 2026"},
+
+       {"entity_text": "Abilene", "type": "data_center", "property": "status",
+        "value": "construction", "locator": "¶2",
+        "quote": "It is under construction"},
+
+       {"entity_text": "Abilene", "type": "data_center", "property": "buildings",
+        "value": "8", "kind": "projection", "valid_from": "2026-06-01",
+        "locator": "¶3",
+        "quote": "expected to bring the site to eight buildings"},
+
+       {"entity_text": "Abilene", "type": "data_center", "edge": "operator",
+        "value": "Crusoe", "locator": "¶2", "quote": "Crusoe operates it"},
+
+       {"entity_text": "Abilene", "type": "data_center", "property": "grid_capacity_mw",
+        "value": "1.2 GW", "locator": "¶4",
+        "quote": "Crusoe confirmed a 1.2 GW grid interconnection"},
+
+       {"entity_text": "Abilene", "type": "data_center", "property": "cooling_type",
+        "value": "hyperbolic", "locator": "¶2",
+        "quote": "It is under construction"},
+
+       {"entity_text": "Abilene West", "type": "data_center", "property": "country",
+        "value": "US", "locator": "¶1",
+        "quote": "the Abilene campus will reach 200 MW in 2026"}
+     ]}
+  ],
+  "then": [
+    {"op": "staged_check", "from_check": "triage",
+     "comment": "stage what survived the triage"}
+  ],
+  "read_after": [
+    {"op": "review",
+     "comment": "the policy sorts it again: one disagreement for a person"}
+  ]
+}

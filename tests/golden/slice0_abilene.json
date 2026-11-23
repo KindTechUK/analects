@@ -1,0 +1,70 @@
+{
+  "name": "slice0_abilene",
+  "description": "Slice 0 demo: create a site from a press release with a checked quote, stage it, merge it, read it back. Also proves a hallucinated quote is refused and a repeated observation is reused.",
+  "documents": {
+    "crusoe_release": "Crusoe today announced that the Abilene, Texas data center campus has begun operations at its first two buildings. The site is designed for 1.2 GW of IT capacity across eight buildings when fully built out, at a total investment of $3.4bn. Crusoe is the operator of the campus.",
+    "trade_report": "Abilene's first phase came online this month, according to two people familiar with the schedule. The developer expects the remaining six buildings in H2 2027."
+  },
+  "ops": [
+    {"tool": "write", "op": "event", "as": "ev_release",
+     "source": "https://crusoe.ai/news/abilene?utm_source=newsletter",
+     "type": "press_release", "locator": "para 1",
+     "quote": "the Abilene, Texas data center campus has begun operations at its first two buildings",
+     "document": "crusoe_release", "published_at": "2026-03-10"},
+
+    {"tool": "write", "op": "entity", "as": "site", "type": "data_center",
+     "from": "$ev_release", "rejected_candidates": "none",
+     "fields": {"name": "Crusoe Abilene", "country": "US", "region": "TX",
+                "locality": "Abilene", "status": "operational"}},
+
+    {"tool": "write", "op": "event", "as": "ev_capacity",
+     "source": "https://crusoe.ai/news/abilene",
+     "type": "press_release", "locator": "para 1, sentence 2",
+     "quote": "designed for 1.2 GW of IT capacity across eight buildings",
+     "document": "crusoe_release", "published_at": "2026-03-10"},
+
+    {"tool": "write", "op": "claim", "entity": "$site", "property": "it_power_mw",
+     "value": "1200", "from": "$ev_capacity"},
+    {"tool": "write", "op": "claim", "entity": "$site", "property": "buildings",
+     "value": "8", "from": "$ev_capacity"},
+
+    {"tool": "write", "op": "event", "as": "ev_capex",
+     "source": "https://crusoe.ai/news/abilene",
+     "type": "press_release", "locator": "para 1, sentence 2",
+     "quote": "at a total investment of $3.4bn",
+     "document": "crusoe_release", "published_at": "2026-03-10"},
+    {"tool": "write", "op": "claim", "entity": "$site", "property": "capex",
+     "value": "$3.4bn", "from": "$ev_capex"},
+
+    {"comment": "an anonymous-sourced delivery date: kind=rumoured, and a projection",
+     "tool": "write", "op": "event", "as": "ev_rumour",
+     "source": "https://datacentertrade.test/abilene-phase-two",
+     "type": "reporting", "locator": "para 2",
+     "quote": "The developer expects the remaining six buildings in H2 2027",
+     "document": "trade_report", "published_at": "2026-03-14"},
+    {"tool": "write", "op": "claim", "entity": "$site", "property": "first_delivery",
+     "value": "2027-H2", "kind": "projection", "from": "$ev_rumour"},
+
+    {"comment": "hard rule 6: a quote that is not in the document is refused",
+     "tool": "write", "op": "event", "expect_error": "hard rule 6",
+     "source": "https://crusoe.ai/news/abilene", "type": "press_release",
+     "locator": "para 3", "quote": "the campus will reach 3 GW in 2027",
+     "document": "crusoe_release"},
+
+    {"comment": "the same observation twice reuses the event (D15)",
+     "tool": "write", "op": "event", "expect_reused": true,
+     "source": "https://www.crusoe.ai/news/abilene/",
+     "type": "press_release", "locator": "para 1",
+     "quote": "The Abilene, Texas data center campus has begun operations at its first two buildings",
+     "document": "crusoe_release"},
+
+    {"comment": "an enum value the pack does not allow is refused",
+     "tool": "write", "op": "claim", "entity": "$site", "property": "status",
+     "value": "live", "from": "$ev_release", "expect_error": "Allowed"},
+
+    {"tool": "review", "op": "merge", "all": true}
+  ],
+  "read": [
+    {"tool": "read", "op": "get", "entity": "$site"}
+  ]
+}

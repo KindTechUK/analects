@@ -1,0 +1,50 @@
+{
+ "comment": "Slice 30 on the politician pack: the same research loop over a party's MPs (D55). The first prompt asks for the one gap the record has (Cara Moss's seat) and lists the Parliament importers as the recorder's to run, not the researcher's to search. The recorder takes the report back: the local paper it cites is fetched and quoted, the party's own page for Ben Rook would not load, Ada Quill's party was checked and is unchanged, a by-election lead was seen and not followed, and the press channel learnt a trap. The second prompt starts from there. Invented people and pages only (D29b).",
+ "today": "2026-09-24",
+ "write_policy": "auto",
+ "fetch": "record",
+ "documents": {
+  "party": "The Harbour Party has three Members of Parliament: Ada Quill, MP for Quayside; Ben Rook, MP for Fenmouth; and Cara Moss. All three sit in the House of Commons."
+ },
+ "pages": {
+  "https://tidewater-gazette.example/moss-surgery": "sources/research-loop/tidewater-gazette-moss.html"
+ },
+ "ops": [
+  {"tool": "write", "op": "event", "as": "e", "source": "https://harbour.example/our-mps", "type": "management_statement", "locator": "para. 1", "document": "party", "quote": "The Harbour Party has three Members of Parliament: Ada Quill, MP for Quayside; Ben Rook, MP for Fenmouth; and Cara Moss.", "published_at": "2026-03-02"},
+  {"tool": "write", "op": "event", "as": "house", "source": "https://harbour.example/our-mps", "type": "management_statement", "locator": "para. 1", "document": "party", "quote": "All three sit in the House of Commons.", "published_at": "2026-03-02"},
+  {"tool": "write", "op": "entity", "as": "party", "type": "organisation", "from": "$e", "fields": {"name": "Harbour Party", "type": "political_party"}, "rejected_candidates": "none"},
+  {"tool": "write", "op": "entity", "as": "ada", "type": "person", "from": "$e", "fields": {"name": "Ada Quill", "given_name": "Ada", "surname": "Quill", "parliament_member_id": "990001", "constituency": "Quayside", "party": "Harbour Party", "status": "sitting"}, "edges": {"member_of": "$party"}, "rejected_candidates": "none"},
+  {"tool": "write", "op": "entity", "as": "ben", "type": "person", "from": "$e", "fields": {"name": "Ben Rook", "given_name": "Ben", "surname": "Rook", "parliament_member_id": "990002", "constituency": "Fenmouth", "party": "Harbour Party", "status": "sitting"}, "edges": {"member_of": "$party"}, "rejected_candidates": "none"},
+  {"tool": "write", "op": "entity", "as": "cara", "type": "person", "from": "$e", "fields": {"name": "Cara Moss", "given_name": "Cara", "surname": "Moss", "parliament_member_id": "990003", "party": "Harbour Party", "status": "sitting"}, "edges": {"member_of": "$party"}, "rejected_candidates": "none"},
+  {"tool": "write", "op": "claim", "entity": "$ada", "property": "house", "value": "commons", "from": "$house"},
+  {"tool": "write", "op": "claim", "entity": "$ben", "property": "house", "value": "commons", "from": "$house"},
+  {"tool": "write", "op": "claim", "entity": "$cara", "property": "house", "value": "commons", "from": "$house"},
+  {"tool": "review", "op": "merge", "all": true, "confirm": ["entity"], "by": "user", "why": "invented fixture people"},
+  {"tool": "write", "op": "scope_add", "name": "harbour-mps", "type": "person", "anchor": "$party", "anchor_edges": ["member_of"], "criteria": "sitting MPs who currently take the Harbour Party whip"},
+  {"tool": "write", "op": "channels_from_pack", "scope": "harbour-mps"}
+ ],
+ "read": [
+  {"op": "sweep_brief", "set": "harbour-mps", "limit": 4, "comment": "the first prompt: the three MPs held, Cara Moss's missing seat first, the importers marked as nothing to search, and the press channel with its playbook"}
+ ],
+ "then": [
+  {"tool": "write", "op": "sweep_record", "scope": "harbour-mps", "comment": "the recorder's reading of the report: one page fetched and quoted, one that would not load, one search with nothing newer, a lead and a trap", "results": {
+    "researcher": "deep-research",
+    "report": "# Harbour Party MPs\n\nCara Moss sits for Tidewater North (Tidewater Gazette, https://tidewater-gazette.example/moss-surgery).\nBen Rook: the party's profile page timed out.\n\n## WHERE I LOOKED\n- Tidewater Gazette: found Moss's seat.\n- harbour.example/mps/rook: could not load.\n- Parliament's members page for Ada Quill: party unchanged.\n- Not followed: the Fenmouth council by-election.",
+    "checked": [{"channel": "whip-and-by-elections", "note": "party name with defect, whip, resign and by-election: nothing since March; the party's own profile pages time out"}],
+    "documents": [
+     {"url": "https://tidewater-gazette.example/moss-surgery", "source_type": "reporting", "published_at": "2026-09-19",
+      "mentions": [{"entity_text": "Cara Moss", "type": "person", "property": "constituency", "value": "Tidewater North", "locator": "para. 1", "quote": "Cara Moss, the Harbour Party MP for Tidewater North"}]},
+     {"url": "https://harbour.example/mps/rook", "source_type": "management_statement",
+      "mentions": [{"entity_text": "Ben Rook", "type": "person", "property": "whip_status", "value": "with_whip", "locator": "profile", "quote": "Ben Rook takes the Harbour Party whip"}]}
+    ],
+    "outcomes": [{"entity": "$ada", "property": "party", "outcome": "nothing_newer", "note": "Parliament's member page: still Harbour Party"}],
+    "leads": [{"text": "A Harbour Party councillor is standing in the Fenmouth council by-election; not followed", "url": "https://fenmouth.example/elections"}],
+    "lessons": [{"channel": "whip-and-by-elections", "kind": "trap", "text": "The Harbour Party's profile pages time out for automated reads; the Commons library's list carries the same facts"}]
+  }},
+  {"tool": "review", "op": "merge", "all": true, "by": "user", "why": "the run's evidence"}
+ ],
+ "read_after": [
+  {"op": "sweep_brief", "set": "harbour-mps", "limit": 4, "comment": "the second prompt: Cara Moss's seat is held, not asked for; Ben Rook's page that would not load and Ada Quill's unchanged party are ALREADY TRIED; the by-election lead is carried; the press channel shows its trap and what the last run covered"},
+  {"op": "brief", "entity": "Ben Rook"}
+ ]
+}

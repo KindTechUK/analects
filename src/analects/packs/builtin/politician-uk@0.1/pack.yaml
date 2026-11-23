@@ -1,0 +1,325 @@
+pack: politician-uk
+version: 0.1
+license: CC-BY-4.0
+imports: [_shared@0.1]
+description: >
+  UK politicians — persons with temporal party/seat/position claims, votes,
+  declared interests, and statements. The person is the entity; party, seat and
+  office are valid_range claims, never edits. Loaded and fixture-tested from
+  slice 4 as the check that the pack format generalises beyond data centers;
+  used for real research in slice 8.
+  (Popolo export is parked — see docs/decisions, D25.)
+
+entities:
+  person:
+    extends: person_base
+    description: >
+      A natural person who holds or held elected or appointed political office in the
+      UK: an MP, a peer, an MSP or a councillor. Named because they hold office, and
+      only for what they do in it, quoted from the official record (D62).
+    identity:
+      external_ids: [parliament_member_id, wikidata_qid, twfy_person_id, electoral_commission_id,
+                     scottish_parliament_person_id, democracy_club_person_id]
+      name_fields: [name, aliases]
+      blocking: {all_of: [[surname]], any_of: [[constituency], [party]]}
+      # a councillor and an MSP of one name and party are two people until a
+      # source says otherwise: each register's own id vetoes, and so does the
+      # council a councillor sits on (D62)
+      discriminators: [parliament_member_id, scottish_parliament_person_id,
+                       democracy_club_person_id, given_name, council, constituency_at_date]
+      create_requires:
+        any_of:
+          - [external_id]          # a parliament's or Democracy Club's id in practice
+    normalisation:
+      filler: [mp, mr, mrs, ms, dr, sir, dame, lord, lady, baroness, rt, hon, the]
+      strip_fields: [constituency]
+      # UK names are given-name-first, so the resolver may split a two-word name
+      # to compare it. Never to store one: a peer's name is not two words, and a
+      # split is only ever made against a record thrown away after the comparison
+      # (D35, honouring D10 without reopening D31i).
+      name_order: given_first
+    stale_rules:
+      - {rule: status_dwell, property: status, status: candidate, days: 365}
+    # What every member should have, checked over a whole set by `kg gaps` (D48).
+    expectations:
+      - {rule: required_when, property: constituency, status: [sitting], where: "house=commons", severity: 2,
+         note: "every sitting Commons member holds a seat"}
+      - {rule: required_when, property: party, status: [sitting], severity: 2}
+      - {rule: required_when, property: seat_code, status: [sitting], where: "house=scottish_parliament", severity: 2,
+         note: "every sitting MSP holds a constituency or a regional seat"}
+      - {rule: required_when, property: ward, status: [sitting], where: "house=council", severity: 2,
+         note: "every councillor is elected for a ward"}
+      - {rule: required_when, property: surname, where: "house in [commons, lords, scottish_parliament]", severity: 1,
+         note: "a parliament's own record gives a member's surname; a council's does not (D66)"}
+      - {rule: status_freshness, days: {candidate: 90, sitting: 365, former: 3650}, severity: 1}
+      - {rule: status_dated, status: [sitting, former], severity: 1,
+         note: "when a member took or left their seat, not when a source mentioned it (D49d)"}
+    properties:
+      given_name:        {type: string, value_shape: point, temporal: static, description: "Derived from name when absent (method: given_name_from_name); discriminates same-surname relatives"}
+      surname:           {type: string, value_shape: point, temporal: static, description: "Derived from name when absent (method: surname_from_name). Expected of a member of a parliament; a councillor's record gives a display name only (D35, D66)"}
+      house:             {type: enum, values: [commons, lords, scottish_parliament, senedd, ni_assembly, london_assembly, council, none], value_shape: point, temporal: valid_range, multi: true, required: true, description: "every house a person sits in: a councillor elected to Holyrood holds both (D66); each ends with its seat"}
+      party:             {type: string, value_shape: point, temporal: valid_range, max_age: 365}
+      constituency:      {type: string, value_shape: point, temporal: valid_range, max_age: 365}
+      electoral_region:  {type: string, value_shape: point, temporal: valid_range, max_age: 365, description: "A Holyrood regional seat: the region a list MSP is elected for"}
+      council:           {type: string, value_shape: point, temporal: valid_range, description: "The council a councillor sits on"}
+      ward:              {type: string, value_shape: point, temporal: valid_range, description: "The ward a councillor is elected for"}
+      seat_code:         {type: string, value_shape: point, temporal: valid_range, multi: true, description: "The GSS code of each seat held — ward, constituency or region; one person can hold a ward and a Holyrood seat at once, and the code's prefix says which office it is. Names differ between sources ('Central Scot' and 'Central Scotland'); the code does not, so a site is joined to who represents it by this (D62)"}
+      scottish_parliament_person_id: {type: string, value_shape: point, temporal: static, description: "The Scottish Parliament's PersonID (data.parliament.scot)"}
+      democracy_club_person_id: {type: string, value_shape: point, temporal: static, description: "Democracy Club's candidate id: the one stable id a Scottish councillor has in open data"}
+      status:            {type: enum, values: [candidate, sitting, former, deceased], value_shape: point, temporal: valid_range, max_age: 365,
+                          value_phrases: {
+                            candidate: [candidate, standing for, selected to stand, prospective],
+                            sitting: [elected, MP for, Member of Parliament for, MSP for, sits for, returned as, won the seat, Councillor for],
+                            former: [former, formerly, stood down, standing down, lost the seat, lost their seat, retired, defeated, was the MP],
+                            deceased: [died, death, passed away, the late]}}
+      whip_status:       {type: enum, values: [with_whip, whip_suspended, independent], value_shape: point, temporal: valid_range, max_age: 180}
+      majority:          {type: integer, value_shape: point, temporal: period, description: "Winning majority at a given general election; period = election date"}
+      first_elected:     {type: date, value_shape: point, temporal: static}
+    edges:
+      member_of:         {to: organisation, evidence_policy: required, temporal: valid_range, multi: true, description: "Party or committee membership"}
+      holds:             {to: position, evidence_policy: required, temporal: valid_range, multi: true}
+      # a council committee divides between a motion and an amendment, not yes
+      # and no: which one a member voted for is what the minute records (D62)
+      cast:              {to: vote, evidence_policy: required, temporal: event, multi: true, attributes: {decision: [aye, "no", abstain, absent, teller, motion, amendment]}}
+      appears_in:        {to: organisation, evidence_policy: inferable, temporal: valid_range, description: "Companies House officer or PSC role inferred from filings"}
+      declared:          {inverse_of: interest.declared_by}
+      made:              {inverse_of: statement.made_by}
+    # Where members' records change (D45c). Each is an importer, so a sweep of a
+    # party or a committee is a rerun per member, dated, rather than a search.
+    discovery:
+      - name: members-api
+        kind: importer
+        how: "kg import parliament-member for each member of {anchor}: party, constituency, posts"
+        role: evidence
+        cadence_days: 30
+        playbook: |
+          https://members-api.parliament.uk/api/Members/<id> is the record of record for a
+          sitting member: name, party affiliations with dates, constituency, posts. Import
+          one file per member; the importer stores party changes as dated history rather
+          than overwriting, so a defection shows as a period.
+        traps:
+          - "committeeMemberships mixes select committees with public bill committees; both land as organisations named as the API names them."
+          - "A member who has left the party still holds the old affiliation with an end date: membership 'now' is the current one only."
+        evidence: "The API response is an `official_record`: the importer quotes the record itself."
+      - name: register-of-interests
+        kind: importer
+        how: "kg import parliament-interests for each member — published fortnightly"
+        role: evidence
+        cadence_days: 14
+        playbook: |
+          https://interests-api.parliament.uk/api/v1/Interests?MemberId=<id> carries
+          declared interests with dates and values. It is republished fortnightly, so a
+          sweep on a shorter cadence finds nothing new.
+        traps:
+          - "A donation's declaration date is not the date it was received; both matter and the API gives both."
+          - "Donor companies are named with a company number: resolve them against Companies House rather than by name."
+        evidence: "`official_record`."
+      - name: divisions
+        kind: importer
+        how: "kg import parliament-votes for divisions since the last sweep"
+        role: evidence
+        cadence_days: 7
+        playbook: |
+          Commons Votes publishes each division with every member's aye/no. Import the
+          divisions since the last sweep; each vote is an event dated to the division, not
+          to the day it was read.
+        traps:
+          - "A member absent from both lists is not a recorded abstention: store nothing rather than 'absent'."
+        evidence: "`official_record`."
+      - name: hansard
+        kind: importer
+        how: "kg import hansard for each member's spoken contributions since the last sweep"
+        role: evidence
+        cadence_days: 14
+        playbook: |
+          Hansard's contribution feed carries what a member said, with the debate and the
+          date. Only spoken contributions are imported.
+        traps:
+          - "Contributions made from the Chair are procedure, not the member's view: they are skipped, and the skip is reported."
+          - "Written statements, written answers and corrections are separate arrays and are not imported."
+        evidence: "`official_record`, quoted verbatim from the contribution."
+      - name: whip-and-by-elections
+        kind: press
+        how: "news of by-elections, defections, suspensions and whip changes affecting {anchor}"
+        cadence_days: 7
+        needs_anchor: true
+        playbook: |
+          Membership changes faster than the APIs republish: a defection, a suspended whip
+          or a by-election result moves a member in or out of the party days before the
+          record catches up. Search the party's name with 'defect', 'whip', 'resign',
+          'by-election', and check the Commons library's by-election list.
+          Return each change as a document with the sentences that state it, so it is
+          checked and dated like any other evidence.
+        traps:
+          - "Reporting says 'has the whip suspended' where the record still shows the party: store the whip status, do not rewrite the party."
+          - "A new MP is not in the Members API until the return is made: record the source, not the absence."
+        evidence: "`reporting`, until the Members API catches up and corroborates it."
+
+  position:
+    description: "A named office: minister, shadow minister, committee chair, whip, PPS."
+    identity:
+      external_ids: [parliament_post_id]
+      name_fields: [title]
+      blocking: {any_of: [[body]]}
+      discriminators: [parliament_post_id, body]
+      create_requires:
+        any_of:
+          - [external_id]
+          - [prop: title, prop: body]
+    properties:
+      parliament_post_id: {type: string, value_shape: point, temporal: static, description: "The Members API's own id for the post. Two offices in one department read as near-duplicates by name — 'Minister of State (DESNZ)' against 'Parliamentary Under-Secretary of State (DESNZ)' — and only the source's id tells them apart (D38c)."}
+      title:             {type: string, value_shape: point, temporal: static, required: true}
+      body:              {type: string, value_shape: point, temporal: static, required: true, description: "Department, committee, or party"}
+      rank:              {type: enum, values: [cabinet, minister_of_state, parliamentary_under_secretary, shadow, chair, whip, pps, other], value_shape: point, temporal: static}
+    edges:
+      within:            {to: organisation, evidence_policy: inferable, temporal: static}
+
+  vote:
+    description: >
+      One division. Division id is the identity. Divisions are imported per person
+      or per topic, never wholesale, and one division import emits ONE event that
+      every cast claim from it cites (docs/decisions, D25a).
+    identity:
+      external_ids: [division_id, twfy_division_id, holyrood_motion_reference]
+      name_fields: [title]
+      blocking: {any_of: [[date]]}
+      discriminators: [division_id, holyrood_motion_reference, date, house]
+      create_requires:
+        any_of:
+          - [external_id]
+          - [prop: title, prop: date, prop: house]
+    properties:
+      title:             {type: string, value_shape: point, temporal: static, required: true}
+      date:              {type: date, value_shape: point, temporal: static, required: true}
+      house:             {type: enum, values: [commons, lords, scottish_parliament, council], value_shape: point, temporal: static, required: true}
+      result:            {type: enum, values: [passed, rejected, motion_carried, amendment_carried, agreed], value_shape: point, temporal: static,
+                          description: "passed or rejected for a division of the House; a committee's motion or amendment carried on a vote, or agreed without one"}
+      ayes:              {type: integer, value_shape: point, temporal: static}
+      noes:              {type: integer, value_shape: point, temporal: static}
+      topic:             {type: string, value_shape: point, temporal: static, multi: true}
+      holyrood_motion_reference: {type: string, value_shape: point, temporal: static, description: "The motion or amendment divided on, as Holyrood numbers it (S7M-01177.3)"}
+      motion:            {type: string, value_shape: point, temporal: static, description: "What was voted on, in the record's own words. A vote 'for the motion' is for these words and no others: an amendment may already have replaced them"}
+      amendment:         {type: string, value_shape: point, temporal: static}
+      item:              {type: string, value_shape: point, temporal: static, description: "A committee's agenda item"}
+      for_motion:        {type: integer, value_shape: point, temporal: static}
+      for_amendment:     {type: integer, value_shape: point, temporal: static}
+    edges:
+      held_by:           {to: organisation, evidence_policy: required, temporal: static, description: "The committee or parliament that divided"}
+    # NOTE: the former on_bill -> organisation placeholder is removed. A bill type
+    # is added when a research task needs one; until then the bill is in `title`.
+
+  interest:
+    description: One line in the Register of Members' Financial Interests or the Lords register.
+    identity:
+      external_ids: [register_entry_id]
+      name_fields: [summary]
+      blocking: {any_of: [[category, registered_at]]}
+      discriminators: [register_entry_id, registered_at]
+      create_requires:
+        any_of:
+          - [external_id]
+          - [edge: declared_by, prop: category, prop: registered_at]
+    properties:
+      summary:           {type: string, value_shape: point, temporal: static, required: true}
+      category:          {type: enum, values: [employment, donation, gift, overseas_visit, land_property, shareholding, family_employed, family_lobbying, miscellaneous], value_shape: point, temporal: static, required: true}
+      value:             {type: money, value_shape: point_with_range, temporal: static}
+      registered_at:     {type: date, value_shape: point, temporal: static, required: true}
+      received_at:       {type: date, value_shape: point, temporal: static}
+      arose_at:          {type: date, value_shape: point, temporal: static, description: "When the interest began — the register's own 'arose on' or start date"}
+      ended_at:          {type: date, value_shape: point, temporal: static, description: "When the register says it ended; absent means it is still current"}
+      donor_name:        {type: string, value_shape: point, temporal: static}
+      payer_name:        {type: string, value_shape: point, temporal: static, description: "Who paid, for an employment entry — a payer is not a donor"}
+    edges:
+      declared_by:       {to: person, evidence_policy: required, temporal: event}           # canonical
+      donor:             {to: organisation, evidence_policy: inferable, temporal: static, description: "Resolved from donor_name when a Companies House or Wikidata match exists"}
+      part_of:           {to: interest, evidence_policy: required, temporal: static, description: "A payment entry under the employment it was paid for; the register's parentInterestId"}
+
+  statement:
+    description: A quoted statement in Hansard, a committee, a written question, or on the record in media.
+    identity:
+      external_ids: [hansard_id, twfy_gid, holyrood_reference]
+      name_fields: [quote]
+      blocking: {any_of: [[date]]}
+      discriminators: [hansard_id, holyrood_reference, in_answer_to, date]
+      create_requires:
+        any_of:
+          - [external_id]
+          - [edge: made_by, prop: date, prop: quote]
+          - [edge: answers, prop: date, prop: quote]
+    properties:
+      holyrood_reference: {type: string, value_shape: point, temporal: static, description: "A Holyrood question or motion's reference (S7W-01147, S7M-00419); its answer is a statement of its own that `answers` it"}
+      in_answer_to:      {type: string, value_shape: point, temporal: static, description: "An answer's question, by its reference: government answers repeat themselves, and two answers to two questions are never one statement"}
+      date:              {type: date, value_shape: point, temporal: static, required: true}
+      venue:             {type: enum, values: [commons, lords, committee, written_question, media, social, holyrood_question, holyrood_answer, holyrood_motion, council_committee], value_shape: point, temporal: static, required: true}
+      topic:             {type: string, value_shape: point, temporal: static, multi: true}
+      quote:             {type: string, value_shape: point, temporal: static, required: true}
+    edges:
+      made_by:           {to: person, evidence_policy: required, temporal: event}           # canonical
+      mentions:          {to: organisation, evidence_policy: inferable, temporal: static, multi: true}
+      answers:           {to: statement, evidence_policy: required, temporal: static, description: "A minister's answer to a written or oral question"}
+
+resolution_notes: |
+  - Layer 1 should resolve nearly every person: the Parliament Members API and TheyWorkForYou both expose ids.
+  - Peers change names on ennoblement; store the pre-peerage name as an alias.
+  - Party changes (defections, whip suspensions) are new valid_range claims, never edits.
+  - A donor named only as a person (not an organisation) stays as donor_name text; do not create person entities for donors.
+  - Surname must match exactly after normalisation for a fuzzy proposal; misspelled surnames must come
+    through aliases. This is deliberate — it is what keeps unrelated same-block people apart.
+
+# Named questions over what we believe (D50b): read-only SQL over the
+# current-values table and its per-type view, v_person. `kg query run <name>`.
+queries:
+  - name: members_by_party
+    description: sitting members per party
+    sql: |
+      SELECT party, COUNT(*) AS sitting FROM v_person
+      WHERE status = 'sitting' GROUP BY party ORDER BY sitting DESC, party
+  - name: division_votes
+    description: every member's recorded vote in each division held, with what was voted on
+    sql: |
+      SELECT v.date, v.house,
+             COALESCE(v.holyrood_motion_reference, v.division_id, 'item ' || v.item) AS reference,
+             v.title, v.result, p.name, p.party,
+             COALESCE(p.constituency, p.electoral_region, p.ward) AS seat,
+             json_extract(c.value, '$.attributes.decision') AS decision
+      FROM claims c JOIN v_vote v ON v.id = json_extract(c.value, '$.value')
+      JOIN v_person p ON p.id = c.entity_id
+      WHERE c.property = 'cast' AND c.status = 'merged' AND c.retracted = 0
+      ORDER BY v.date DESC, reference, decision, p.name
+  - name: seatless_commons
+    description: sitting Commons members with no constituency recorded
+    sql: |
+      SELECT id, name, party FROM v_person
+      WHERE status = 'sitting' AND ('; ' || house || '; ') LIKE '%; commons; %'
+        AND constituency IS NULL
+      ORDER BY name
+
+fixtures:
+  - a: {name: "Keir Starmer", surname: Starmer, given_name: Keir, parliament_member_id: "4514", constituency: "Holborn and St Pancras"}
+    b: {name: "Keir Starmer (Holborn and St Pancras)", surname: Starmer}
+    expect: match
+    layer: alias
+    why: constituency suffix normalised away, surname and given name agree
+
+  - a: {name: "David Davis", surname: Davis, given_name: David, constituency: "Goole and Pocklington"}
+    b: {name: "David Davies", surname: Davies, given_name: David}
+    expect: no_match
+    why: different surnames; the surname block is exact, so these never even compare
+         (b carries no constituency, so no discriminator can decide it instead)
+
+  - a: {name: "Natalie Elphicke", surname: Elphicke, given_name: Natalie, constituency: Dover, parliament_member_id: "4795"}
+    b: {name: "Charlie Elphicke", surname: Elphicke, given_name: Charlie, constituency: Dover, parliament_member_id: "3971"}
+    expect: no_match
+    why: REAL (Parliament Members API) — consecutive MPs for Dover with one surname; same
+         block, but the member id and the given name both veto
+
+  - a: {name: "David Cameron", surname: Cameron, given_name: David, wikidata_qid: Q192}
+    b: {name: "Lord Cameron", surname: Cameron, wikidata_qid: Q192}
+    expect: match
+    layer: external_id
+    why: peerage alias resolved by shared wikidata_qid, before any name comparison
+
+  - a: {name: "Angela Eagle", surname: Eagle, given_name: Angela, party: Labour, constituency: "Wallasey"}
+    b: {name: "Maria Eagle", surname: Eagle, given_name: Maria, party: Labour, constituency: "Liverpool Garston"}
+    expect: no_match
+    why: same surname and party block, but the given_name discriminator vetoes (siblings)

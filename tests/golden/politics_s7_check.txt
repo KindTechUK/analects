@@ -1,0 +1,40 @@
+import parliament-member: created 8  updated 4
+
+check:
+  refused 1  missing 1  unchanged 3
+  unchanged    Mrs Natalie Elphicke party=Labour
+               party is already Labour as of 2024-05-08, from this same publisher
+  unchanged    Mrs Natalie Elphicke constituency=Dover
+               constituency is already Dover as of 2019-12-12, from this same publisher
+  missing      Mrs Natalie Elphicke first_elected=2019-12-12
+               we hold no first_elected for this entity
+  refused      Mrs Natalie Elphicke party=Reform UK
+               this quote is not in the document. Re-read it and copy the exact words, or drop the claim.
+  unchanged    Natalie Elphicke MP house=commons
+               house already includes commons, from this same publisher
+  -> 2 op(s)
+
+--- later that week ---
+write --ops: 1 event, 1 claim
+
+review:
+<cs_id>  analyst (human)  (1 events, 1 claims)  — all clear
+  Mrs Natalie Elphicke  [person]
+      1 event(s) from members-api.parliament.uk  — every quote checked
+      1 claim(s) across 1 property: first_elected
+
+nothing needs you. `analects merge --all` applies it.
+
+Mrs Natalie Elphicke  [person]  <en_id>
+  name                  Mrs Natalie Elphicke  (0.85, 1 source)
+  aliases               Elphicke, Mrs Natalie
+  given_name            Natalie  (0.85, 1 source)
+  surname               Elphicke  (0.85, 1 source)
+  house                 commons
+  party                 Labour  (0.85, 1 source)
+  constituency          Dover  (0.85, 1 source)
+  status                sitting  (0.85, 1 source)
+  parliament_member_id  4795  (0.85, 1 source)
+  relations:
+    member_of  Standing Orders Committee (Commons)
+  pending: 1 staged claim(s) — `analects review` to see them

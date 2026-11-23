@@ -1,0 +1,65 @@
+{
+  "comment": "Slice 28: a hosted peer. Ann (a maintainer) and Ben (a researcher) sign in to it with GitHub; the dataset lists them, and the peer. Signed in, each is who they are: Ben cannot act as Ann, and no call may name a file on the host. Ben's agent claims a channel through the peer and Ann's is refused until he is done. Ben proposes a status; Ann decides it in the queue. Ben may not publish; the peer publishes each person's work as their own bundles, signed by the peer for them, and CI accepts them (D51, D51b, D51c, D51d). Invented people and sites (D29b).",
+  "today": "2026-09-25",
+  "as": "ann",
+  "write_policy": "auto",
+  "documents": {
+    "news": "Kilbrae Compute is building the Alder campus in Loma County, Texas.",
+    "local": "Construction began on the Alder campus on 3 March 2025, the county said."
+  },
+  "ops": [
+    {"op": "contributors", "people": {"ann": "maintainer", "ben": "researcher"},
+     "agents": {"ann/claude": ["*"], "ben/claude": ["*"], "ben/scout": ["*"]},
+     "probation_rows": 0},
+    {"op": "peer", "name": "kg-host", "github": {"ann": "ann-gh", "ben": "ben-gh"}},
+
+    {"tool": "read", "op": "whoami", "signed_in": "ann"},
+    {"tool": "read", "op": "whoami", "signed_in": "ben", "who": "ann",
+     "expect_error": "signed in as ben", "comment": "Ben cannot act as Ann"},
+    {"tool": "read", "op": "whoami", "signed_in": "ben", "who": "/scout"},
+    {"tool": "read", "op": "sql", "signed_in": "ben", "text": "SELECT 1", "db": "/tmp/elsewhere.db",
+     "expect_error": "keeps its own files", "comment": "no call names a file on the host"},
+    {"tool": "write", "op": "pull", "signed_in": "ben", "expect_error": "maintainers only"},
+
+    {"tool": "write", "op": "event", "as": "e", "signed_in": "ann",
+     "source": "https://kilbrae.example/news/alder", "type": "press_release",
+     "locator": "para. 1", "document": "news",
+     "quote": "Kilbrae Compute is building the Alder campus in Loma County, Texas.",
+     "published_at": "2026-03-01"},
+    {"tool": "write", "op": "entity", "as": "alder", "signed_in": "ann", "type": "data_center",
+     "from": "$e", "fields": {"name": "Alder Campus", "country": "US", "region": "TX",
+                              "county": "Loma County", "status": "construction"},
+     "rejected_candidates": "none"},
+    {"tool": "review", "op": "merge", "signed_in": "ann", "all": true, "confirm": ["entity"],
+     "by": "user", "why": "user: the site from the release"},
+    {"tool": "write", "op": "scope_add", "signed_in": "ann", "name": "tx", "type": "data_center",
+     "where": ["region=TX"], "criteria": "Texas campuses"},
+    {"tool": "write", "op": "channel_add", "signed_in": "ann", "scope": "tx", "name": "county-records",
+     "channel_kind": "register", "how": "county commissioners' minutes"},
+
+    {"tool": "write", "op": "sweep_claim", "signed_in": "ben", "scope": "tx",
+     "channel": "county-records", "researcher": "scout",
+     "comment": "held by the peer, so it is held for everyone"},
+    {"tool": "write", "op": "sweep_claim", "signed_in": "ann", "scope": "tx",
+     "channel": "county-records", "researcher": "scout", "expect_error": "being swept by ben/scout"},
+
+    {"tool": "write", "op": "event", "as": "loc", "signed_in": "ben", "who": "/scout",
+     "source": "https://loma-county.example/minutes", "type": "official_record",
+     "locator": "item 4", "document": "local",
+     "quote": "Construction began on the Alder campus on 3 March 2025, the county said.",
+     "published_at": "2026-09-20"},
+    {"tool": "write", "op": "claim", "signed_in": "ben", "who": "/scout", "entity": "$alder",
+     "property": "status", "value": "construction", "valid_from": "2025-03-03", "from": "$loc"},
+    {"tool": "review", "op": "queue", "signed_in": "ann", "lines": 4,
+     "comment": "Ann reads Ben's proposal in the queue"},
+    {"tool": "review", "op": "decide", "signed_in": "ann", "action": "accept",
+     "support": ["supported"], "by": "user", "why": "user: the county dates it"},
+
+    {"tool": "write", "op": "publish", "signed_in": "ben", "expect_error": "maintainers only"},
+    {"op": "peer_publish", "comment": "each person's work in bundles of their own, signed by the peer for them"}
+  ],
+  "read": [
+    {"op": "brief", "entity": "$alder"},
+    {"op": "changesets"}
+  ]
+}

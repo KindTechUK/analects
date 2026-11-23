@@ -1,0 +1,172 @@
+refused: event — quote not found in the source text (hard rule 6). Re-read the source and copy the exact words, or `analects defer --reason unsourced`.
+merged: 36 claims, 5 entities, 18 events
+
+Natalie Elphicke  [person]  <en_id>
+  name                  Natalie Elphicke  (0.85, 1 source)
+  given_name            Natalie  (0.85, 1 source)
+  surname               Elphicke  (0.85, 1 source)
+  status                former  (0.85, 1 source)
+  parliament_member_id  4795  (0.85, 1 source)
+  relations:
+    cast  High Speed Rail (Crewe - Manchester) Bill: Instruction (No. 3) (decision=aye) — 2024-05-21
+
+Natalie Elphicke  [person]  <en_id>
+  name                  Natalie Elphicke  (0.85, 1 source)
+  given_name            Natalie  (0.85, 1 source)
+  surname               Elphicke  (0.85, 1 source)
+  house                 commons
+  party                 Labour  (0.85, 1 source)
+  constituency          Dover  (0.85, 1 source)
+  status                sitting  (0.85, 1 source)
+  parliament_member_id  4795  (0.85, 1 source)
+
+Natalie Elphicke  [person]  <en_id>
+  name                  Natalie Elphicke  (0.85, 1 source)
+  given_name            Natalie  (0.85, 1 source)
+  surname               Elphicke  (0.85, 1 source)
+  house                 commons
+  party                 Conservative  (0.85, 1 source)
+  constituency          Dover  (0.85, 1 source)
+  status                sitting  (0.85, 1 source)
+  parliament_member_id  4795  (0.85, 1 source)
+
+history party:
+2024-05-08  Labour  valid 2024-05-08–2024-05-30
+    members-api.parliament.uk (official_record, w=0.85) $.value.partyAffiliations[Labour]: “"name":"Labour","id":15,"startDate":"2024-05-08T00:00:00","…”
+2019-12-12  Conservative  valid 2019-12-12–2024-05-08
+    members-api.parliament.uk (official_record, w=0.85) $.value.partyAffiliations[Conservative]: “"name":"Conservative","id":4,"startDate":"2019-12-12T00:00:…”
+
+High Speed Rail (Crewe - Manchester) Bill: Instruction (No. 3)  [vote]  <en_id>
+  title        High Speed Rail (Crewe - Manchester) Bill: Instruction (No. 3)  (0.85, 1 source)
+  date         2024-05-21  (0.85, 1 source)
+  house        commons  (0.85, 1 source)
+  ayes         323  (0.85, 1 source)
+  noes         7  (0.85, 1 source)
+  division_id  1820  (0.85, 1 source)
+  relations:
+    ← person.cast  Natalie Elphicke (decision=aye) — 2024-05-21
+
+David Cameron  [person]  <en_id>
+  name                  David Cameron  (0.85, 1 source)
+  aliases               Lord Cameron of Chipping Norton
+  given_name            David  (0.85, 1 source)
+  surname               Cameron  (0.85, 1 source)
+  house                 lords
+  party                 Conservative  (0.85, 1 source)
+  status                sitting  (0.85, 1 source)
+  parliament_member_id  1467  (0.85, 1 source)
+
+David Cameron  [person]  <en_id>
+  name                  David Cameron  (0.85, 1 source)
+  aliases               Lord Cameron of Chipping Norton
+  given_name            David  (0.85, 1 source)
+  surname               Cameron  (0.85, 1 source)
+  house                 commons
+  party                 Conservative  (0.85, 1 source)
+  constituency          Witney  (0.85, 1 source)
+  parliament_member_id  1467  (0.85, 1 source)
+  relations:
+    holds  Prime Minister, First Lord of the Treasury and Minister for the Civil Service
+
+David Cameron  [person]  <en_id>
+  name                  David Cameron  (0.85, 1 source)
+  aliases               Lord Cameron of Chipping Norton
+  given_name            David  (0.85, 1 source)
+  surname               Cameron  (0.85, 1 source)
+  house                 lords
+  party                 Conservative  (0.85, 1 source)
+  status                sitting  (0.85, 1 source)
+  parliament_member_id  1467  (0.85, 1 source)
+  relations:
+    holds  Foreign Secretary
+
+--- later that week ---
+merged: 1 deferred, 1 questions, 1 truths
+
+brief:
+Natalie Elphicke  [person]  <en_id>  · parliament_member_id 4795
+status: former (since 2024-05-30)
+milestones: sitting 2019-12-12 · former 2024-05-30
+truth [inference · 2026-09-18]: Conservative MP for Dover from December 2019. Crossed the floor to Labour on 8 May 2024. Her membership ended at the dissolution on 30 May 2024, although Parliament's record still describes her as a current member.
+gaps:
+  - house: missing, and every person needs one
+relations: cast 1 event(s), latest 2024-05-21
+deferred:
+  - <df_id>  “Her stated reasons for crossing the floor are not in Parliament's data”  (unsourced)
+
+brief --full:
+Natalie Elphicke  [person]  <en_id>  · parliament_member_id 4795
+status: former (since 2024-05-30)
+milestones: sitting 2019-12-12 · former 2024-05-30
+truth [inference · 2026-09-18]: Conservative MP for Dover from December 2019. Crossed the floor to Labour on 8 May 2024. Her membership ended at the dissolution on 30 May 2024, although Parliament's record still describes her as a current member.
+gaps:
+  - house: missing, and every person needs one
+relations: cast 1 event(s), latest 2024-05-21
+deferred:
+  - <df_id>  “Her stated reasons for crossing the floor are not in Parliament's data”  (unsourced)
+
+--- current values ---
+Natalie Elphicke  [person]  <en_id>
+  name                  Natalie Elphicke  (0.85, 1 source)
+  given_name            Natalie  (0.85, 1 source)
+  surname               Elphicke  (0.85, 1 source)
+  status                former  (0.85, 1 source)
+  parliament_member_id  4795  (0.85, 1 source)
+  relations:
+    cast  High Speed Rail (Crewe - Manchester) Bill: Instruction (No. 3) (decision=aye) — 2024-05-21
+
+--- status timeline ---
+sitting (2019-12-12) → former (2024-05-30)
+
+--- timeline ---
+2019-12-12  constituency → Dover
+2019-12-12  house → commons
+2019-12-12  party → Conservative
+2019-12-12  status → sitting
+2024-05-08  party → Labour
+2024-05-08  party: Conservative ended
+2024-05-21  cast: High Speed Rail (Crewe - Manchester) Bill: Instruction (No. 3) (decision=aye)
+2024-05-30  constituency: Dover ended
+2024-05-30  house: commons ended
+2024-05-30  party: Labour ended
+2024-05-30  status → former
+
+brief --full:
+David Cameron  [person]  <en_id>  · parliament_member_id 1467
+status: sitting (since 2023-11-17)
+truth: (none yet — `analects truth <entity> --set "..."`)
+questions:
+  - <qn_id>  What end reason does Parliament record for his Commons membership in …
+
+--- current values ---
+David Cameron  [person]  <en_id>
+  name                  David Cameron  (0.85, 1 source)
+  aliases               Lord Cameron of Chipping Norton
+  given_name            David  (0.85, 1 source)
+  surname               Cameron  (0.85, 1 source)
+  house                 lords
+  party                 Conservative  (0.85, 1 source)
+  status                sitting  (0.85, 1 source)
+  parliament_member_id  1467  (0.85, 1 source)
+
+--- timeline ---
+2001-06-07  constituency → Witney
+2001-06-07  house → commons
+2001-06-07  party → Conservative
+2010-05-11  holds → Prime Minister, First Lord of the Treasury and Minister for the Civil Service
+2016-07-13  holds: Prime Minister, First Lord of the Treasury and Minister for the Civil Service ended
+2016-09-12  constituency: Witney ended
+2016-09-12  house: commons ended
+2023-11-13  holds → Foreign Secretary
+2023-11-17  house → lords
+2023-11-17  status → sitting
+2024-07-05  holds: Foreign Secretary ended
+
+brief --set mps:
+mps: 2 entities · sweep: party, house, status
+  Natalie Elphicke                    former         status former  1 gaps· 1 deferred
+  David Cameron                       sitting        party Conservative  house lords  status sitting  1 questions
+
+worklist (most attention first):
+  1. Natalie Elphicke — house: missing, and every person needs one
+  2. David Cameron — open questions / deferred items

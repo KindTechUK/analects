@@ -1,0 +1,131 @@
+{
+  "comment": "Slice 10: the company register, and what it does and does not prove. Slice 9 ended on a question — Apatura's consultation page says the Ravenscraig campus holds a NESO grid agreement from June 2025 and will connect at Wishaw and Newarthill, and the connection queue has nothing under that name. This session brings in Companies House's free bulk product and asks who these companies are. The obvious answer is a trap and the register itself supplies a better one. Captured 2026-09-01 (register) and 2026-09-22 (queue).",
+  "today": "2026-09-22",
+  "write_policy": "auto",
+  "ops": [
+    {
+      "tool": "write",
+      "op": "import",
+      "name": "companies-house",
+      "path": "sources/companies-house/basic-subset.csv",
+      "published_at": "2026-09-01",
+      "comment": "sixty-seven real companies: every one named Apatura, the two holding connections at Newarthill, one MP's declared donor, and twenty unrelated companies registered at the same Altrincham address"
+    },
+    {
+      "tool": "write",
+      "op": "import",
+      "name": "neso-tec",
+      "path": "sources/neso/tec-apatura.json",
+      "published_at": "2026-09-22",
+      "comment": "the grid connections. Every customer name now resolves to a company that already exists, so this import creates eighteen connections and no new companies"
+    },
+    {
+      "tool": "write",
+      "op": "import",
+      "name": "neso-tec",
+      "path": "sources/neso/tec-newarthill.json",
+      "published_at": "2026-09-22",
+      "comment": "the second NESO query. Both queries hit one endpoint, so both are readings of ONE document — the TEC register — and the warning is the engine saying it kept both. Before slice 14 it kept only the first, and the two Newarthill events quoted words that were no longer anywhere in the archive (D41)"
+    },
+    {
+      "tool": "write",
+      "op": "import",
+      "name": "parliament-member",
+      "path": "sources/members-api/4030.json",
+      "published_at": "2026-09-21"
+    },
+    {
+      "tool": "write",
+      "op": "import",
+      "name": "parliament-interests",
+      "path": "sources/interests-api/4030-interests.json",
+      "published_at": "2026-09-21",
+      "comment": "and a different country's worth of source entirely: an MP's register of interests, which names a donor by company number"
+    }
+  ],
+  "read": [
+    {
+      "op": "get",
+      "entity": "APATURA BATTERY LTD",
+      "comment": "one node, three sources. The register gives the number, the address and the name it used to trade under; the queue hangs thirteen connections off it"
+    },
+    {
+      "op": "query",
+      "type": "organisation",
+      "where": [
+        "registered_office ~ WA14 2DT"
+      ],
+      "comment": "THE FALSE FRIEND. The obvious way to group SPVs is the address they share, and sixty-one of these sixty-seven companies share this one — including the twenty, from \"O\" Rings Limited to Abbotts Estate Agents, that were put in the subset precisely because they are nothing to do with Apatura. On the full download the postcode carries over nine hundred companies across four of the seven parts: a serviced office, not a group. This is why `registered_office` is never a discriminator (D37b)"
+    },
+    {
+      "op": "query",
+      "type": "organisation",
+      "where": [
+        "aliases ~ GPC"
+      ],
+      "comment": "what the register does prove. Apatura Ltd was Green Power Consultants Holding Ltd, and the group was renamed out of GPC — each rename dated and published by the register itself, not inferred by us"
+    },
+    {
+      "op": "find",
+      "text": "GPC Battery Ltd",
+      "type": "organisation",
+      "comment": "so a former name resolves, because a previous name is an alias and a renamed company is the same company"
+    },
+    {
+      "op": "get",
+      "entity": "SPV GPC 3 LTD",
+      "comment": "and here is the company holding the 400MW connection at Newarthill — one of the two substations Ravenscraig says it will use. Same address as Apatura, which proves nothing, and the same GPC prefix Apatura's companies were renamed out of, which is evidence"
+    },
+    {
+      "op": "get",
+      "entity": "DALZELL (NEWARTHILL) LIMITED",
+      "comment": "the other Newarthill company, on the same test: a different address, and a previous name from a different lineage entirely. This is the negative the method has to be able to produce"
+    },
+    {
+      "op": "get",
+      "entity": "NEIL HUDGELL LIMITED",
+      "comment": "the cross-pack join. An MP's declared donation and a company register entry, from two unrelated sources, on one node — `companies_house_id` corroborated by both"
+    },
+    {
+      "op": "dupes",
+      "type": "organisation",
+      "comment": "sixty-seven real companies, twelve of them called APATURA DC PROJECT N LTD: nothing proposed, because a bare number numbers a thing (D36b)"
+    }
+  ],
+  "then": [
+    {
+      "tool": "write",
+      "op": "defer",
+      "text": "Is SPV GPC 3 Ltd (company 14780513) an Apatura company? It holds the Motherwell 400MW connection at Newarthill, one of the two substations Apatura's Ravenscraig campus says it will connect to. For: it carries the GPC prefix that Apatura Ltd (formerly Green Power Consultants Holding Ltd) renamed its subsidiaries out of, and it was incorporated 2023-04-04, between those renamings. Against: the shared registered office is worth nothing — over nine hundred companies use it. Dalzell (Newarthill) Ltd, holding the other Newarthill connection, is ruled out on both tests. Settling this needs the PSC snapshot, which is 2.3GB and is not imported.",
+      "reason": "ambiguous_entity",
+      "source": "https://download.companieshouse.gov.uk/en_output.html",
+      "comment": "the session's honest output: a named question, with what argues each way and what would settle it"
+    },
+    {
+      "tool": "review",
+      "op": "merge",
+      "all": true,
+      "by": "user",
+      "why": "land the session's own work",
+      "comment": "merged explicitly. Until slice 21 the import below merged these too, because every write shared one changeset; an import now merges only its own rows (D47b)"
+    },
+    {
+      "tool": "write",
+      "op": "import",
+      "name": "companies-house",
+      "path": "sources/companies-house/basic-subset.csv",
+      "published_at": "2026-09-01",
+      "comment": "and again: the company number is an external id, so nothing is filed twice"
+    }
+  ],
+  "read_after": [
+    {
+      "op": "get",
+      "entity": "APATURA DC PROJECT 1 LTD",
+      "comment": "twelve of these exist, incorporated on one day in October 2024, and not one of them holds a grid connection. The batteries do"
+    },
+    {
+      "op": "deferred"
+    }
+  ]
+}

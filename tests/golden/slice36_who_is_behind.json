@@ -1,0 +1,149 @@
+{
+ "comment": "Slice 36: who is behind it (D61). An INVENTED Scottish site whose permit names an SPV (with the trailing dot a portal gave it) and a developer. The Companies House API, replayed from invented responses, gives the SPV's chain of controlling companies up to one registered in Luxembourg, where it ends and says so; a family search finds one sibling confirmed by its own control record and one look-alike that is not; the developer has no exact register match and is kept as a lead. Individuals with significant control and directors are counted, never named: every invented person in the responses is a decoy the graph must not hold.",
+ "today": "2026-09-29",
+ "write_policy": "auto",
+ "fetch": "record",
+ "pages": {
+  "https://api.company-information.service.gov.uk/company/09999990/officers?items_per_page=100": "sources/companies-house-api/09999990-officers.json",
+  "https://api.company-information.service.gov.uk/company/09999990/persons-with-significant-control?items_per_page=100": "sources/companies-house-api/09999990-psc.json",
+  "https://api.company-information.service.gov.uk/company/09999990": "sources/companies-house-api/09999990.json",
+  "https://api.company-information.service.gov.uk/company/SC700000/officers?items_per_page=100": "sources/companies-house-api/SC700000-officers.json",
+  "https://api.company-information.service.gov.uk/company/SC700000/persons-with-significant-control?items_per_page=100": "sources/companies-house-api/SC700000-psc.json",
+  "https://api.company-information.service.gov.uk/company/SC700000": "sources/companies-house-api/SC700000.json",
+  "https://api.company-information.service.gov.uk/company/SC700001/officers?items_per_page=100": "sources/companies-house-api/SC700001-officers.json",
+  "https://api.company-information.service.gov.uk/company/SC700001/persons-with-significant-control?items_per_page=100": "sources/companies-house-api/SC700001-psc.json",
+  "https://api.company-information.service.gov.uk/company/SC700001": "sources/companies-house-api/SC700001.json",
+  "https://api.company-information.service.gov.uk/company/SC700002/officers?items_per_page=100": "sources/companies-house-api/SC700002-officers.json",
+  "https://api.company-information.service.gov.uk/company/SC700002/persons-with-significant-control?items_per_page=100": "sources/companies-house-api/SC700002-psc.json",
+  "https://api.company-information.service.gov.uk/company/SC700002": "sources/companies-house-api/SC700002.json",
+  "https://api.company-information.service.gov.uk/company/SC700009/persons-with-significant-control?items_per_page=100": "sources/companies-house-api/SC700009-psc.json",
+  "https://api.company-information.service.gov.uk/search/companies?q=Invented%20Firth%20DC%20Project%201%20Ltd.&items_per_page=20": "sources/companies-house-api/search-firth-project-1.json",
+  "https://api.company-information.service.gov.uk/search/companies?q=Invented%20Glen%20Energy%20Ltd&items_per_page=20": "sources/companies-house-api/search-glen.json",
+  "https://api.company-information.service.gov.uk/advanced-search/companies?company_name_includes=INVENTED%20FIRTH%20DC%20PROJECT&size=100": "sources/companies-house-api/family-firth.json"
+ },
+ "documents": {
+  "firth": "The Invented Firth data centre is proposed at Firthmouth. Applicant: Invented Firth DC Project 1 Ltd. Developer: Invented Glen Energy Ltd."
+ },
+ "ops": [
+  {
+   "tool": "write",
+   "op": "event",
+   "as": "e",
+   "source": "https://council.example/firth",
+   "type": "official_record",
+   "locator": "summary",
+   "document": "firth",
+   "quote": "The Invented Firth data centre is proposed at Firthmouth",
+   "published_at": "2026-06-01"
+  },
+  {
+   "tool": "write",
+   "op": "entity",
+   "as": "site",
+   "type": "data_center",
+   "from": "$e",
+   "fields": {
+    "name": "Invented Firth data centre",
+    "country": "GB",
+    "region": "Scotland"
+   },
+   "rejected_candidates": "none"
+  },
+  {
+   "tool": "write",
+   "op": "entity",
+   "as": "permit",
+   "type": "permit",
+   "from": "$e",
+   "fields": {
+    "permit_number": "26/0001/PPP",
+    "permit_type": "ppp"
+   },
+   "edges": {
+    "for": "$site"
+   },
+   "rejected_candidates": "none"
+  },
+  {
+   "tool": "write",
+   "op": "entity",
+   "as": "spv",
+   "type": "organisation",
+   "from": "$e",
+   "fields": {
+    "name": "Invented Firth DC Project 1 Ltd.",
+    "type": "company"
+   },
+   "rejected_candidates": "none"
+  },
+  {
+   "tool": "write",
+   "op": "entity",
+   "as": "glen",
+   "type": "organisation",
+   "from": "$e",
+   "fields": {
+    "name": "Invented Glen Energy Ltd",
+    "type": "company"
+   },
+   "rejected_candidates": "none"
+  },
+  {
+   "tool": "write",
+   "op": "relation",
+   "subject": "$permit",
+   "edge": "applicant",
+   "object": "$spv",
+   "from": "$e"
+  },
+  {
+   "tool": "write",
+   "op": "relation",
+   "subject": "$site",
+   "edge": "developer",
+   "object": "$glen",
+   "from": "$e"
+  },
+  {
+   "tool": "review",
+   "op": "merge",
+   "all": true,
+   "confirm": [
+    "entity"
+   ],
+   "by": "user",
+   "why": "the invented site and its companies"
+  },
+  {
+   "tool": "write",
+   "op": "scope_add",
+   "name": "firth-sites",
+   "type": "data_center",
+   "where": [
+    "country=GB",
+    "region=Scotland"
+   ],
+   "criteria": "invented Scottish sites, for the who-is-behind golden"
+  },
+  {
+   "tool": "write",
+   "op": "import",
+   "name": "companies-house-api",
+   "path": "sources/companies-house-api/firth.yaml",
+   "comment": "read as a guest: no key is needed to replay",
+   "published_at": "2026-09-29"
+  }
+ ],
+ "read": [
+  {
+   "op": "path",
+   "entity": "Invented Firth data centre",
+   "to": "INVENTED FIRTH HOLDINGS LTD"
+  },
+  {
+   "op": "get",
+   "entity": "INVENTED FIRTH DC LTD",
+   "comment": "counted, never named: one individual with significant control, one director in office"
+  }
+ ]
+}

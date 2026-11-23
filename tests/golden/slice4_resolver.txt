@@ -1,0 +1,58 @@
+refused: entity — hard rule 5: the resolver found 1 existing data_center this may be — <en_id> 'Abilene' (match, alias: same name once normalised: 'Abilene'). Use the existing entity, or if this really is a different one, name it in --rejected-candidates.
+merged: 26 claims, 1 decisions, 6 entities, 4 events
+
+find 'Crusoe Abilene Data Center' [data_center]: match
+  match     alias       1.00  <en_id>  Abilene  — same name once normalised: 'Abilene'
+  this is it: write to <en_id>
+
+find 'ep_101' [data_center]: ambiguous
+  ambiguous external_id 1.00  <en_id>  Abilene  — same epoch_id; several entities hold this id — a likely duplicate
+  ambiguous external_id 1.00  <en_id>  Stargate I  — same epoch_id; several entities hold this id — a likely duplicate
+  more than one entity answers to this — they may be duplicates: `analects dupes`, then `analects merge-entities`
+
+find 'Abilene' [data_center]: no_match
+  vetoed                     <en_id>  Abilene  — country: gb ≠ us
+  nothing to reuse: `analects add entity` may create it (`--rejected-candidates none`)
+
+dupes --type data_center:
+match     external_id 'Stargate I' (<en_id>) → 'Abilene' (<en_id>)  — same epoch_id
+merge with `analects merge-entities <a> <b> --why ...` (it waits for confirmation), or record `analects not-same <a> <b> --why ...`
+
+brief:
+Abilene  [data_center]  <en_id>  · epoch_id ep_101
+truth: (none yet — `analects truth <entity> --set "..."`)
+verify:
+  - epoch_id ep_101 is also held by Stargate I (<en_id>) — a likely duplicate: merge them or record not-same
+gaps:
+  - status: missing, and every data_center needs one
+relations: operator Crusoe
+
+--- later that week ---
+warning: an entity merge waits for a human: `analects merge <id>` merges it; `analects merge --all` leaves it staged (hard rule 4)
+merged: 1 held for confirmation
+merged: 1 decisions
+
+Abilene  [data_center]  <en_id>
+  name         Abilene  (0.90, 1 source)
+  aliases      Stargate I
+  country      US  (0.95, 2 sources)
+  region       TX  (0.95, 2 sources)
+  it_power_mw  1,200 MW  (0.90, 1 source)
+  epoch_id     ep_101  (0.95, 2 sources)
+  ! required property not stored: status
+  relations:
+    operator  Crusoe
+
+find 'Stargate I' [data_center]: match
+  match     alias       1.00  <en_id>  Abilene  — same name once normalised: 'Stargate I'
+  this is it: write to <en_id>
+
+dupes --type data_center:
+no likely duplicates.
+
+brief:
+Abilene  [data_center]  <en_id>  · epoch_id ep_101
+truth: (none yet — `analects truth <entity> --set "..."`)
+gaps:
+  - status: missing, and every data_center needs one
+relations: operator Crusoe

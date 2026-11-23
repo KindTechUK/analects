@@ -1,0 +1,70 @@
+[project]
+name = "analects"
+version = "0.2.0"
+description = "An open research record: what you and your agents find, kept per entity in the source's own words, with every change on file"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "The Analects contributors" }]
+keywords = ["research", "research-record", "knowledge-graph", "provenance", "mcp", "open-data", "planning"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Database",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+requires-python = ">=3.11"
+dependencies = [
+    "typer>=0.12",
+    "pydantic>=2.7",
+    "pyyaml>=6.0",
+    "rapidfuzz>=3.9",
+    "mcp>=2.0",
+    "truststore>=0.10.4",
+    "pypdf>=6.19.0",
+]
+
+[project.optional-dependencies]
+# a hosted peer's /data: Datasette over the peer's graph, behind sign-in (D51e)
+serve = ["datasette>=0.65"]
+footprint = [
+    "ecologits==0.11.1",
+]
+# the documentation site (MkDocs Material) and its llms.txt
+docs = [
+    "mkdocs-material>=9.5",
+    "mkdocs-llmstxt>=0.2",
+]
+
+[project.scripts]
+analects = "analects.cli.main:app"
+# The old name, so scripts, MCP settings and pack instructions that say `kg` keep working (D69).
+kg = "analects.cli.main:app"
+
+[dependency-groups]
+dev = [
+    "ecologits==0.11.1",
+    "pytest>=8.0",
+    "pytest-xdist>=3.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/analects"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+# every test has its own temporary folder, database and port, so the suite runs
+# across all cores; `-n0` runs it in one process (a single test, a debugger)
+addopts = "-n auto"

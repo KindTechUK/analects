@@ -1,0 +1,35 @@
+contributors: ann (maintainer), ben (researcher); agent ann/claude in *; agent ann/scout in *; agent ben/claude in *; agent ben/scout in *
+peer kg-host: listed in the dataset, people sign in with GitHub — ann as ann-gh, ben as ben-gh
+ann, signed in to the peer: write event
+ann, signed in to the peer: write entity
+ann, signed in to the peer: write entity
+ann, signed in to the peer: review merge
+merged: 16 claims, 2 entities, 1 events
+ben, signed in to the peer: write refresh_claim — refresh every person: 2 task(s) over 2 member(s), in 1 brief(s)
+ann, signed in to the peer: write refresh_claim — refresh every person: 0 task(s) over 2 member(s), in 1 brief(s)
+  held back: 2 being refreshed by someone else (ben/scout)
+refused: ben, signed in to the peer: whoami — you are signed in as ben: you cannot act as ann. Name an agent with `/<agent>`.
+ben, signed in to the peer: write refresh_record
+refresh person: status: recorded as <rf_id> in <cs_id>
+outcomes: 1 nothing newer, 1 updated
+  https://saltmarsh-gazette.example/ada: 1 missing
+staged 1 claim(s): 1 supported
+next: `analects review --queue --changeset <cs_id>`
+ann, signed in to the peer: write refresh_claim — refresh every person: 1 task(s) over 2 member(s), in 1 brief(s)
+  held back: 1 searched recently with nothing newer — `--retry` to send them anyway
+ann, signed in to the peer: review decide
+applied: 1 accepted
+the peer kg-host publishes:
+  for ann: changeset (19 rows, 19 reviews)
+  for ben: changeset (5 rows, 0 reviews)
+  for ann: decisions (0 rows, 2 reviews)
+  CI: ok    <bd_id>  changeset  by ann
+  ok    <bd_id>  changeset  by ben
+  ok    <bd_id>  decisions  by ann
+  verified.
+
+brief:
+Ada Quill  [person]  <en_id>  · parliament_member_id 990001
+status: sitting (since 2024-07-05)
+truth: (none yet — `analects truth <entity> --set "..."`)
+nothing needs attention.

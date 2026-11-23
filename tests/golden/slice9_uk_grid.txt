@@ -1,0 +1,60 @@
+import neso-tec: created 18
+import neso-tec: created 2
+  1 x warning: https://api.neso.energy/api/3/action/datastore_search?resource_id=17becbab-e3e8-473f-b303-3806f43a6a10 already had 1 different capture; this reading is kept alongside them. A page that changed is worth knowing about — `analects audit` lists sources that differ between readings.
+
+Craigneuk 250MW BESS  [interconnection_request]  <en_id>
+  project_name         Craigneuk 250MW BESS  (0.85, 1 source)
+  iso_or_utility       SP Transmission  (0.85, 1 source)
+  queue_id             a0l8e0000011zPXAAY  (0.85, 1 source)
+  requested_mw         250 MW  (0.85, 1 source)
+  status               queued  (0.85, 1 source)
+  plant_type           Demand, Energy Storage System
+  connection_site      Craigneuk 250MW BESS 275kV Substation  (0.85, 1 source)
+  agreement_type       direct_connection  (0.85, 1 source)
+  expected_in_service  2034-10-31  (0.85, 1 source)
+  relations:
+    customer  Apatura Project 23 Ltd
+
+query --type interconnection_request --where "plant_type ~ Demand":
+  Auldhouse 200MW BESS
+  Bankhead BESS
+  Craigneuk 250MW BESS
+  Motherwell 400MW BESS (Formerly Castlehill BESS)
+  (4 matches)
+
+check:
+  refused 1  new 2
+  new          Ravenscraig it_power_mw=550
+               no data_center called 'Ravenscraig' — the batch would create one
+  new          Ravenscraig status=announced
+               'Ravenscraig' is created earlier in this batch
+  refused      Ravenscraig capex=GBP 3.9bn
+               this quote is not in the document. Re-read it and copy the exact words, or drop the claim.
+  -> 4 op(s)
+
+--- later that week ---
+write --ops: 1 event, 1 entity, 2 claim
+merged: 3 claims, 1 deferred, 1 entities, 1 events
+import neso-tec: unchanged 18
+
+Ravenscraig  [data_center]  <en_id>
+  name         Ravenscraig  (0.65, 1 source)
+  status       announced  (0.65, 1 source)
+  it_power_mw  550 MW  (0.65, 1 source)
+  ! required property not stored: country
+
+find 'Ravenscraig' [interconnection_request]: no_match
+  deferred item mentions this: <df_id>  “Apatura's consultation page says the Ravenscraig campus secured a formal NESO grid agreement in June 2025 and will connect at Wishaw and Newarthill. The TEC register has no connection named Ravenscraig, and neither Wishaw nor Newarthill has one held by a company named Apatura. Which queue entry is it? The Newarthill entries are held by Dalzell (Newarthill) Ltd and SPV GPC 3 Ltd, and whether either is an Apatura company is a question for the company register.”
+  nothing to reuse: `analects add entity` may create it (`--rejected-candidates none`)
+
+find 'Apatura Project 21 Ltd' [organisation]: match
+  match     alias       1.00  <en_id>  Apatura Project 21 Ltd  — same name once normalised: 'Apatura Project 21 Ltd'
+  near_miss fuzzy       0.64  <en_id>  Apatura Battery Ltd  — name similarity 0.64
+  vetoed                     <en_id>  Apatura Project 29 Ltd  — numbered differently: 21 ≠ 29
+  vetoed                     <en_id>  Apatura Project 35 Ltd  — numbered differently: 21 ≠ 35
+  vetoed                     <en_id>  Apatura Project 23 Ltd  — numbered differently: 21 ≠ 23
+  vetoed                     <en_id>  Apatura Project 22 Ltd  — numbered differently: 21 ≠ 22
+  this is it: write to <en_id>
+
+brief --deferred:
+<df_id>  (missing_entity)  Apatura's consultation page says the Ravenscraig campus secured a formal NESO grid agreement in June 2025 and will connect at Wishaw and Newarthill. The TEC register has no connection named Ravenscraig, and neither Wishaw nor Newarthill has one held by a company named Apatura. Which queue entry is it? The Newarthill entries are held by Dalzell (Newarthill) Ltd and SPV GPC 3 Ltd, and whether either is an Apatura company is a question for the company register.

@@ -1,0 +1,39 @@
+# Applications in England and Wales, as a researcher lists them: the site each is
+# for (by its name in the graph — research makes the site, this attaches the
+# applications and cases), and the page each is read from. Pages are replayed
+# from the reduced captures beside this file: only the rows the importer reads.
+# The last entry is PlanIt's search, recorded as candidates of each nation's scope.
+- site: Wilton data centre campus
+  applications:
+    - https://planning.redcar-cleveland.gov.uk/Planning/Display/R/2026/0337/FFM
+- site: Arena Essex data centre
+  applications:
+    - https://regs.thurrock.gov.uk/online-applications/applicationDetails.do?keyVal=SW5PMMQGMBJ00&activeTab=summary
+- site: Hayes data centre campus
+  applications:
+    - https://planning.hillingdon.gov.uk/OcellaWeb/planningDetails?from=planningSearch&reference=78343%2FAPP%2F2025%2F719
+- site: Wexham Road data centre
+  applications:
+    - https://planning.agileapplications.co.uk/slough/application-details/53241
+- site: Purchas Road data centre
+  applications:
+    - https://valeofwhitehorse.planning-register.co.uk/Planning/Display?applicationNumber=P25%2FV2462%2FFUL
+- site: Spring Park data centre campus
+  applications:
+    - https://development.wiltshire.gov.uk/pr/s/planning-application/a0iQ3000006yo9lIAA
+- site: Poyle data centre
+  appeals:
+    - https://acp.planninginspectorate.gov.uk/ViewCase.aspx?caseid=3366043
+- site: SDC M40 Campus data centre
+  cases:
+    - https://national-infrastructure-consenting.planninginspectorate.gov.uk/projects/EN0110030
+- site: Waterton data centre campus
+  applications:
+    - https://planning.bridgend.gov.uk/Planning/Display/P/25/247/HYB
+- site: Global Centre of Rail Excellence data centre
+  cases:
+    - https://planningcasework.service.gov.wales/en/achos/CAS-05134-C8C9N9
+- search: planit
+  terms: ["data centre"]
+  since: 2023-01-01
+  scopes: {England: england-data-centres, Wales: wales-data-centres}

@@ -1,0 +1,98 @@
+{
+ "9001": {
+  "id": 9001,
+  "name": "Firthmouth and Kinloch",
+  "parent_area": null,
+  "type": "UTW",
+  "type_name": "Unitary Authority ward (UTW)",
+  "country": "S",
+  "country_name": "Scotland",
+  "generation_low": 60,
+  "generation_high": 60,
+  "codes": {
+   "gss": "S13009991",
+   "unit_id": "9001"
+  },
+  "all_names": {}
+ },
+ "9002": {
+  "id": 9002,
+  "name": "Firth Council",
+  "parent_area": null,
+  "type": "UTA",
+  "type_name": "Unitary Authority",
+  "country": "S",
+  "country_name": "Scotland",
+  "generation_low": 60,
+  "generation_high": 60,
+  "codes": {
+   "gss": "S12009991",
+   "unit_id": "9002"
+  },
+  "all_names": {}
+ },
+ "9003": {
+  "id": 9003,
+  "name": "Firthmouth",
+  "parent_area": null,
+  "type": "SPC",
+  "type_name": "Scottish Parliament constituency",
+  "country": "S",
+  "country_name": "Scotland",
+  "generation_low": 60,
+  "generation_high": 60,
+  "codes": {
+   "gss": "S16009991",
+   "unit_id": "9003"
+  },
+  "all_names": {}
+ },
+ "9004": {
+  "id": 9004,
+  "name": "Firth and the Glens",
+  "parent_area": null,
+  "type": "SPE",
+  "type_name": "Scottish Parliament region",
+  "country": "S",
+  "country_name": "Scotland",
+  "generation_low": 60,
+  "generation_high": 60,
+  "codes": {
+   "gss": "S17009991",
+   "unit_id": "9004"
+  },
+  "all_names": {}
+ },
+ "9005": {
+  "id": 9005,
+  "name": "Firth and Glen",
+  "parent_area": null,
+  "type": "WMC",
+  "type_name": "UK Parliament constituency",
+  "country": "S",
+  "country_name": "Scotland",
+  "generation_low": 60,
+  "generation_high": 60,
+  "codes": {
+   "gss": "S14009991",
+   "unit_id": "9005"
+  },
+  "all_names": {}
+ },
+ "9006": {
+  "id": 9006,
+  "name": "Firthmouth Decoy Output Area",
+  "parent_area": null,
+  "type": "OLF",
+  "type_name": "Lower Layer Super Output Area (Full)",
+  "country": "S",
+  "country_name": "Scotland",
+  "generation_low": 60,
+  "generation_high": 60,
+  "codes": {
+   "gss": "S01999999",
+   "unit_id": "9006"
+  },
+  "all_names": {}
+ }
+}

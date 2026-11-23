@@ -1,0 +1,80 @@
+{
+ "comment": "Slice 37 on the politician pack: MSPs and councillors, named for what they did in office (D62). The Scottish Parliament's open data, replayed from INVENTED responses, names each MSP with their party and seat as dated spells (one changed party; two share a surname), records each member's vote on an invented motion and the amendment that replaced its words, and keeps the questions that mention data centres with their answers: one answered by a minister it names, one by a name it does not hold, which is left unlinked. Democracy Club names an invented council's councillors, and a committee's minute, transcribed and checked, records who voted which way on an application the graph does not hold, so the vote is kept and the link is reported. Photographs, birth dates, a losing candidate and the minute's officers, agent and objector are decoys the graph must not hold.",
+ "today": "2026-09-29",
+ "write_policy": "auto",
+ "fetch": "record",
+ "pages": {
+  "https://data.parliament.scot/api/members": "sources/holyrood/members.json",
+  "https://data.parliament.scot/api/memberparties": "sources/holyrood/memberparties.json",
+  "https://data.parliament.scot/api/parties": "sources/holyrood/parties.json",
+  "https://data.parliament.scot/api/constituencies": "sources/holyrood/constituencies.json",
+  "https://data.parliament.scot/api/regions": "sources/holyrood/regions.json",
+  "https://data.parliament.scot/api/MemberElectionConstituencyStatuses": "sources/holyrood/MemberElectionConstituencyStatuses.json",
+  "https://data.parliament.scot/api/MemberElectionregionStatuses": "sources/holyrood/MemberElectionregionStatuses.json",
+  "https://data.parliament.scot/api/votesmotion?year=2026": "sources/holyrood/votesmotion-2026.json",
+  "https://data.parliament.scot/api/motionsquestionsanswersmotions": "sources/holyrood/motionsquestionsanswersmotions.json",
+  "https://data.parliament.scot/api/motionsquestionsanswersquestions?year=2026": "sources/holyrood/motionsquestionsanswersquestions-2026.json",
+  "https://candidates.democracyclub.org.uk/api/next/ballots/?election_id=local.firth.2022-05-05&page_size=100": "sources/democracy-club/ballots-firth-2022.json",
+  "https://candidates.democracyclub.org.uk/api/next/ballots/?is_by_election=1&election_type=local&election_date_range_after=2022-05-06&filter_by_region=UKM&page_size=100": "sources/democracy-club/by-elections.json",
+  "https://firth.example/minutes/planning-2026-03-04.pdf": "sources/minutes/firth-planning-2026-03-04.txt"
+ },
+ "ops": [
+  {
+   "tool": "write",
+   "op": "import",
+   "name": "holyrood",
+   "path": "sources/holyrood/firth.yaml",
+   "published_at": "2026-09-29"
+  },
+  {
+   "tool": "write",
+   "op": "import",
+   "name": "holyrood",
+   "path": "sources/holyrood/firth.yaml",
+   "published_at": "2026-09-29",
+   "comment": "read again: nothing is read twice, nothing changes"
+  },
+  {
+   "tool": "write",
+   "op": "import",
+   "name": "councillors",
+   "path": "sources/democracy-club/firth-council.yaml",
+   "published_at": "2026-09-29"
+  },
+  {
+   "tool": "write",
+   "op": "import",
+   "name": "committee-votes",
+   "path": "sources/minutes/firth-votes.yaml",
+   "published_at": "2026-09-29",
+   "comment": "the application is not held here: the vote is kept, and the missing link reported"
+  }
+ ],
+ "read": [
+  {
+   "op": "find",
+   "text": "Mackay",
+   "type": "person",
+   "comment": "two MSPs of one surname are two people, each held by the Parliament's own id: a surname alone is only a proposal"
+  },
+  {
+   "op": "history",
+   "entity": "Ross Mackay",
+   "property": "party",
+   "comment": "a change of party is a dated spell, never an edit"
+  },
+  {
+   "op": "get",
+   "entity": "Isla Brodie"
+  },
+  {
+   "op": "query_run",
+   "name": "division_votes"
+  },
+  {
+   "op": "query_run",
+   "name": "members_by_party",
+   "comment": "sitting MSPs and councillors alike"
+  }
+ ]
+}

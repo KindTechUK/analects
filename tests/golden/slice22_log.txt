@@ -1,0 +1,53 @@
+merged: 8 claims, 2 entities, 1 events
+merged: 1 claims, 1 events
+bundle export:
+<bd_id>  <cs_id>  analyst/mcp  (11 rows, 11 reviews, 1 reading(s) not shared)
+<bd_id>  <cs_id>  analyst/county  (2 rows, 2 reviews)
+<bd_id>  <cs_id>  analyst/press  (2 rows, 0 reviews, 1 reading(s) not shared)
+sealed 1 changeset(s): exported work takes no more writes; your next write opens a new one (D47c)
+rebuilt from 3 bundle(s): 1 reading(s) held, 2 not shared
+review:
+<cs_id>  analyst/press (assisted)  (1 events, 1 claims)  — all clear
+  Alder Campus  [data_center]
+      1 event(s) from loma-press.example  — every quote checked
+      1 claim(s) across 1 property: it_power_mw
+
+nothing needs you. `analects merge --all` applies it.
+merged: 1 claims, 1 events
+bundle export:
+<bd_id>  decisions  2 review(s) made since their rows were exported
+rebuilt from 4 bundle(s): 1 reading(s) held, 2 not shared
+
+changeset list:
+<cs_id>  closed  analyst/mcp (assisted)  staged 0, merged 11, rejected 0
+<cs_id>  closed  analyst/county (assisted)  staged 0, merged 2, rejected 0
+<cs_id>  closed  analyst/press (assisted)  staged 0, merged 2, rejected 0
+
+audit:
+3 sources, 3 events
+  every quote is still present in a capture we hold, and every one of them points at a passage (1 checked)
+
+  NOT HELD HERE — 2 quotes were checked against a reading the dataset did not share:
+    https://kilbrae.example/news  (1)
+    https://loma-press.example/abatement  (1)
+    Not a failure: the source may not be redistributed. To re-check, fetch the page or pass it with --text-file; a matching reading fills the capture in (D47d).
+
+trace --property it_power_mw:
+Alder Campus  [data_center]  <en_id>
+created from:
+    https://kilbrae.example/news
+      press_release, 2026-06-09 · para. 1 · quote checked, capture 9941c0a651 (not shared)
+      “Kilbrae Compute develops the Alder campus in Loma County, Texas.”
+    staged 2026-09-23T12:00:00 by analyst/mcp (assisted) in <cs_id>
+    merged 2026-09-23T12:00:00 by analyst/mcp (user) via mcp: the write policy let it through — “invented fixture site”
+
+it_power_mw
+  240 MW  [projection]  <cl_id>
+      https://loma-press.example/abatement
+        reporting, 2026-09-20 · para. 1 · quote checked, capture 8850053df8 (not shared)
+        “The Alder campus will reach 240 MW, the county was told on Tuesday.”
+      staged 2026-09-23T12:00:00 by analyst/press (assisted) in <cs_id>
+      merged 2026-09-23T12:00:00 by analyst/mcp (user) via mcp: the write policy let it through — “user: the paper matches the county's figure”
+
+1 claim(s); 0 whose quote does not contain the value; 0 decided before decisions were recorded.
+Names and roles are declared by whoever ran the command, not verified (D44, D47b).

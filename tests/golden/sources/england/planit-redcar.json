@@ -1,0 +1,21 @@
+{
+ "from": 0,
+ "records": [
+  {
+   "uid": "R/2026/0337/FFM",
+   "area_name": "Redcar and Cleveland",
+   "location_y": null,
+   "location_x": null,
+   "url": "https://planning.redcar-cleveland.gov.uk/Planning/Display/R/2026/0337/FFM",
+   "link": "https://www.planit.org.uk/planapplic/Redcar/R/2026/0337/FFM/",
+   "other_fields": {
+    "agent_name": "Mr Decoy Agentperson",
+    "applicant_name": "Decoy Applicantperson",
+    "agent_address": "2 Decoy Road"
+   }
+  }
+ ],
+ "secs_taken": 0.042,
+ "to": 0,
+ "total": 1
+}

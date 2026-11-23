@@ -1,0 +1,63 @@
+import companies-house: created 67
+import neso-tec: created 2
+import parliament-member: created 14  updated 9
+import parliament-interests: updated 1  created 5
+
+Karl Turner  →  NEIL HUDGELL LIMITED
+
+  2 hops
+    Karl Turner  [person]
+      ──▶ declared   (0.85, 1 source) ← weakest link
+    Neil Hudgell Limited - £3,000.00  [interest]
+      ──▶ donor   (0.85, 1 source)
+    NEIL HUDGELL LIMITED  [organisation]
+    the chain holds only as well as `declared` does: 0.85 from 1 source
+
+Karl Turner  →  Shadow Solicitor General
+
+  no connection within 4 hops: nothing the graph currently believes links these two, across 8 entities. A connection someone can see and the graph cannot is a missing relation — write it with `analects add relation`, citing the source that states it.
+  · an edge that has ended is not a current connection — `--as-of <date>` asks how they were connected then
+  · rumoured edges were not walked; `--include-rumoured` walks them, marked
+
+Karl Turner  →  Shadow Solicitor General   (as of 2015-06-01)
+
+  1 hop
+    Karl Turner  [person]
+      ──▶ holds   (0.85, 1 source) ← weakest link
+    Shadow Solicitor General  [position]
+    the chain holds only as well as `holds` does: 0.85 from 1 source
+
+Newarthill Energy Park  →  DALZELL (NEWARTHILL) LIMITED
+
+  1 hop
+    Newarthill Energy Park  [interconnection_request]
+      ──▶ customer   (0.85, 1 source) ← weakest link
+    DALZELL (NEWARTHILL) LIMITED  [organisation]
+    the chain holds only as well as `customer` does: 0.85 from 1 source
+
+Newarthill Energy Park  →  APATURA BATTERY LTD
+
+  no connection within 4 hops: nothing the graph currently believes links these two, across 2 entities. A connection someone can see and the graph cannot is a missing relation — write it with `analects add relation`, citing the source that states it.
+  · an edge that has ended is not a current connection — `--as-of <date>` asks how they were connected then
+  · rumoured edges were not walked; `--include-rumoured` walks them, marked
+
+--- later that week ---
+import parliament-votes: created 84
+
+Ruth Jones  →  Liam Conlon
+
+  2 hops
+    Ruth Jones  [person]
+      ──▶ cast  decision=aye   (0.85, 1 source) ← weakest link
+    Motion to sit in private  [vote]   — 82 others reach it the same way
+      ◀── person.cast  decision=no   (0.85, 1 source)
+    Liam Conlon  [person]
+    the chain holds only as well as `cast` does: 0.85 from 1 source
+    this route runs through a crowded node, so read it as shared participation rather than a link: Motion to sit in private reaches 83 entities, and any two of them meet here. `--max-degree` refuses to route through one.
+
+Ruth Jones  →  Liam Conlon
+
+  no connection within 4 hops: nothing the graph currently believes links these two, across 2 entities. A connection someone can see and the graph cannot is a missing relation — write it with `analects add relation`, citing the source that states it.
+  · an edge that has ended is not a current connection — `--as-of <date>` asks how they were connected then
+  · rumoured edges were not walked; `--include-rumoured` walks them, marked
+  · 1 node(s) were skipped for reaching more than 12 entities; raise `--max-degree` to route through them

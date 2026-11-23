@@ -1,0 +1,44 @@
+contributors: ann (maintainer), ben (researcher); agent ann/claude in *; agent ben/claude in *; agent ben/scout in *
+peer kg-host: listed in the dataset, people sign in with GitHub — ann as ann-gh, ben as ben-gh
+ann, signed in to the peer: read whoami — you:       ann/claude (assisted)   — handle from token
+refused: ben, signed in to the peer: whoami — you are signed in as ben: you cannot act as ann. Name an agent with `/<agent>`.
+ben, signed in to the peer: read whoami — you:       ben/scout (assisted)   — handle from token
+refused: ben, signed in to the peer: sql — this server keeps its own files: db cannot be given here. Pass the text itself.
+refused: ben, signed in to the peer: pull — pull acts on the peer's copy of the dataset: maintainers only
+ann, signed in to the peer: write event
+ann, signed in to the peer: write entity
+ann, signed in to the peer: review merge
+merged: 5 claims, 1 entities, 1 events
+ann, signed in to the peer: write scope_add
+ann, signed in to the peer: write channel_add
+ben, signed in to the peer: write sweep_claim
+claimed tx/county-records for ben/scout until 16:00
+refused: ann, signed in to the peer: sweep_claim — tx/county-records is being swept by ben/scout until 2026-09-25 16:00 (lease <ls_id>). Leave it, wait for the lease to run out, or renew it with --lease <ls_id>
+ben, signed in to the peer: write event
+ben, signed in to the peer: write claim
+ann, signed in to the peer: review queue — queue: 1 proposal(s)  · support: 1 supported  · 1 corroborates
+  
+  https://loma-county.example/minutes
+    <cl_id>  Alder Campus — status: construction from 2025-03-03  [corroborates; supported]
+ann, signed in to the peer: review decide
+applied: 1 accepted
+refused: ben, signed in to the peer: publish — publish acts on the peer's copy of the dataset: maintainers only
+the peer kg-host publishes:
+  for ann: changeset (7 rows, 7 reviews)
+  for ben: changeset (2 rows, 0 reviews)
+  for ann: decisions (0 rows, 2 reviews)
+  CI: ok    <bd_id>  changeset  by ann
+  ok    <bd_id>  changeset  by ben
+  ok    <bd_id>  decisions  by ann
+  verified.
+
+brief:
+Alder Campus  [data_center]  <en_id>
+status: construction (since 2025-03-03)
+truth: (none yet — `analects truth <entity> --set "..."`)
+gaps:
+  - no operator, developer or owner is named
+
+changeset list:
+<cs_id>  closed  ann/claude (assisted)  staged 0, merged 7, rejected 0
+<cs_id>  closed  ben/scout (assisted)  staged 0, merged 2, rejected 0

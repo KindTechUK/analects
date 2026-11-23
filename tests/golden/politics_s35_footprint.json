@@ -1,0 +1,138 @@
+{
+ "comment": "Slice 35 on the politician pack: a research run over an INVENTED party's MPs discloses what it used (D60), from a script's saved API responses (measured), and a second run done in a chat app says it cannot see its counts. The footprint counts both runs, gives numbers only to the one that said, and shows the other apart as an extrapolation. Invented people only (D29b).",
+ "today": "2026-09-29",
+ "write_policy": "auto",
+ "fetch": "off",
+ "documents": {
+  "party": "The Harbour Party has two Members of Parliament: Ada Quill, MP for Quayside, and Ben Rook."
+ },
+ "ops": [
+  {
+   "tool": "write",
+   "op": "event",
+   "as": "e",
+   "source": "https://harbour.example/our-mps",
+   "type": "management_statement",
+   "locator": "para. 1",
+   "document": "party",
+   "quote": "The Harbour Party has two Members of Parliament: Ada Quill, MP for Quayside, and Ben Rook.",
+   "published_at": "2026-03-02"
+  },
+  {
+   "tool": "write",
+   "op": "entity",
+   "as": "party",
+   "type": "organisation",
+   "from": "$e",
+   "fields": {
+    "name": "Harbour Party",
+    "type": "political_party"
+   },
+   "rejected_candidates": "none"
+  },
+  {
+   "tool": "write",
+   "op": "entity",
+   "type": "person",
+   "from": "$e",
+   "fields": {
+    "name": "Ada Quill",
+    "given_name": "Ada",
+    "surname": "Quill",
+    "parliament_member_id": "990001",
+    "constituency": "Quayside",
+    "status": "sitting"
+   },
+   "edges": {
+    "member_of": "$party"
+   },
+   "rejected_candidates": "none"
+  },
+  {
+   "tool": "review",
+   "op": "merge",
+   "all": true,
+   "confirm": [
+    "entity"
+   ],
+   "by": "user",
+   "why": "invented fixture people"
+  },
+  {
+   "tool": "write",
+   "op": "scope_add",
+   "name": "harbour-mps",
+   "type": "person",
+   "anchor": "$party",
+   "anchor_edges": [
+    "member_of"
+   ],
+   "criteria": "sitting MPs who currently take the Harbour Party whip"
+  },
+  {
+   "tool": "write",
+   "op": "sweep_record",
+   "scope": "harbour-mps",
+   "comment": "a script on an API saved each response; its usage fields are exact",
+   "results": {
+    "researcher": "api-run",
+    "new_channels": [
+     {
+      "name": "party-pages",
+      "kind": "register",
+      "how": "the party's own MP pages"
+     }
+    ],
+    "checked": [
+     {
+      "channel": "party-pages",
+      "note": "both MPs' pages"
+     }
+    ],
+    "run": {
+     "usage": [
+      {
+       "provider": "openai",
+       "model": "gpt-4.1",
+       "known": "measured",
+       "basis": "saved API responses: the provider's usage fields",
+       "requests": 12,
+       "tokens": {
+        "input": 30000,
+        "cached_input": 120000,
+        "output": 6000,
+        "reasoning": null
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "tool": "write",
+   "op": "usage_add",
+   "scope": "harbour-mps",
+   "label": "a chat app's run on the constituencies",
+   "usage": [
+    {
+     "model": "gemini-example-app",
+     "known": "unknown",
+     "basis": "the app shows none",
+     "tools": {
+      "web_searches": 6
+     }
+    }
+   ]
+  }
+ ],
+ "read": [
+  {
+   "op": "footprint",
+   "set": "harbour-mps"
+  },
+  {
+   "op": "sweep_plan",
+   "set": "harbour-mps"
+  }
+ ]
+}

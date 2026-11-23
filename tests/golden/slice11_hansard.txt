@@ -1,0 +1,66 @@
+import hansard: created 19
+import hansard: skipped 6
+  skipped: 6 records (Karl Turner in the Chair, Farming: Financial Sustainability … Karl Turner in the Chair, Public Libraries: Bournemouth East) — Hansard attributes this to the member in the Chair: keeping order is not a statement of view
+import parliament-member: updated 5  created 6
+import parliament-interests: updated 1  created 4
+import neso-tec: created 18
+
+Michael Shanks  [person]  <en_id>
+  name                  Michael Shanks  (0.85, 1 source)
+  aliases               Shanks, Michael
+  given_name            Michael  (0.85, 1 source)
+  surname               Shanks  (0.85, 1 source)
+  house                 commons
+  party                 Labour  (0.98, 2 sources)
+  constituency          Rutherglen  (0.98, 2 sources)
+  status                sitting  (0.85, 1 source)
+  parliament_member_id  4998  (1.00, 3 sources)
+  relations:
+    holds      Minister of State (Department for Energy Security and Net Zero)
+    declared   A trustee of Glasgow Disabled Scouts. This is an unpaid role. — 2023-11-01, A member of General Teaching Council for Scotland. This is an unpaid role. — 2023-11-01, A trustee of Epilepsy Scotland. This is an unpaid role. — 2023-11-01 (+1 earlier)
+    made       The hon. Gentleman asks a number of important questions about the role of data centres in… — 2026-07-15
+
+query --type statement --where "topic ~ National Energy System Operator":
+  The hon. Gentleman asks a number of important questions about the role of data centres in…
+  I welcome the Minister’s response so far, amid the shocking allegations that staff covered…
+  May I associate myself with the comments of my right hon. Friend the Member for New Forest…
+  (3 matches)
+
+query --type person:
+  Chris Hinchliff
+  Ian Lavery
+  Andy Burnham
+  Alex Sobel
+  Jim Dickson
+  Sir Alan Campbell
+  Blair McDougall
+  Mr Joshua Reynolds
+  Gareth Davies
+  Perran Moon
+  Susan Murray
+  Michael Shanks
+  Iqbal Mohamed
+  Mark Garnier
+  Bell Ribeiro-Addy
+  Adrian Ramsay
+  Neil Duncan-Jordan
+  (17 matches)
+
+dupes --type person:
+no likely duplicates.
+
+--- later that week ---
+import hansard: unchanged 19
+
+history party:
+2026-09-22  Labour  valid 2026-09-22–…
+    interests-api.parliament.uk (official_record, w=0.85) items[0].member: “{ "id": 4998, "nameDisplayAs": "Michael Shanks", "nameListA…”
+2023-10-05  Labour  valid 2023-10-05–…
+    members-api.parliament.uk (official_record, w=0.85) biography.partyAffiliations[0]: “{ "house": 1, "name": "Labour", "id": 15, "startDate": "202…”
+
+brief:
+Michael Shanks  [person]  <en_id>  · parliament_member_id 4998
+status: sitting (since 2023-10-05)
+truth: (none yet — `analects truth <entity> --set "..."`)
+relations: holds Minister of State (Department for Energy Security and Net Zero) · declared 4 event(s), latest 2023-11-01 · made 1 event(s), latest 2026-07-15
+nothing needs attention.

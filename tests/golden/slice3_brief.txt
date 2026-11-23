@@ -1,0 +1,118 @@
+merged: 22 claims, 2 deferred, 3 entities, 10 events, 1 questions, 1 truths
+
+brief:
+Abilene  [data_center]  <en_id>  · epoch_id ep_501
+status: construction (since 2026-08-01)
+truth [inference · 2026-09-18]: A 1.2 GW campus under construction since March 2025. First capacity was expected in H1 2026.
+verify:
+  - status: unverified update → operational (0.45, 1 source: dc-hype.test)
+  - status: stepped back from 'operational' to 'construction' on 2026-08-01
+stale:
+  - it_power_mw: the best source for 1,200 MW is 547 days old (wants one under 90) — look for a newer one
+  - first_delivery: expected 2026-H1, which has passed with nothing confirming it
+gaps:
+  - county: missing while construction
+  - no operator, developer or owner is named
+rumours:
+  - status: cancelled (0.22, 1 source)
+deferred:
+  - <df_id>  “An 'Abilene expansion' is mentioned; unclear whether it is this campu…”  (ambiguous_entity)
+questions:
+  - <qn_id>  Did the April 'operational' buildings go back into construction, or i…
+
+brief --full:
+Abilene  [data_center]  <en_id>  · epoch_id ep_501
+status: construction (since 2026-08-01)
+truth [inference · 2026-09-18]: A 1.2 GW campus under construction since March 2025. First capacity was expected in H1 2026.
+verify:
+  - status: unverified update → operational (0.45, 1 source: dc-hype.test)
+  - status: stepped back from 'operational' to 'construction' on 2026-08-01
+stale:
+  - it_power_mw: the best source for 1,200 MW is 547 days old (wants one under 90) — look for a newer one
+  - first_delivery: expected 2026-H1, which has passed with nothing confirming it
+gaps:
+  - county: missing while construction
+  - no operator, developer or owner is named
+rumours:
+  - status: cancelled (0.22, 1 source)
+deferred:
+  - <df_id>  “An 'Abilene expansion' is mentioned; unclear whether it is this campu…”  (ambiguous_entity)
+questions:
+  - <qn_id>  Did the April 'operational' buildings go back into construction, or i…
+
+--- current values ---
+Abilene  [data_center]  <en_id>
+  name            Abilene  (0.90, 1 source)
+  country         US  (0.90, 1 source)
+  region          TX  (0.90, 1 source)
+  status          construction  (0.90, 1 source)
+                  ! unverified update: operational (0.45, 1 source) — dc-hype.test
+                  ? rumoured: cancelled (0.22, 1 source)
+  it_power_mw     1,200 MW  (0.90, 1 source)  [stale: 547d]
+  first_delivery  > expected: 2026-H1 (0.90, 1 source)
+  epoch_id        ep_501  (0.90, 1 source)
+  verify: status
+  contested: status
+
+--- status timeline ---
+construction (2025-03-01) → operational (2026-04-01) → construction (2026-08-01)
+
+--- timeline ---
+2025-03-01  status → construction
+2026-03-31  status: construction ended
+2026-04-01  status → operational
+2026-07-31  status: operational ended
+2026-08-01  status → construction
+2026-09-10  status → operational  (unverified — dc-hype.test)
+
+brief:
+Midland  [data_center]  <en_id>  · epoch_id ep_502
+status: operational (since 2026-08-15)
+truth: (none yet — `analects truth <entity> --set "..."`)
+gaps:
+  - no operator, developer or owner is named
+
+brief --set texas:
+texas: 3 entities
+  Abilene                             construction     2 verify· 2 stale· 2 gaps· 1 questions· 1 deferred
+  Midland                             operational      1 gaps
+  Odessa                              announced        2 stale· 1 gaps
+
+true of the whole set:
+  - no operator, developer or owner is named
+
+worklist (most attention first):
+  1. Abilene — status: unverified update → operational (0.45, 1 source: dc-hype.test)
+  2. Odessa — status: the best source for announced is 611 days old (wants one under 180 while announce…
+
+brief --set texas:
+texas: 3 entities · sweep: status
+  Abilene                             construction   status construction  2 verify· 1 questions· 1 deferred
+  Midland                             operational    status operational  ok
+  Odessa                              announced      status announced  2 stale
+
+worklist (most attention first):
+  1. Abilene — status: unverified update → operational (0.45, 1 source: dc-hype.test)
+  2. Odessa — status: the best source for announced is 611 days old (wants one under 180 while announce…
+
+brief --deferred:
+<df_id>  (no_site)  Operator committed to 5 GW across unnamed US sites
+
+--- later that week ---
+merged: 2 closures
+
+brief:
+Abilene  [data_center]  <en_id>  · epoch_id ep_501
+status: construction (since 2026-08-01)
+truth [inference · 2026-09-18]: A 1.2 GW campus under construction since March 2025. First capacity was expected in H1 2026.
+verify:
+  - status: unverified update → operational (0.45, 1 source: dc-hype.test)
+  - status: stepped back from 'operational' to 'construction' on 2026-08-01
+stale:
+  - it_power_mw: the best source for 1,200 MW is 547 days old (wants one under 90) — look for a newer one
+  - first_delivery: expected 2026-H1, which has passed with nothing confirming it
+gaps:
+  - county: missing while construction
+  - no operator, developer or owner is named
+rumours:
+  - status: cancelled (0.22, 1 source)

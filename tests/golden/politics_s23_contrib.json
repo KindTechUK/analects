@@ -1,0 +1,65 @@
+{
+  "comment": "Slice 23 on the politician pack. The maintainer imports one real MP from the Members API — an official record, shared with its text — publishes, and lists a researcher and a whips agent. The researcher adds an invented MP from an invented party page and merges it in her own graph; the agent records that invented MP's whip suspension, on probation. Both pull requests pass CI and arrive staged. The maintainer accepts the researcher's MP, holds the agent's suspension until a second source says it, and publishes the decisions, signed (D47g-k). Real people only through real sources (D29b).",
+  "today": "2026-09-23",
+  "write_policy": "confirm",
+  "documents": {
+    "party": "The Harbour Party has one Member of Parliament: Ada Quill, elected for Saltmarsh in 2024.",
+    "whip": "The Harbour Party has suspended the whip from Ada Quill pending an investigation."
+  },
+  "ops": [
+    {"tool": "write", "op": "import", "name": "parliament-member",
+     "path": "sources/members-api/4030.json", "published_at": "2026-09-21"},
+    {
+      "op": "contributors",
+      "people": {"analyst": "maintainer", "rhea": "researcher"},
+      "agents": {"analyst/mcp": ["*"], "analyst/whips": ["harbour-mps"]},
+      "probation_rows": 5
+    },
+    {"op": "publish", "comment": "the import, signed by the maintainer"},
+    {
+      "op": "contribute",
+      "person": "rhea",
+      "merge_own": true,
+      "ops": [
+        {"op": "event", "as": "$pe", "source": "https://harbour.example/our-mp",
+         "type": "management_statement", "locator": "para. 1", "document": "party",
+         "quote": "The Harbour Party has one Member of Parliament: Ada Quill, elected for Saltmarsh in 2024."},
+        {"op": "entity", "as": "$quill", "type": "person", "from": "$pe",
+         "fields": {"name": "Ada Quill", "given_name": "Ada", "surname": "Quill",
+                    "house": "commons", "constituency": "Saltmarsh",
+                    "parliament_member_id": "990001"},
+         "rejected_candidates": "none"}
+      ]
+    },
+    {
+      "op": "contribute",
+      "person": "analyst",
+      "as": "analyst/whips",
+      "intent": "sweep harbour-mps: whips",
+      "scope": "harbour-mps",
+      "ops": [
+        {"op": "event", "as": "$we", "source": "https://harbour-news.example/whip",
+         "type": "reporting", "locator": "para. 1", "document": "whip",
+         "quote": "The Harbour Party has suspended the whip from Ada Quill pending an investigation."},
+        {"op": "claim", "entity": "$quill", "property": "whip_status",
+         "value": "whip_suspended", "from": "$we"}
+      ],
+      "comment": "built on the dataset after Rhea's pull request merged, so it can cite her MP"
+    },
+    {"op": "pull"},
+    {"tool": "review", "op": "list", "flag": true,
+     "comment": "Rhea's MP waits for a maintainer's judgement; the agent's suspension waits on probation"},
+    {"tool": "review", "op": "merge", "staged_by": "rhea", "confirm": ["entity"], "by": "user",
+     "why": "user: the party's own page names her"},
+    {"tool": "review", "op": "reject", "staged_by": "analyst/whips", "by": "user",
+     "why": "one news page, no party statement: wait for a second source"},
+    {"op": "publish"},
+    {"op": "roundtrip"}
+  ],
+  "read": [
+    {"op": "changesets"},
+    {"op": "trace", "entity": "$quill", "property": "whip_status",
+     "comment": "the agent's claim, who staged it, and why a maintainer turned it down"},
+    {"op": "get", "entity": "Karl Turner", "comment": "the real MP, through the whole log unchanged"}
+  ]
+}

@@ -1,0 +1,39 @@
+review:
+<cs_id>  analyst/mcp (assisted)  (2 entities, 8 claims, 1 events)  — 10 waiting
+  Abilene  [new data_center]
+    ? <en_id>  new data_center (5 fields, 1 relation): name=Abilene, country=US, region=TX, status=construction +1 more
+        ← your policy confirms every entity
+  Crusoe  [new organisation]
+    ? <en_id>  new organisation (2 fields): name=Crusoe, type=company
+        ← your policy confirms every entity
+  (not tied to one entity)
+      <ev_id>  event  crusoe.test p.4 “the Abilene campus will reach 200 MW in 2026”
+
+10 row(s) wait for you. `analects merge --all` applies everything that does not, `analects merge <id>` lands one you have looked at, `analects reject <id> --why "..."` drops it.
+merged: 1 events, 10 held for review
+merged: 8 claims, 2 entities
+
+Abilene  [data_center]  <en_id>
+  name         Abilene  (0.90, 1 source)
+  country      US  (0.90, 1 source)
+  region       TX  (0.90, 1 source)
+  status       construction  (0.90, 1 source)  [stale: 232d]
+  it_power_mw  200 MW  (0.90, 1 source)  [stale: 232d]
+  relations:
+    operator  Crusoe
+
+--- later that week ---
+warning: quote not verified: no source text supplied. Pass --text-file to check it; unverified claims score lower and are listed under Verify.
+
+review:
+<cs_id>  analyst/mcp (assisted)  (2 events, 3 claims)  — 2 waiting
+  Abilene  [data_center]
+    ? <ev_id>  event  unchecked.test ¶1 “a fourth building is planned”  [quote unverified]
+        ← the quote was never checked against the source text
+      1 event(s) from dcweekly.test  — every quote checked
+    ? <cl_id>  it_power_mw: 200 MW → 260 MW
+        ← disagrees with what we hold: it_power_mw is 200 MW
+      1 value(s) confirmed as they stand
+      1 claim(s) across 1 property: buildings
+
+2 row(s) wait for you. `analects merge --all` applies everything that does not, `analects merge <id>` lands one you have looked at, `analects reject <id> --why "..."` drops it.

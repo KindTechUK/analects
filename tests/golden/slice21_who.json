@@ -1,0 +1,167 @@
+{
+  "comment": "Slice 21: who staged this? One person handed a sweep to two researcher agents, and until this slice both agents' work came back as a single pile: review could not tell them apart, and a bad agent's work could not be dropped as one piece. Here each agent stages into its own changeset, the review is grouped by who, the press agent's work is merged by name, and the register agent's work — a filing that belongs to another company's shell — is rejected by name, with the reason. The trace then says who staged each value and who decided (D47b). Invented names throughout (D29b).",
+  "today": "2026-09-23",
+  "write_policy": "confirm",
+  "documents": {
+    "news": "Kilbrae Compute develops the Alder campus in Loma County, Texas, and the Birch campus in Ash County, Missouri.",
+    "register": "Project name: ALDER DC1 BUILDING A. Owner: Alder DC1, LLC, Austin. Estimated cost: $410,000,000. Status: Registered.",
+    "press": "LOMA COUNTY — Commissioners approved the tax abatement for the Alder campus on Tuesday. The campus will reach 240 MW, the county was told. Kilbrae began work at Birch in May."
+  },
+  "ops": [
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "e",
+      "source": "https://kilbrae.example/news",
+      "type": "press_release",
+      "locator": "para. 1",
+      "document": "news",
+      "quote": "Kilbrae Compute develops the Alder campus in Loma County, Texas, and the Birch campus in Ash County, Missouri.",
+      "published_at": "2026-06-09"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "org",
+      "type": "organisation",
+      "from": "$e",
+      "fields": {"name": "Kilbrae Compute", "type": "company"},
+      "rejected_candidates": "none"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "alder",
+      "type": "data_center",
+      "from": "$e",
+      "fields": {"name": "Alder Campus", "country": "US", "region": "TX",
+                 "county": "Loma County", "status": "announced"},
+      "edges": {"developer": "$org"},
+      "rejected_candidates": "none"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "birch",
+      "type": "data_center",
+      "from": "$e",
+      "fields": {"name": "Birch Campus", "country": "US", "region": "MO",
+                 "county": "Ash County", "status": "announced"},
+      "edges": {"developer": "$org"},
+      "rejected_candidates": "$alder"
+    },
+    {
+      "tool": "review",
+      "op": "merge",
+      "all": true,
+      "confirm": ["entity"],
+      "by": "user",
+      "why": "invented fixture sites"
+    },
+    {
+      "tool": "write",
+      "op": "changeset_start",
+      "who": "analyst/tdlr",
+      "intent": "sweep kilbrae: tdlr",
+      "scope": "kilbrae-us",
+      "comment": "the register agent says what its work is for before it starts"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "filing",
+      "who": "analyst/tdlr",
+      "source": "https://register.example/projects/ALDER-DC1-A",
+      "type": "official_record",
+      "locator": "project detail",
+      "document": "register",
+      "quote": "Owner: Alder DC1, LLC, Austin. Estimated cost: $410,000,000."
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "who": "analyst/tdlr",
+      "entity": "$alder",
+      "property": "capex",
+      "value": "USD 410m",
+      "from": "$filing",
+      "comment": "the agent took a shell company named after the site to be Kilbrae's. It is not"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "vote",
+      "who": "analyst/press",
+      "source": "https://loma-press.example/abatement",
+      "type": "reporting",
+      "locator": "para. 1",
+      "document": "press",
+      "quote": "Commissioners approved the tax abatement for the Alder campus on Tuesday.",
+      "published_at": "2026-09-20"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "who": "analyst/press",
+      "entity": "$alder",
+      "property": "status",
+      "value": "permitted",
+      "from": "$vote",
+      "valid_from": "2026-09-15"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "mw",
+      "who": "analyst/press",
+      "source": "https://loma-press.example/abatement",
+      "type": "reporting",
+      "locator": "para. 2",
+      "document": "press",
+      "quote": "The campus will reach 240 MW, the county was told.",
+      "published_at": "2026-09-20"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "who": "analyst/press",
+      "entity": "$alder",
+      "property": "it_power_mw",
+      "value": "240",
+      "from": "$mw",
+      "kind": "projection"
+    },
+    {
+      "tool": "review",
+      "op": "list",
+      "comment": "THE PROBLEM, SOLVED. Two agents, two changesets, each headed by who staged it and what for"
+    },
+    {
+      "tool": "review",
+      "op": "merge",
+      "staged_by": "analyst/press",
+      "by": "user",
+      "why": "user: the press sweep checks out",
+      "comment": "one agent's work, merged under the same policy as any bulk merge: its evidence lands, its status change waits for a person because it contradicts what we hold, and the register agent's work is untouched"
+    },
+    {
+      "tool": "review",
+      "op": "reject",
+      "staged_by": "analyst/tdlr",
+      "by": "user",
+      "why": "Alder DC1, LLC is another developer's shell company, not Kilbrae's",
+      "comment": "and the other agent's work, dropped as one piece, with the reason"
+    }
+  ],
+  "read": [
+    {
+      "op": "changesets",
+      "comment": "who did what: the setup, the register agent's changeset closed because nothing in it is left staged, and the press agent's still open with the one row that waits"
+    },
+    {
+      "op": "trace",
+      "entity": "$alder",
+      "comment": "THE PROOF. Each value says who staged it, in which changeset and for what, and each decision names who made it as well as the declared role"
+    }
+  ]
+}

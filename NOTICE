@@ -1,0 +1,13 @@
+Analects — an open research record where every value cites a source
+Copyright 2026 The Analects contributors
+
+The code in this repository is licensed under the Apache License, Version 2.0
+(see LICENSE).
+
+Data is licensed separately. Datasets and sites that analects publishes are CC-BY-4.0
+unless a dataset says otherwise, and every value keeps the attribution of the
+source it was quoted from. The captured sources under tests/golden/sources/ keep
+their own licences, listed in tests/golden/sources/README.md (for example: UK
+Parliament data under the Open Parliament Licence; Epoch AI's data under CC-BY
+4.0; Democracy Club under CC-BY 4.0; Companies House and GOV.UK under the Open
+Government Licence v3.0).

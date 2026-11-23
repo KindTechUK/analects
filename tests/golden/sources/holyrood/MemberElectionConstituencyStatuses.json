@@ -1,0 +1,52 @@
+[
+ {
+  "ID": 1,
+  "PersonID": 90001,
+  "ConstituencyID": 901,
+  "ValidFromDate": "2026-05-07T00:00:00",
+  "ValidUntilDate": null,
+  "ElectionStatusID": 1,
+  "ElectionReasonDateID": null,
+  "Notes": null
+ },
+ {
+  "ID": 2,
+  "PersonID": 90004,
+  "ConstituencyID": 900,
+  "ValidFromDate": "2016-05-06T00:00:00",
+  "ValidUntilDate": "2026-05-06T00:00:00",
+  "ElectionStatusID": 1,
+  "ElectionReasonDateID": null,
+  "Notes": null
+ },
+ {
+  "ID": 3,
+  "PersonID": 90005,
+  "ConstituencyID": 902,
+  "ValidFromDate": "2026-05-07T00:00:00",
+  "ValidUntilDate": null,
+  "ElectionStatusID": 1,
+  "ElectionReasonDateID": null,
+  "Notes": null
+ },
+ {
+  "ID": 4,
+  "PersonID": 90005,
+  "ConstituencyID": 900,
+  "ValidFromDate": "2011-05-05T00:00:00",
+  "ValidUntilDate": "2026-05-06T00:00:00",
+  "ElectionStatusID": 2,
+  "ElectionReasonDateID": null,
+  "Notes": null
+ },
+ {
+  "ID": 5,
+  "PersonID": 90099,
+  "ConstituencyID": 900,
+  "ValidFromDate": "1999-05-06T00:00:00",
+  "ValidUntilDate": "2003-05-01T00:00:00",
+  "ElectionStatusID": 1,
+  "ElectionReasonDateID": null,
+  "Notes": null
+ }
+]

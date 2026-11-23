@@ -1,0 +1,42 @@
+{
+ "comment": "Slice 31 on the politician pack: a report on a party's MPs is checked, then recorded with every URL accounted for (D56). The local paper's page is read and its quote found; the party's own page cannot be read; a Parliament page is cited for a fact the recorder does not record and does not skip, so it is kept as a lead. Invented people and pages only (D29b).",
+ "today": "2026-09-25",
+ "write_policy": "auto",
+ "fetch": "record",
+ "documents": {
+  "party": "The Harbour Party has three Members of Parliament: Ada Quill, MP for Quayside; Ben Rook; and Cara Moss.",
+  "report": "# Harbour Party MPs\n\nBen Rook sits for Fenmouth: \"Ben Rook, the Harbour Party MP for Fenmouth\" (Fenmouth News, https://fenmouth-news.example/rook-office).\nThe party's own MP pages would not load: https://harbour.example/mps.\nCara Moss chairs a select committee (https://parliament.example/committees/moss).\n\n## WHERE I LOOKED\n- Fenmouth News: found.\n- harbour.example: timed out."
+ },
+ "pages": {
+  "https://fenmouth-news.example/rook-office": "sources/research-loop/fenmouth-news-rook.html"
+ },
+ "ops": [
+  {"tool": "write", "op": "event", "as": "e", "source": "https://harbour.example/our-mps", "type": "management_statement", "locator": "para. 1", "document": "party", "quote": "The Harbour Party has three Members of Parliament: Ada Quill, MP for Quayside; Ben Rook; and Cara Moss.", "published_at": "2026-03-02"},
+  {"tool": "write", "op": "entity", "as": "party", "type": "organisation", "from": "$e", "fields": {"name": "Harbour Party", "type": "political_party"}, "rejected_candidates": "none"},
+  {"tool": "write", "op": "entity", "as": "ada", "type": "person", "from": "$e", "fields": {"name": "Ada Quill", "given_name": "Ada", "surname": "Quill", "parliament_member_id": "990001", "constituency": "Quayside", "status": "sitting"}, "edges": {"member_of": "$party"}, "rejected_candidates": "none"},
+  {"tool": "write", "op": "entity", "as": "ben", "type": "person", "from": "$e", "fields": {"name": "Ben Rook", "given_name": "Ben", "surname": "Rook", "parliament_member_id": "990002", "status": "sitting"}, "edges": {"member_of": "$party"}, "rejected_candidates": "none"},
+  {"tool": "write", "op": "entity", "as": "cara", "type": "person", "from": "$e", "fields": {"name": "Cara Moss", "given_name": "Cara", "surname": "Moss", "parliament_member_id": "990003", "status": "sitting"}, "edges": {"member_of": "$party"}, "rejected_candidates": "none"},
+  {"tool": "review", "op": "merge", "all": true, "confirm": ["entity"], "by": "user", "why": "invented fixture people"},
+  {"tool": "write", "op": "scope_add", "name": "harbour-mps", "type": "person", "anchor": "$party", "anchor_edges": ["member_of"], "criteria": "sitting MPs who currently take the Harbour Party whip"},
+  {"tool": "write", "op": "channels_from_pack", "scope": "harbour-mps"}
+ ],
+ "read": [
+  {"op": "check_report", "set": "harbour-mps", "report": "report", "comment": "three pages cited, one read, and its quote found; the page names Ben Rook"}
+ ],
+ "then": [
+  {"tool": "write", "op": "sweep_record", "scope": "harbour-mps", "comment": "Ben Rook's seat from the page; the party page that would not load is a search that came up empty; the committee page is neither recorded nor skipped, so it is kept as a lead", "results": {
+    "researcher": "deep-research",
+    "report_document": "report",
+    "checked": [{"channel": "whip-and-by-elections", "note": "Fenmouth News read; harbour.example/mps timed out"}],
+    "documents": [
+     {"url": "https://fenmouth-news.example/rook-office", "source_type": "reporting", "published_at": "2026-09-19",
+      "mentions": [{"entity_text": "Ben Rook", "type": "person", "property": "constituency", "value": "Fenmouth", "locator": "para. 1", "quote": "Ben Rook, the Harbour Party MP for Fenmouth"}]}
+    ],
+    "outcomes": [{"entity": "$cara", "property": "constituency", "outcome": "unreachable", "note": "https://harbour.example/mps timed out"}]
+  }},
+  {"tool": "review", "op": "merge", "all": true, "by": "user", "why": "the run's evidence"}
+ ],
+ "read_after": [
+  {"op": "sweep_brief", "set": "harbour-mps", "comment": "Ben Rook's seat is held; the committee page is a lead, and the party page is under ALREADY TRIED"}
+ ]
+}

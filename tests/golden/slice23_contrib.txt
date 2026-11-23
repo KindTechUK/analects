@@ -1,0 +1,87 @@
+merged: 8 claims, 2 entities, 1 events
+contributors: analyst (maintainer), ada (researcher), mallory (unlisted); agent analyst/mcp in *; agent analyst/tdlr in kilbrae-us
+publish (export, signed):
+<bd_id>  <cs_id>  analyst/mcp  (11 rows, 11 reviews, 1 reading(s) not shared)
+  CI: ok    <bd_id>  changeset  by analyst
+  verified.
+pull request by ada:
+  CI: ok    <bd_id>  changeset  by ada
+  verified.
+  merged into the dataset
+pull request by analyst/tdlr — “sweep kilbrae-us: tdlr”:
+  CI: ok    <bd_id>  changeset  by analyst/tdlr
+  verified.
+  merged into the dataset
+pull request by mallory:
+  CI: FAIL  <bd_id>  changeset  by mallory
+          ✗ signature: 'mallory' is not a listed contributor
+  verification failed.
+  not merged: CI failed
+pull:
+<bd_id>  yours — recorded
+<bd_id>  ada  (9 rows) — arrives staged: a maintainer decides
+<bd_id>  analyst/tdlr  “sweep kilbrae-us: tdlr”  (7 rows) — 7 staged, waiting for review
+added: 2 captures, 2 changesets, 11 claims, 2 entities, 3 events, 2 sources
+`analects review` shows what waits; `analects merge --from <who>` decides a contributor's work under the policy.
+review:
+<cs_id>  ada (human)  (2 events, 1 entities, 6 claims)  — 6 waiting
+  Hazel Yard  [new data_center]
+    ⚠ may already be 'Hazel Yard DC1' (<en_id>) — propose on fuzzy
+    ? <en_id>  new data_center (4 fields, 1 relation): name=Hazel Yard, country=US, region=TX, status=rumoured
+        ← thin creation: data_center wants external id or operator + country or owner + country. If the mention is vague, `analects defer --reason ambiguous_entity` instead.
+        ← ada is a researcher: a maintainer makes this judgement
+        ← looks like 'Hazel Yard DC1' (<en_id>)
+      1 event(s) from loma-press.example  — every quote checked
+  Alder Campus  [data_center]
+      1 event(s) from loma-press.example  — every quote checked
+      1 claim(s) across 1 property: it_power_mw
+
+<cs_id>  analyst/tdlr (assisted)  “sweep kilbrae-us: tdlr”  (1 events, 1 entities, 5 claims)  — 7 waiting
+  Hazel Yard DC1  [new data_center]
+    ⚠ may already be 'Hazel Yard' (<en_id>) — propose on fuzzy
+    ? <en_id>  new data_center (5 fields): name=Hazel Yard DC1, country=US, region=TX, status=announced +1 more
+        ← thin creation: data_center wants external id or operator + country or owner + country. If the mention is vague, `analects defer --reason ambiguous_entity` instead.
+        ← analyst/tdlr is on probation in kilbrae-us (0 of 3 accepted)
+        ← looks like 'Hazel Yard' (<en_id>)
+    ? <ev_id>  event  tdlr.texas.gov project detail “Owner: Hazel Yard DC1, LLC. Estimated cost: $380,000,000.”
+        ← analyst/tdlr is on probation in kilbrae-us (0 of 3 accepted)
+
+13 row(s) wait for you. `analects merge --all` applies everything that does not, `analects merge <id>` lands one you have looked at, `analects reject <id> --why "..."` drops it.
+merged: 1 claims, 2 events, 6 held for review
+merged: 5 claims, 1 entities
+rejected: 5 claims, 1 entities, 1 events
+publish (export, signed):
+<bd_id>  decisions  16 review(s) made since their rows were exported
+  CI: ok    <bd_id>  changeset  by analyst
+  ok    <bd_id>  changeset  by ada
+  ok    <bd_id>  changeset  by analyst/tdlr
+  ok    <bd_id>  decisions  by analyst
+  verified.
+bundle export:
+nothing new: the dataset already holds every changeset and decision.
+rebuilt from 4 bundle(s): 1 reading(s) held, 2 not shared
+
+changeset list:
+<cs_id>  closed  analyst/mcp (assisted)  staged 0, merged 11, rejected 0
+<cs_id>  closed  ada (human)  staged 0, merged 9, rejected 0
+<cs_id>  closed  analyst/tdlr (assisted)  “sweep kilbrae-us: tdlr”  [scope kilbrae-us]  staged 0, merged 0, rejected 7
+
+trace --property it_power_mw:
+Alder Campus  [data_center]  <en_id>
+created from:
+    https://kilbrae.example/news
+      press_release, 2026-06-09 · para. 1 · quote checked, capture 9941c0a651 (not shared)
+      “Kilbrae Compute develops the Alder campus in Loma County, Texas.”
+    staged 2026-09-23T12:00:00 by analyst/mcp (assisted) in <cs_id>
+    merged 2026-09-23T12:00:00 by analyst/mcp (user) via mcp: the write policy let it through — “invented fixture site”
+
+it_power_mw
+  240 MW  [projection]  <cl_id>
+      https://loma-press.example/abatement
+        reporting, 2026-09-20 · para. 1 · quote checked, capture 129287f959 (not shared)
+        “The Alder campus will reach 240 MW, the county was told on Tuesday.”
+      staged 2026-09-23T12:00:00 by ada (human) in <cs_id>
+      merged 2026-09-23T12:00:00 by analyst/mcp (user) via mcp: the write policy let it through — “user: the county reporting checks out”
+
+1 claim(s); 0 whose quote does not contain the value; 0 decided before decisions were recorded.
+Names and roles are declared by whoever ran the command, not verified (D44, D47b).

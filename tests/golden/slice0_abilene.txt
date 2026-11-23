@@ -1,0 +1,15 @@
+refused: event — quote not found in the source text (hard rule 6). Re-read the source and copy the exact words, or `analects defer --reason unsourced`.
+reused: event
+refused: claim — 'live' is not a value of status. Allowed: rumoured, announced, permitted, construction, energised, operational, expanding, paused, cancelled, decommissioned
+merged: 9 claims, 1 entities, 4 events
+
+Crusoe Abilene  [data_center]  <en_id>
+  name            Crusoe Abilene  (0.70, 1 source)
+  country         US  (0.70, 1 source)
+  region          TX  (0.70, 1 source)
+  locality        Abilene  (0.70, 1 source)
+  status          operational  (0.70, 1 source)
+  it_power_mw     1,200 MW  (0.70, 1 source)
+  capex           USD 3,400,000,000  (0.70, 1 source)
+  first_delivery  > expected: 2027-H2 (0.45, 1 source)
+  buildings       8  (0.70, 1 source)

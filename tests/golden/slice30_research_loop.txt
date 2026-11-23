@@ -1,0 +1,216 @@
+merged: 20 claims, 4 entities, 2 events
+channels from the pack: newsroom, trackers, local-press, tax-abatements, tdlr, grid-queue, epoch
+  skipped aprs-tracker: no member or candidate matches region=Scotland
+  skipped council-portals: no member or candidate matches region=Scotland
+  skipped dpea: no member or candidate matches region=Scotland
+  skipped energy-consents: no member or candidate matches region=Scotland
+  skipped statutory-notices: no member or candidate matches region=Scotland
+  skipped planit: no member or candidate matches region=Scotland
+  skipped operators: no member or candidate matches region=Scotland
+  skipped companies-house: no member or candidate matches region in [Scotland, England, Wales]
+  skipped holyrood: no member or candidate matches region=Scotland
+  skipped councillors: no member or candidate matches region=Scotland
+  skipped council-committees: no member or candidate matches region in [Scotland, England, Wales]
+  skipped scottish-press: no member or candidate matches region=Scotland
+  skipped parliament-briefings: no member or candidate matches region=Scotland
+  skipped outside-lists: no member or candidate matches region in [Scotland, England, Wales]
+  skipped planit-search: no member or candidate matches region in [England, Wales]
+  skipped planning-portals: no member or candidate matches region in [England, Wales]
+  skipped planning-inspectorate: no member or candidate matches region=England
+  skipped nsip-register: no member or candidate matches region in [England, Wales]
+  skipped pedw: no member or candidate matches region=Wales
+  skipped uk-operators: no member or candidate matches region in [England, Wales]
+  skipped uk-press: no member or candidate matches region in [England, Wales]
+sweep: checked private-list
+  candidate Quill Pad: open
+
+sweep brief kilbrae-sites (the research prompt):
+RESEARCH BRIEF: The kilbrae-sites set
+(written 2026-09-24 from what the research record holds; you do not need access to it)
+
+THE TOPIC
+  Global data center buildout — campuses, permits, interconnection, power supply.
+  This run is about the kilbrae-sites set: campuses Kilbrae develops or operates.
+
+WHAT WE HOLD (3) — known already; report one only for something new or different about it
+  Alder Campus (Loma County, TX, US): announced
+  Birch Campus (Ash County, MO, US): announced
+  Cedar Campus (AB, CA): announced
+
+WHAT TO FIND — most needed first
+  1. Alder Campus — status: we hold announced since 2026-02-10 (https://kilbrae.example/news).
+     - status: unverified update → construction (0.45, 1 source: loma-ledger.example)
+     - status: the best source for announced is 226 days old (wants one under 180 while announced) — look for a newer one
+     What stage is it at now, and on what date did it reach it? Quote the words that say so, and the date. Why: one source says something new: find a second, independent one that confirms it, or one that does not; our best source is old for this stage: find a newer one.
+  2. Birch Campus — status: we hold announced since 2026-02-10 (https://kilbrae.example/news).
+     - status: the best source for announced is 226 days old (wants one under 180 while announced) — look for a newer one
+     What stage is it at now, and on what date did it reach it? Quote the words that say so, and the date. Why: our best source is old for this stage: find a newer one.
+  3. Cedar Campus — status: we hold announced since 2026-02-10 (https://kilbrae.example/news).
+     - status: the best source for announced is 226 days old (wants one under 180 while announced) — look for a newer one
+     What stage is it at now, and on what date did it reach it? Quote the words that say so, and the date. Why: our best source is old for this stage: find a newer one.
+
+WHERE TO LOOK — the channels, and what earlier runs found there
+  epoch [importer] — never looked at; imported by whoever records this run: nothing to search
+  grid-queue [register, discovery] — never looked at  DUE
+    how: the grid operator's large-load interconnection reporting (ERCOT, for the Texas members)
+    playbook: In ERCOT (Texas), large-load interconnection data is published AGGREGATED by rule: no customer names, no per-project MW, no per-project dates, and (as of the June 2026 working-group deck) no county breakout either — totals come by load zone, weather zone, transmission provider, size and type only. So this channel cannot find or confirm a site, and cannot even place load in a member's county. Read the newest large-load status deck (LLWG or TAC) and the market notices; record any rule that names a member's county (a study requirement, a moratorium) as context in the sweep note, and nothing else. Check it quarterly, and first thing whenever a deck adds county detail.
+    trap: Never infer that a zone's or county's load is a member's project: the totals are many times any one campus.
+    trap: ercot.com blocks automated reads; the documents are readable through a text proxy (r.jina.ai) or the PUCT filings. The zone charts are images and do not survive the proxy.
+    trap: Batch Zero replaced the old large-load process in July 2026 and classifications were provisional in September: the next meaningful check is December 2026.
+    trap: Third-party ERCOT queue trackers carry the same aggregates; their project rows lack county and point of interconnection.
+    it points at things; find the primary page before reporting a fact from it
+  local-press [press, discovery] — never looked at  DUE
+    how: local news by county, not by company name: Loma County, Ash County; and 'Kilbrae Compute data center' with each county seat
+    playbook: Search county by county, and by county seat, not by the company: a small paper writes 'the data center' and names the developer once, often only in the SPV's name. Cover every member's county, then the neighbouring ones. This is the channel that finds status changes — votes, permits, construction starts, withdrawals — so for each member return the document and the sentences that state what changed, as a `documents` entry with mentions.
+    trap: Weekly papers often carry no per-article date; take the date from the issue or the event described.
+    trap: Many local sites are paywalled: the lede is usually quotable, and the full text is not. Never quote a search-result snippet as if you had read the page.
+    trap: A county's approval of a reinvestment zone is a first step, not an abatement and not a permit.
+    it points at things; find the primary page before reporting a fact from it
+  newsroom [newsroom, discovery] — never looked at  DUE
+    how: Kilbrae Compute's own newsroom — list EVERY post, not a search: campuses are announced there first
+    playbook: Walk the newsroom's pagination to the last page and list every post; a search box will not do — posts that name a site in passing never match a query for it. Read each post's body, not the card. Record a candidate for every named site, campus or modular deployment, anywhere in the world. Ignore funding, hires, board changes, product launches and partnerships with no site. Expect most members NOT to appear: a developer announces the campuses it has a customer for, so the newsroom is the wrong channel for early sites.
+    trap: A post often names a site only in a quote or an aside ('our project in Claude'); read the body.
+    trap: Listing pages are often JS-rendered: fetch with curl and read the text.
+    trap: Posts that only link out to outside press are not evidence; follow to the outlet.
+    it points at things; find the primary page before reporting a fact from it
+  tax-abatements [register, discovery] — never looked at  DUE
+    how: county commissioners' agendas for tax abatements and reinvestment zones (Texas Chapter 312), where early sites appear before any announcement: Loma County, Ash County
+    playbook: Texas counties designate a reinvestment zone (Chapter 312) and then negotiate an abatement; both are public and both predate any company announcement. Search the county's own site for agendas, minutes and executed agreements, and the local paper for the vote. An executed agreement names the SPV, the acreage, the phases and the capital costs, and is signed by someone at the developer — which is often the only document tying the site to the company.
+    trap: A zone is named for the company ('X County <Developer> RZ 2026') even when the counterparty is an SPV.
+    trap: A rejected abatement is not a dead project: check for a revised agreement weeks later.
+    trap: Some counties have no zoning at all, so no county vote will ever happen — absence of a vote is not absence of a project.
+    it points at things; find the primary page before reporting a fact from it
+  tdlr [register, discovery] — never looked at  DUE
+    how: Texas TDLR TABS project search by owner name, including the SPVs sites are filed under — searching the company name finds only a few
+    playbook: Every Texas building project registers with TDLR's Architectural Barriers system. JSON search: POST https://www.tdlr.texas.gov/TABS/Search/SearchProjects with DataTables params (draw, start, length, order[0][column]=3, columns[3][data]=ProjectCreatedOn) plus ONE text filter — OwnerName, FacilityName, ProjectName or ArchitectName. Detail page: /TABS/Search/Project/<TABS number>. Data centres are filed under single-purpose companies named "<site> DC<n>, LLC" ("<town> DC1", "<town> DC9"), usually at the developer's head office, so query DC1, DC2, DC3, DC9 — the company's own name returns almost nothing. The detail page gives the facility name, address, county, estimated cost and dates; one campus is many filings (core & shell, then tenant improvement).
+    trap: LocationCity and LocationCounty take codes: free text returns the whole register.
+    trap: Abandon any query returning more than ~300 rows; a multi-word owner filter ORs the words.
+    trap: It throttles under heavy paging: 10 seconds between requests, about 25 requests a sweep.
+    trap: curl may fail to resolve the host: add --resolve www.tdlr.texas.gov:443:<ip> -4.
+    trap: An SPV name matching the convention is not proof of ownership: corroborate before treating it as evidence.
+    it points at things; find the primary page before reporting a fact from it
+  trackers [tracker, discovery] — never looked at  DUE
+    how: at least three trackers for Kilbrae Compute (Baxtel, DataCenterMap, Compute Atlas, cleanview, usdatamap) — discovery only, never evidence
+    playbook: Use three or more, because each misses different sites, and read each one's FULL listing for the company rather than its first page. Some publish the underlying data (an /api endpoint or a bundled JS dataset) — that is quicker and complete. A tracker only points: for every new site, find the primary document (company release, county record, regulator filing, local reporting) before anything is written. Trackers also carry stale or mis-geocoded rows: treat a site that only one tracker has, with no primary source, as unsourced rather than real.
+    trap: Several block automated reads (429/403). Say which you could not read; a Wayback snapshot may be stale.
+    trap: A tracker may attribute a site to the tenant or the landowner rather than the developer.
+    trap: Buildings and phases are often separate rows: group them under the campus.
+    it points at things; find the primary page before reporting a fact from it
+
+HOW TO ANSWER
+  - Write your findings as a normal report, in your own words and structure.
+  - For every fact, give the URL of the page that states it and, where you can, the exact words it rests on. A search-result snippet or a summary is not a page you read: say so when that is all you have.
+  - A status is a step: give the date it happened, not the date it was reported.
+  - A figure keeps the unit the source writes; a forecast is labelled as one.
+  - Only what is new or different from WHAT WE HOLD needs reporting; a newer or independent source for something we hold is worth giving.
+  - End with a section headed WHERE I LOOKED: every source, search or register you tried, one line each, saying whether it found something, found nothing new, or could not be read (and why: paywall, blocked, a PDF, gone). Add anything you learnt about how to search one of the channels, and any leads you saw and did not follow.
+  - Then a line headed WHAT I USED: the model you ran as and, if your tool shows them, its token counts (input, input read from a cache, output) and how many searches and pages you read. If it shows no counts, say so: "not shown" is an answer, and a guess is not.
+  - Read each page through analects: `analects read <url> --out <file>` and give that file as `text_file`, or, with no shell, read(op="page", url=…) and quote from its `text`. For a document a portal lists, name the page listing it too (`--via`, or via=…). If analects cannot read it, say `unreachable`: do not fetch it another way.
+
+--- later that week ---
+sweep: checked local-press
+  document https://lomacounty.example/notices/alder: fetched, staged 1 claim, 1 event
+  document https://ash-courier.example/birch: error — https://ash-courier.example/birch returned 403. Many sources refuse automated requests; open it yourself and pass the text with --text-file.
+  new channel(s): utility-board
+  searches: 1 nothing newer, 1 unreachable
+  lead kept: A Kilbrae SPV, Hollis DC1 LLC, registered in Hollis County in August; not followed
+  learnt about local-press (trap): The Ash County Courier blocks automated reads; its print edition is on the county library's site
+  report kept with the sweep
+  report: 2 URL(s) cited — 2 documents, 0 left over
+merged: 1 claims, 1 deferred, 1 events
+
+sweep brief kilbrae-sites (the research prompt):
+RESEARCH BRIEF: The kilbrae-sites set
+(written 2026-09-24 from what the research record holds; you do not need access to it)
+
+THE TOPIC
+  Global data center buildout — campuses, permits, interconnection, power supply.
+  This run is about the kilbrae-sites set: campuses Kilbrae develops or operates.
+
+WHAT WE HOLD (3) — known already; report one only for something new or different about it
+  Alder Campus (Loma County, TX, US): construction
+  Birch Campus (Ash County, MO, US): announced
+  Cedar Campus (AB, CA): announced
+
+WHAT TO FIND — most needed first
+  Every open gap in what we hold was searched recently (see ALREADY TRIED). Look for what is new: members we have not found, and changes to those we have.
+
+  Leads seen and not followed:
+    - A Kilbrae SPV, Hollis DC1 LLC, registered in Hollis County in August; not followed (https://sos.example/hollis-dc1)
+
+WHERE TO LOOK — the channels, and what earlier runs found there
+  epoch [importer] — never looked at; imported by whoever records this run: nothing to search
+  grid-queue [register, discovery] — never looked at  DUE
+    how: the grid operator's large-load interconnection reporting (ERCOT, for the Texas members)
+    playbook: In ERCOT (Texas), large-load interconnection data is published AGGREGATED by rule: no customer names, no per-project MW, no per-project dates, and (as of the June 2026 working-group deck) no county breakout either — totals come by load zone, weather zone, transmission provider, size and type only. So this channel cannot find or confirm a site, and cannot even place load in a member's county. Read the newest large-load status deck (LLWG or TAC) and the market notices; record any rule that names a member's county (a study requirement, a moratorium) as context in the sweep note, and nothing else. Check it quarterly, and first thing whenever a deck adds county detail.
+    trap: Never infer that a zone's or county's load is a member's project: the totals are many times any one campus.
+    trap: ercot.com blocks automated reads; the documents are readable through a text proxy (r.jina.ai) or the PUCT filings. The zone charts are images and do not survive the proxy.
+    trap: Batch Zero replaced the old large-load process in July 2026 and classifications were provisional in September: the next meaningful check is December 2026.
+    trap: Third-party ERCOT queue trackers carry the same aggregates; their project rows lack county and point of interconnection.
+    it points at things; find the primary page before reporting a fact from it
+  local-press [press, discovery] — last looked 2026-09-24
+    how: local news by county, not by company name: Loma County, Ash County; and 'Kilbrae Compute data center' with each county seat
+    playbook: Search county by county, and by county seat, not by the company: a small paper writes 'the data center' and names the developer once, often only in the SPV's name. Cover every member's county, then the neighbouring ones. This is the channel that finds status changes — votes, permits, construction starts, withdrawals — so for each member return the document and the sentences that state what changed, as a `documents` entry with mentions.
+    trap: Weekly papers often carry no per-article date; take the date from the issue or the event described.
+    trap: Many local sites are paywalled: the lede is usually quotable, and the full text is not. Never quote a search-result snippet as if you had read the page.
+    trap: A county's approval of a reinvestment zone is a first step, not an abatement and not a permit.
+    learnt 2026-09-24: trap: The Ash County Courier blocks automated reads; its print edition is on the county library's site
+    last run: Loma Ledger and Loma County notices read in full; the Ash County Courier refuses automated reads
+    it points at things; find the primary page before reporting a fact from it
+  newsroom [newsroom, discovery] — never looked at  DUE
+    how: Kilbrae Compute's own newsroom — list EVERY post, not a search: campuses are announced there first
+    playbook: Walk the newsroom's pagination to the last page and list every post; a search box will not do — posts that name a site in passing never match a query for it. Read each post's body, not the card. Record a candidate for every named site, campus or modular deployment, anywhere in the world. Ignore funding, hires, board changes, product launches and partnerships with no site. Expect most members NOT to appear: a developer announces the campuses it has a customer for, so the newsroom is the wrong channel for early sites.
+    trap: A post often names a site only in a quote or an aside ('our project in Claude'); read the body.
+    trap: Listing pages are often JS-rendered: fetch with curl and read the text.
+    trap: Posts that only link out to outside press are not evidence; follow to the outlet.
+    it points at things; find the primary page before reporting a fact from it
+  tax-abatements [register, discovery] — never looked at  DUE
+    how: county commissioners' agendas for tax abatements and reinvestment zones (Texas Chapter 312), where early sites appear before any announcement: Loma County, Ash County
+    playbook: Texas counties designate a reinvestment zone (Chapter 312) and then negotiate an abatement; both are public and both predate any company announcement. Search the county's own site for agendas, minutes and executed agreements, and the local paper for the vote. An executed agreement names the SPV, the acreage, the phases and the capital costs, and is signed by someone at the developer — which is often the only document tying the site to the company.
+    trap: A zone is named for the company ('X County <Developer> RZ 2026') even when the counterparty is an SPV.
+    trap: A rejected abatement is not a dead project: check for a revised agreement weeks later.
+    trap: Some counties have no zoning at all, so no county vote will ever happen — absence of a vote is not absence of a project.
+    it points at things; find the primary page before reporting a fact from it
+  tdlr [register, discovery] — never looked at  DUE
+    how: Texas TDLR TABS project search by owner name, including the SPVs sites are filed under — searching the company name finds only a few
+    playbook: Every Texas building project registers with TDLR's Architectural Barriers system. JSON search: POST https://www.tdlr.texas.gov/TABS/Search/SearchProjects with DataTables params (draw, start, length, order[0][column]=3, columns[3][data]=ProjectCreatedOn) plus ONE text filter — OwnerName, FacilityName, ProjectName or ArchitectName. Detail page: /TABS/Search/Project/<TABS number>. Data centres are filed under single-purpose companies named "<site> DC<n>, LLC" ("<town> DC1", "<town> DC9"), usually at the developer's head office, so query DC1, DC2, DC3, DC9 — the company's own name returns almost nothing. The detail page gives the facility name, address, county, estimated cost and dates; one campus is many filings (core & shell, then tenant improvement).
+    trap: LocationCity and LocationCounty take codes: free text returns the whole register.
+    trap: Abandon any query returning more than ~300 rows; a multi-word owner filter ORs the words.
+    trap: It throttles under heavy paging: 10 seconds between requests, about 25 requests a sweep.
+    trap: curl may fail to resolve the host: add --resolve www.tdlr.texas.gov:443:<ip> -4.
+    trap: An SPV name matching the convention is not proof of ownership: corroborate before treating it as evidence.
+    it points at things; find the primary page before reporting a fact from it
+  trackers [tracker, discovery] — never looked at  DUE
+    how: at least three trackers for Kilbrae Compute (Baxtel, DataCenterMap, Compute Atlas, cleanview, usdatamap) — discovery only, never evidence
+    playbook: Use three or more, because each misses different sites, and read each one's FULL listing for the company rather than its first page. Some publish the underlying data (an /api endpoint or a bundled JS dataset) — that is quicker and complete. A tracker only points: for every new site, find the primary document (company release, county record, regulator filing, local reporting) before anything is written. Trackers also carry stale or mis-geocoded rows: treat a site that only one tracker has, with no primary source, as unsourced rather than real.
+    trap: Several block automated reads (429/403). Say which you could not read; a Wayback snapshot may be stale.
+    trap: A tracker may attribute a site to the tenant or the landowner rather than the developer.
+    trap: Buildings and phases are often separate rows: group them under the campus.
+    it points at things; find the primary page before reporting a fact from it
+  utility-board [register, discovery] — never looked at  DUE
+    how: the electric co-op board's monthly minutes, where load requests appear first
+    it points at things; find the primary page before reporting a fact from it
+
+ALREADY TRIED — searched recently: nothing new, confirmed as held, or could not be read; try another way or leave it
+  Birch Campus — status: unreachable 2026-09-24: https://ash-courier.example/birch returned 403
+  Cedar Campus — status: nothing newer 2026-09-24: Alberta Utilities Commission and Kilbrae's newsroom: nothing since February
+
+HOW TO ANSWER
+  - Write your findings as a normal report, in your own words and structure.
+  - For every fact, give the URL of the page that states it and, where you can, the exact words it rests on. A search-result snippet or a summary is not a page you read: say so when that is all you have.
+  - A status is a step: give the date it happened, not the date it was reported.
+  - A figure keeps the unit the source writes; a forecast is labelled as one.
+  - Only what is new or different from WHAT WE HOLD needs reporting; a newer or independent source for something we hold is worth giving.
+  - End with a section headed WHERE I LOOKED: every source, search or register you tried, one line each, saying whether it found something, found nothing new, or could not be read (and why: paywall, blocked, a PDF, gone). Add anything you learnt about how to search one of the channels, and any leads you saw and did not follow.
+  - Then a line headed WHAT I USED: the model you ran as and, if your tool shows them, its token counts (input, input read from a cache, output) and how many searches and pages you read. If it shows no counts, say so: "not shown" is an answer, and a guess is not.
+  - Read each page through analects: `analects read <url> --out <file>` and give that file as `text_file`, or, with no shell, read(op="page", url=…) and quote from its `text`. For a document a portal lists, name the page listing it too (`--via`, or via=…). If analects cannot read it, say `unreachable`: do not fetch it another way.
+
+brief:
+Birch Campus  [data_center]  <en_id>
+status: announced (since 2026-02-10)
+truth: (none yet — `analects truth <entity> --set "..."`)
+stale:
+  - status: the best source for announced is 226 days old (wants one under 180 while announced) — look for a newer one
+relations: developer Kilbrae Compute
+tried:
+  - status: unreachable 2026-09-24 — https://ash-courier.example/birch returned 403

@@ -1,0 +1,43 @@
+{
+ "items": [
+  {
+   "kind": "corporate-entity-person-with-significant-control",
+   "name": "FIRTH CAPITAL S.A R.L.",
+   "notified_on": "2023-11-01",
+   "natures_of_control": [
+    "ownership-of-shares-75-to-100-percent-as-firm"
+   ],
+   "address": {
+    "premises": "1",
+    "address_line_1": "Invented Street"
+   },
+   "identification": {
+    "legal_authority": "Companies Act 2006",
+    "legal_form": "Private Company Limited By Shares",
+    "place_registered": "Registre de Commerce et des Soci\u00e9t\u00e9s",
+    "registration_number": "B999999",
+    "country_registered": "Luxembourg"
+   },
+   "links": {
+    "self": "/x"
+   },
+   "etag": "e"
+  },
+  {
+   "kind": "super-secure-person-with-significant-control",
+   "description": "super-secure-persons-with-significant-control",
+   "ceased": false,
+   "links": {
+    "self": "/s"
+   }
+  }
+ ],
+ "total_results": 2,
+ "active_count": 2,
+ "ceased_count": 0,
+ "items_per_page": 100,
+ "start_index": 0,
+ "links": {
+  "self": "/z"
+ }
+}

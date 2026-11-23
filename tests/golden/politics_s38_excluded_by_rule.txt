@@ -1,0 +1,39 @@
+merged: 21 claims, 4 entities, 1 events
+sweep: checked gazette-mp-list
+  candidate Ada Quill: matched — <en_id>
+  candidate Eli Invented: excluded — not a sitting MP: a candidate, a peer, or a former member
+  candidate Dana Invented: open
+  new channel(s): gazette-mp-list
+refused: sweep_record — candidate 'Finn Invented' is excluded by a rule harbour-mps does not declare: 'not in the party'
+
+sweep plan harbour-mps:
+scope harbour-mps  [person]
+  members: any current member_of edge to Harbour Party
+  criteria: sitting MPs who currently take the Harbour Party whip
+  excludes: not a sitting MP: a candidate, a peer, or a former member  (judgement)
+
+3 member(s)
+  Ada Quill  (attention 5)
+  Ben Rook  (attention 5)
+  Cara Moss  (attention 5)
+
+coverage: no source states how many there should be (`analects coverage add` when one does)
+
+found against each channel's names (D59)
+  gazette-mp-list: 3 name(s) — 1 matched, 1 excluded, 1 open (1 of 2 in scope held: 50%)
+
+channels
+  gazette-mp-list  [list, discovery]  last 2026-09-10, 0d ago by analyst/mcp
+      the Invented Harbour Gazette's list of the party's MPs
+
+open candidates
+  <cd_id>  Dana Invented  via gazette-mp-list
+
+decided, not members
+  Eli Invented  excluded: not a sitting MP: a candidate, a peer, or a former member  (agent via mcp)
+
+gaps: expect.required 3, expect.required_when 3  (`analects gaps --scope harbour-mps`)
+
+members needing attention: Ada Quill (5), Ben Rook (5), Cara Moss (5)
+
+next: 0 channel(s) due, 1 open candidate(s)

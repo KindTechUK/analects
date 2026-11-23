@@ -1,0 +1,215 @@
+merged: 31 claims, 6 entities, 3 events
+channels from the pack: newsroom, trackers, local-press, tax-abatements, tdlr, grid-queue, epoch
+  skipped aprs-tracker: no member or candidate matches region=Scotland
+  skipped council-portals: no member or candidate matches region=Scotland
+  skipped dpea: no member or candidate matches region=Scotland
+  skipped energy-consents: no member or candidate matches region=Scotland
+  skipped statutory-notices: no member or candidate matches region=Scotland
+  skipped planit: no member or candidate matches region=Scotland
+  skipped operators: no member or candidate matches region=Scotland
+  skipped companies-house: no member or candidate matches region in [Scotland, England, Wales]
+  skipped holyrood: no member or candidate matches region=Scotland
+  skipped councillors: no member or candidate matches region=Scotland
+  skipped council-committees: no member or candidate matches region in [Scotland, England, Wales]
+  skipped scottish-press: no member or candidate matches region=Scotland
+  skipped parliament-briefings: no member or candidate matches region=Scotland
+  skipped outside-lists: no member or candidate matches region in [Scotland, England, Wales]
+  skipped planit-search: no member or candidate matches region in [England, Wales]
+  skipped planning-portals: no member or candidate matches region in [England, Wales]
+  skipped planning-inspectorate: no member or candidate matches region=England
+  skipped nsip-register: no member or candidate matches region in [England, Wales]
+  skipped pedw: no member or candidate matches region=Wales
+  skipped uk-operators: no member or candidate matches region in [England, Wales]
+  skipped uk-press: no member or candidate matches region in [England, Wales]
+sweep: checked newsroom
+  candidate Alder Campus: matched — <en_id>
+  candidate Fir Energy Park: excluded — country!=US
+  candidate Grove Pad: open
+merged: 1 coverage, 1 events
+sweep: checked local-press
+  document https://loma-county-press.example/abatement: staged 1 claim, 1 event
+    refused Alder Campus: this quote is not in the document. Re-read it and copy the exact words, or drop the claim.
+merged: 1 events, 1 held for review
+
+sweep plan kilbrae-us:
+scope kilbrae-us  [data_center]
+  members: any current developer, operator edge to Kilbrae Compute
+  criteria: AI campuses Kilbrae develops or operates, in the United States
+  excludes: country!=US
+  excludes: orbital: no site or country  (judgement)
+
+3 member(s), 1 held out by an exclusion
+  Dunmore Site
+  Alder Campus
+  Birch Campus
+  - Cedar Campus  excluded: country!=US
+
+coverage
+  kilbrae.example (2026-06-09): 5 contracted campuses — the scope has 3 and holds 1 out by a rule: at least 1 not found
+
+found against each channel's names (D59)
+  newsroom: 3 name(s) — 1 matched, 1 excluded, 1 open (1 of 2 in scope held: 50%)
+
+channels
+  epoch  [importer, evidence, every 30d]  never checked  DUE
+      kg import epoch-data-centers <latest archive>
+  grid-queue  [register, discovery, every 90d]  never checked  DUE
+      the grid operator's large-load interconnection reporting (ERCOT, for the Texas members)
+  local-press  [press, discovery, every 30d]  last 2026-09-22, 0d ago by analyst/mcp
+      local news by county, not by company name: Loma County, Ash County; and 'Kilbrae Compute data center' with each county seat
+  newsroom  [newsroom, discovery, every 14d]  last 2026-09-22, 0d ago by analyst/mcp
+      Kilbrae Compute's own newsroom — list EVERY post, not a search: campuses are announced there first
+  tax-abatements  [register, discovery, every 30d]  never checked  DUE
+      county commissioners' agendas for tax abatements and reinvestment zones (Texas Chapter 312), where early sites appear before any announcement: Loma County, Ash County
+  tdlr  [register, discovery, every 30d]  never checked  DUE
+      Texas TDLR TABS project search by owner name, including the SPVs sites are filed under — searching the company name finds only a few
+  trackers  [tracker, discovery, every 30d]  never checked  DUE
+      at least three trackers for Kilbrae Compute (Baxtel, DataCenterMap, Compute Atlas, cleanview, usdatamap) — discovery only, never evidence
+
+open candidates
+  <cd_id>  Grove Pad  via newsroom
+
+decided, not members
+  Fir Energy Park  excluded: country!=US  (agent via mcp)
+
+next: 5 channel(s) due (epoch, grid-queue, tax-abatements, tdlr, trackers), 1 open candidate(s)
+
+sweep brief kilbrae-us / tdlr:
+Sweep one channel of the scope kilbrae-us: tdlr [register, discovery]
+
+WHO BELONGS: AI campuses Kilbrae develops or operates, in the United States
+  excluded: country!=US
+  excluded: orbital: no site or country  (judgement)
+
+THE CHANNEL: Texas TDLR TABS project search by owner name, including the SPVs sites are filed under — searching the company name finds only a few
+  applies to: region=TX
+  never checked: cover its whole history
+
+HOW:
+  Every Texas building project registers with TDLR's Architectural Barriers system.
+  JSON search: POST https://www.tdlr.texas.gov/TABS/Search/SearchProjects with
+  DataTables params (draw, start, length, order[0][column]=3,
+  columns[3][data]=ProjectCreatedOn) plus ONE text filter — OwnerName,
+  FacilityName, ProjectName or ArchitectName. Detail page:
+  /TABS/Search/Project/<TABS number>.
+  Data centres are filed under single-purpose companies named "<site> DC<n>, LLC"
+  ("<town> DC1", "<town> DC9"), usually at the developer's head office, so
+  query DC1, DC2, DC3, DC9 — the company's own name returns almost nothing. The
+  detail page gives the facility name, address, county, estimated cost and dates;
+  one campus is many filings (core & shell, then tenant improvement).
+
+WHAT GOES WRONG:
+  - LocationCity and LocationCounty take codes: free text returns the whole register.
+  - Abandon any query returning more than ~300 rows; a multi-word owner filter ORs the words.
+  - It throttles under heavy paging: 10 seconds between requests, about 25 requests a sweep.
+  - curl may fail to resolve the host: add --resolve www.tdlr.texas.gov:443:<ip> -4.
+  - An SPV name matching the convention is not proof of ownership: corroborate before treating it as evidence.
+
+WHAT COUNTS AS EVIDENCE HERE: The project detail page is an `official_record`: quote its fields verbatim.
+
+MEMBERS (3) — a candidate that is one of these is not new; say which in `member`:
+  Dunmore Site  (Loma County, TX, US)
+  Alder Campus  (Loma County, TX, US)
+  Birch Campus  (Ash County, MO, US)
+  - Cedar Campus: held out by country!=US
+
+ALREADY DECIDED — do not report these again under a new name:
+  … and 1 other decided on other channels (a name seen before is recognised when you record it)
+
+OPEN, still unplaced — a document that settles one is worth more than a new name:
+  Grove Pad  (newsroom)
+
+HOW MANY THERE SHOULD BE: kilbrae.example says 5 contracted campuses; the scope has 3
+
+THE RULES:
+  - A channel with role `discovery` points at candidates; it is never evidence. Find the primary document (the company, the regulator, the register, local reporting) before anything is written.
+  - Every value needs a source URL, a locator and the exact words, checked against the whole text you read (`analects check`).
+  - Resolve every candidate: matched, added, excluded under a named rule of this scope, or unsourced — never silently dropped.
+  - A statement of how many there are ("five campuses") is coverage: stage it with `analects coverage add`, citing the event.
+  - New entities go through the write policy. Report what is waiting; do not merge on the user's behalf unless they said so, and then say so in --why.
+
+DO NOT: write to the graph; run any analects command; quote a search-result snippet or a summary as if you had read the page
+
+RETURN exactly this JSON (drop keys you have nothing for):
+{
+ "researcher": "tdlr",
+ "checked": [
+  {
+   "channel": "<this channel>",
+   "note": "<what you covered, and what you could not read>"
+  }
+ ],
+ "candidates": [
+  {
+   "name": "<the site as the source names it>",
+   "channel": "<this channel>",
+   "url": "<where you saw it>",
+   "fields": {
+    "country": "<ISO code: US, GB>",
+    "region": "<state, province, or UK nation>",
+    "county": "<US county, where it applies>",
+    "planning_authority": "<UK council, where it applies>"
+   },
+   "note": "<one line: what the source says>",
+   "member": "<the member it already is, or null>",
+   "same_as": "<a candidate already recorded for the same thing, or null>",
+   "added_as": "<the entity_text you gave it in documents, when it is a new site, or null>"
+  }
+ ],
+ "documents": [
+  {
+   "url": "<the primary document>",
+   "source_type": "<one of: aggregator | llm_inference | management_statement | official_record | press_release | primary_filing | reporting | satellite_or_sensor>",
+   "published_at": "<YYYY-MM-DD>",
+   "text_file": "<file you saved the whole page text to>",
+   "mentions": [
+    {
+     "entity_text": "<the member or new site>",
+     "type": "<entity type>",
+     "property": "<a property; for a relation leave this out and give edge instead>",
+     "edge": "<for a relation only: developer | operator | owner | \u2026; leave this out for a property>",
+     "value": "<the value as the source states it, its bound or range kept ('up to 225', '20-100', 'about 200'); or the other entity for an edge>",
+     "note": "<prose for the reviewer: what the value does not say (IT load or grid?). It is not stored with the claim, so never put a figure here>",
+     "locator": "<where in the document>",
+     "quote": "<the exact words, copied from the text>"
+    }
+   ]
+  }
+ ],
+ "leads": [
+  {
+   "text": "<something seen and not followed>",
+   "url": "<where>"
+  }
+ ],
+ "lessons": [
+  {
+   "channel": "<this channel>",
+   "kind": "<playbook | trap>",
+   "text": "<what you learnt about working it>"
+  }
+ ],
+ "run": {
+  "usage": [
+   {
+    "provider": "<anthropic | google | openai | mistral | \u2026>",
+    "model": "<the model, as the tool names it>",
+    "known": "<measured | reported | estimated | unknown>",
+    "basis": "<how you know: API usage fields, a CLI's session log, a console, or 'the app shows none'>",
+    "requests": "<model calls, or null>",
+    "tokens": {
+     "input": "<fresh input>",
+     "cached_input": "<input read from a cache>",
+     "cache_write": "<input written to a cache>",
+     "output": "<output, reasoning included>",
+     "reasoning": "<of which reasoning>"
+    },
+    "tools": {
+     "web_searches": "<searches>",
+     "page_fetches": "<pages read>"
+    },
+    "active_seconds": "<time the run spent working, or null>"
+   }
+  ]
+ }
+}

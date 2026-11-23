@@ -1,0 +1,22 @@
+{
+ "company_name": "INVENTED FIRTH DC PROJECT 2 LTD",
+ "company_number": "SC700002",
+ "company_status": "active",
+ "date_of_creation": "2024-03-01",
+ "jurisdiction": "scotland",
+ "type": "ltd",
+ "registered_office_address": {
+  "address_line_1": "1 Invented Street",
+  "locality": "Firthmouth",
+  "postal_code": "ZZ1 1ZZ",
+  "country": "Scotland"
+ },
+ "sic_codes": [
+  "63110"
+ ],
+ "previous_company_names": [],
+ "links": {
+  "self": "/company/SC700002"
+ },
+ "can_file": true
+}

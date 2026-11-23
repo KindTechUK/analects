@@ -1,0 +1,408 @@
+{
+  "comment": "Slice 38: England and Wales (D64, D64b). Real applications and cases, replayed from captures reduced to the rows each reader reads: an Atrium register in three skins (Redcar, Vale of White Horse, Bridgend \u2014 whose Easting and Northing place it), Idox in England (Thurrock: 969 comments, 967 objections), Ocella (Hillingdon), Agile's JSON record (Slough), an appeal on the Planning Inspectorate's casework portal (Poyle, allowed after an inquiry), the national infrastructure register (SDC M40 Campus, a data centre in the regime since 2026) and PEDW (the Global Centre of Rail Excellence's data centre, which Welsh Ministers decide). An application on Arcus is said to have no reader, never guessed at. PlanIt's search records every hit as a candidate of its nation's scope: matched where the application is held, excluded by the scope's rule where it is a condition discharged or a non-material amendment, open otherwise \u2014 and a Scottish hit is only counted. Each site is made first, by research, from PlanIt's record or the case that names it. The invented people planted in every capture (agents, officers, an objector, an appellant) never reach the graph.",
+  "today": "2026-09-10",
+  "write_policy": "auto",
+  "fetch": "record",
+  "pages": {
+    "https://planning.redcar-cleveland.gov.uk/Planning/Display/R/2026/0337/FFM": "sources/england/redcar-wilton.html",
+    "https://regs.thurrock.gov.uk/online-applications/applicationDetails.do?keyVal=SW5PMMQGMBJ00&activeTab=summary": "sources/england/thurrock-arena-summary.html",
+    "https://regs.thurrock.gov.uk/online-applications/applicationDetails.do?keyVal=SW5PMMQGMBJ00&activeTab=dates": "sources/england/thurrock-arena-dates.html",
+    "https://regs.thurrock.gov.uk/online-applications/applicationDetails.do?keyVal=SW5PMMQGMBJ00&activeTab=neighbourComments": "sources/england/thurrock-arena-comments.html",
+    "https://regs.thurrock.gov.uk/online-applications/applicationDetails.do?keyVal=SW5PMMQGMBJ00&activeTab=details": "sources/england/thurrock-arena-details.html",
+    "https://regs.thurrock.gov.uk/online-applications/applicationDetails.do?keyVal=SW5PMMQGMBJ00&activeTab=documents": "sources/england/thurrock-arena-documents.html",
+    "https://planning.hillingdon.gov.uk/OcellaWeb/planningDetails?from=planningSearch&reference=78343%2FAPP%2F2025%2F719": "sources/england/hillingdon-hayes.html",
+    "https://planningapi.agileapplications.co.uk/api/application/53241#client=SLOUGH": "sources/england/slough-53241.json",
+    "https://valeofwhitehorse.planning-register.co.uk/Planning/Display?applicationNumber=P25%2FV2462%2FFUL": "sources/england/vowh-didcot.html",
+    "https://acp.planninginspectorate.gov.uk/ViewCase.aspx?caseid=3366043": "sources/england/acp-3366043.html",
+    "https://national-infrastructure-consenting.planninginspectorate.gov.uk/api/applications-download": "sources/england/nsip-register.csv",
+    "https://national-infrastructure-consenting.planninginspectorate.gov.uk/projects/EN0110030": "sources/england/nsip-EN0110030.html",
+    "https://planning.bridgend.gov.uk/Planning/Display/P/25/247/HYB": "sources/wales/bridgend-waterton.html",
+    "https://planningcasework.service.gov.wales/en/achos/CAS-05134-C8C9N9": "sources/wales/pedw-CAS-05134-C8C9N9.html",
+    "https://www.planit.org.uk/api/areas/json?pg_sz=500&select=area_name%2Cgss_code%2Clong_name%2Cscraper_type%2Cplanning_url": "sources/england/planit-areas.json",
+    "https://www.planit.org.uk/api/applics/json?id_match=25%2F00573%2FOUT&auth=Thurrock": "sources/england/planit-thurrock.json",
+    "https://www.planit.org.uk/api/applics/json?id_match=R%2F2026%2F0337%2FFFM&auth=Redcar+and+Cleveland": "sources/england/planit-redcar.json",
+    "https://www.planit.org.uk/api/applics/json?id_match=78343%2FAPP%2F2025%2F719&auth=Hillingdon": "sources/england/planit-hillingdon.json",
+    "https://www.planit.org.uk/api/applics/json?id_match=P25%2FV2462%2FFUL&auth=Vale+of+White+Horse": "sources/england/planit-vowh.json",
+    "https://www.planit.org.uk/api/applics/json?id_match=P%2F00072%2F139&auth=Slough": "sources/england/planit-slough.json",
+    "https://www.planit.org.uk/api/applics/json?search=%22data+centre%22&start_date=2023-01-01&pg_sz=300&select=name%2Cuid%2Carea_name%2Capp_type%2Capp_size%2Capp_state%2Cstart_date%2Curl%2Cdescription": "sources/england/planit-search-1.json",
+    "https://www.planit.org.uk/api/applics/json?search=%22data+centre%22&start_date=2023-01-01&pg_sz=300&select=name%2Cuid%2Carea_name%2Capp_type%2Capp_size%2Capp_state%2Cstart_date%2Curl%2Cdescription&page=2": "sources/england/planit-search-2.json"
+  },
+  "ops": [
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "wilton",
+      "source": "https://www.planit.org.uk/planapplic/Redcar/R/2026/0337/FFM/",
+      "type": "aggregator",
+      "locator": "address",
+      "document": "wilton",
+      "quote": "Former Invista Site Land at Wilton International Wilton International Middlesbrough Redcar",
+      "published_at": "2026-09-10"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "type": "data_center",
+      "from": "$wilton",
+      "fields": {
+        "name": "Wilton data centre campus",
+        "country": "GB",
+        "region": "England",
+        "locality": "Redcar"
+      },
+      "rejected_candidates": "none",
+      "comment": "research makes each site, from a source that places it; the importer only attaches applications and cases"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "arena",
+      "source": "https://www.planit.org.uk/planapplic/Thurrock/25/00573/OUT/",
+      "type": "aggregator",
+      "locator": "address",
+      "document": "arena",
+      "quote": "Arena Essex And Fishing Lake Arterial Road Purfleet-on-thames Essex",
+      "published_at": "2026-09-10"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "type": "data_center",
+      "from": "$arena",
+      "fields": {
+        "name": "Arena Essex data centre",
+        "country": "GB",
+        "region": "England",
+        "locality": "Purfleet-on-Thames"
+      },
+      "rejected_candidates": "none"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "hayes",
+      "source": "https://www.planit.org.uk/planapplic/Hillingdon/78343/APP/2025/719/",
+      "type": "aggregator",
+      "locator": "address",
+      "document": "hayes",
+      "quote": "Hayes Bridge Retail Park and Heathrow Interchange UXBRIDGE ROAD HAYES UB4 0RH",
+      "published_at": "2026-09-10"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "type": "data_center",
+      "from": "$hayes",
+      "fields": {
+        "name": "Hayes data centre campus",
+        "country": "GB",
+        "region": "England",
+        "locality": "Hayes"
+      },
+      "rejected_candidates": "none"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "wexham",
+      "source": "https://www.planit.org.uk/planapplic/Slough/P/00072/139/",
+      "type": "aggregator",
+      "locator": "address",
+      "document": "wexham",
+      "quote": "Land at the Former Akzonobel Decorative Paints, Wexham Road, Slough, SL2 5DS",
+      "published_at": "2026-09-10"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "type": "data_center",
+      "from": "$wexham",
+      "fields": {
+        "name": "Wexham Road data centre",
+        "country": "GB",
+        "region": "England",
+        "locality": "Slough"
+      },
+      "rejected_candidates": "none"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "purchas",
+      "source": "https://www.planit.org.uk/planapplic/WhiteHorse/P25/V2462/FUL/",
+      "type": "aggregator",
+      "locator": "address",
+      "document": "purchas",
+      "quote": "Land at Purchas Road, Didcot, OX11 7BF",
+      "published_at": "2026-09-10"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "type": "data_center",
+      "from": "$purchas",
+      "fields": {
+        "name": "Purchas Road data centre",
+        "country": "GB",
+        "region": "England",
+        "locality": "Didcot"
+      },
+      "rejected_candidates": "none"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "spring",
+      "source": "https://www.planit.org.uk/planapplic/Wiltshire/PL/2024/05527/",
+      "type": "aggregator",
+      "locator": "description",
+      "document": "spring",
+      "quote": "extension to existing Spring Park data centre campus",
+      "published_at": "2026-09-10"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "type": "data_center",
+      "from": "$spring",
+      "fields": {
+        "name": "Spring Park data centre campus",
+        "country": "GB",
+        "region": "England",
+        "locality": "Corsham"
+      },
+      "rejected_candidates": "none"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "poyle",
+      "source": "https://acp.planninginspectorate.gov.uk/ViewCase.aspx?caseid=3366043",
+      "type": "official_record",
+      "locator": "Site Address",
+      "document": "poyle",
+      "quote": "Manor Farm and land north of Wraysbury Reservoir",
+      "published_at": "2026-09-10"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "type": "data_center",
+      "from": "$poyle",
+      "fields": {
+        "name": "Poyle data centre",
+        "country": "GB",
+        "region": "England",
+        "locality": "Slough"
+      },
+      "rejected_candidates": "none"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "sdc",
+      "source": "https://national-infrastructure-consenting.planninginspectorate.gov.uk/projects/EN0110030",
+      "type": "official_record",
+      "locator": "About the project",
+      "document": "sdc",
+      "quote": "a data centre campus of up to three units",
+      "published_at": "2026-09-10"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "type": "data_center",
+      "from": "$sdc",
+      "fields": {
+        "name": "SDC M40 Campus data centre",
+        "country": "GB",
+        "region": "England",
+        "locality": "Gerrards Cross"
+      },
+      "rejected_candidates": "none"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "waterton",
+      "source": "https://www.planit.org.uk/planapplic/Bridgend/P/25/247/HYB/",
+      "type": "aggregator",
+      "locator": "description",
+      "document": "waterton",
+      "quote": "outline planning permission for the development of a data centre campus",
+      "published_at": "2026-09-10"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "type": "data_center",
+      "from": "$waterton",
+      "fields": {
+        "name": "Waterton data centre campus",
+        "country": "GB",
+        "region": "Wales",
+        "locality": "Bridgend"
+      },
+      "rejected_candidates": "none"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "gcre",
+      "source": "https://planningcasework.service.gov.wales/en/ceisiadaudns",
+      "type": "official_record",
+      "locator": "pinswg_projectname",
+      "document": "gcre",
+      "quote": "Global Centre of Rail Excellence and Neighbouring Hyperscale Data Centre",
+      "published_at": "2026-09-10"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "type": "data_center",
+      "from": "$gcre",
+      "fields": {
+        "name": "Global Centre of Rail Excellence data centre",
+        "country": "GB",
+        "region": "Wales",
+        "locality": "Onllwyn"
+      },
+      "rejected_candidates": "none"
+    },
+    {
+      "tool": "review",
+      "op": "merge",
+      "all": true,
+      "confirm": [
+        "entity"
+      ],
+      "by": "user",
+      "why": "the ten sites"
+    },
+    {
+      "tool": "write",
+      "op": "scope_add",
+      "name": "england-data-centres",
+      "type": "data_center",
+      "where": [
+        "country=GB",
+        "region=England"
+      ],
+      "criteria": "Proposed and operating data centres in England, at any planning stage",
+      "exclusions": [
+        "not a proposal: a condition discharged, a non-material amendment, an advert, tree, listed-building or telecoms consent"
+      ]
+    },
+    {
+      "tool": "write",
+      "op": "channels_from_pack",
+      "scope": "england-data-centres"
+    },
+    {
+      "tool": "write",
+      "op": "scope_add",
+      "name": "wales-data-centres",
+      "type": "data_center",
+      "where": [
+        "country=GB",
+        "region=Wales"
+      ],
+      "criteria": "Proposed and operating data centres in Wales, at any planning stage",
+      "exclusions": [
+        "not a proposal: a condition discharged, a non-material amendment, an advert, tree, listed-building or telecoms consent"
+      ]
+    },
+    {
+      "tool": "write",
+      "op": "channels_from_pack",
+      "scope": "wales-data-centres",
+      "comment": "Wales's channels: PEDW, not the Planning Inspectorate's appeals"
+    },
+    {
+      "tool": "write",
+      "op": "import",
+      "name": "planning",
+      "path": "sources/england/applications.yaml",
+      "published_at": "2026-09-10",
+      "comment": "every portal and casework reader, a portal with none (Arcus), and PlanIt's search into both scopes"
+    }
+  ],
+  "read": [
+    {
+      "op": "query_run",
+      "name": "open_for_comment",
+      "comment": "Thurrock's consultation runs to 23 September"
+    },
+    {
+      "op": "query_run",
+      "name": "decisions_due"
+    },
+    {
+      "op": "query",
+      "type": "permit",
+      "columns": [
+        "permit_number",
+        "permit_type",
+        "status",
+        "decision_level",
+        "authority",
+        "filed_at",
+        "decided_at",
+        "comments_until",
+        "hearing_at",
+        "nsip_stage"
+      ],
+      "sort": "permit_number",
+      "comment": "every permit each reader stored, in the pack's words: outline and hybrid from their suffix or words, an appeal an inspector allowed, a data centre on the national infrastructure register, a Welsh Development of National Significance"
+    },
+    {
+      "op": "query",
+      "type": "permit",
+      "columns": [
+        "permit_number",
+        "representations",
+        "objections",
+        "supporting",
+        "grid_reference",
+        "coordinates",
+        "determination_deadline",
+        "validated_at"
+      ],
+      "sort": "permit_number"
+    },
+    {
+      "op": "get",
+      "entity": "SDC M40 Campus data centre",
+      "comment": "its stage on the register, who decides, and its point from the grid reference"
+    },
+    {
+      "op": "get",
+      "entity": "Global Centre of Rail Excellence data centre"
+    },
+    {
+      "op": "get",
+      "entity": "Poyle data centre"
+    },
+    {
+      "op": "sweep_plan",
+      "set": "england-data-centres",
+      "comment": "how much of PlanIt's search the scope holds"
+    },
+    {
+      "op": "sweep_plan",
+      "set": "wales-data-centres"
+    }
+  ],
+  "documents": {
+    "wilton": "address: Former Invista Site Land at Wilton International Wilton International Middlesbrough Redcar\ndescription: Data centre campus (Use Class B8) comprising data centre buildings",
+    "arena": "address: Arena Essex And Fishing Lake Arterial Road Purfleet-on-thames Essex\ndescription: Hybrid planning application for the comprehensive redevelopment of the Site to deliver a data centre campus",
+    "hayes": "address: Hayes Bridge Retail Park and Heathrow Interchange UXBRIDGE ROAD HAYES UB4 0RH\ndescription: Hybrid planning application for a four-phased redevelopment to deliver a data centre campus",
+    "wexham": "address: Land at the Former Akzonobel Decorative Paints, Wexham Road, Slough, SL2 5DS\ndescription: Application for approval of reserved matters following outline approval reference P/00072/096",
+    "purchas": "address: Land at Purchas Road, Didcot, OX11 7BF\ndescription: Construction of a data centre building (Class B8)",
+    "spring": "Redevelopment of site to deliver extension to existing Spring Park data centre campus consisting of (a) free standing data centre building",
+    "poyle": "Site Address: Manor Farm and land north of Wraysbury Reservoir, Poyle Road, Slough, SL3 0AA",
+    "sdc": "The overall scheme comprises a data centre campus of up to three units (including server halls and cooling infrastructure",
+    "waterton": "description: outline planning permission for the development of a data centre campus",
+    "gcre": "pinswg_projectname: Global Centre of Rail Excellence and Neighbouring Hyperscale Data Centre, Energy"
+  }
+}

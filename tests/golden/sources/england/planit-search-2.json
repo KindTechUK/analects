@@ -1,0 +1,52 @@
+{
+ "from": 300,
+ "to": 310,
+ "total": 311,
+ "records": [
+  {
+   "name": "Newport/24/0585",
+   "uid": "24/0585",
+   "area_name": "Newport",
+   "app_type": "Amendment",
+   "app_size": "Small",
+   "app_state": "Conditions",
+   "start_date": "2024-07-08",
+   "url": "https://publicaccess.newport.gov.uk/online-applications/applicationDetails.do?activeTab=summary&keyVal=SGB5WELCMKI00",
+   "description": "NMA APPLICATION TO VARY CONDITION 1 (APPROVED PLANS) OF 07/1533 RE-USE OF THE EXISTING FAB BUILDING AS A DATA CENTRE AND THE CONSTRUCTION OF BUILDINGS TO HOUSE STAND-BY GENERATORS, THE PROVISION OF A SECURITY FENCE AND A GATEHOUSE .AMENDMENTS SEEK ALTERATIONS TO THE LOCATION,DESIGN AND QUANTITY OF STAND-BY GENERATORS AND PROVISION OF ASSOCIATED DEVELOPMENT, INCLUDING SWITCHGEAR, FUEL TANKS, WATER TANKS AND ACOUSTIC ATTENUATION",
+   "other_fields": {
+    "agent_name": "Mr Decoy Agentperson",
+    "agent_address": "2 Decoy Road"
+   }
+  },
+  {
+   "name": "Newport/23/0323",
+   "uid": "23/0323",
+   "area_name": "Newport",
+   "app_type": "Outline",
+   "app_size": "Medium",
+   "app_state": "Permitted",
+   "start_date": "2023-04-20",
+   "url": "https://publicaccess.newport.gov.uk/online-applications/applicationDetails.do?activeTab=summary&keyVal=RTGGZJLC0H400",
+   "description": "REQUEST FOR A SCREENING OPINION FOR PROPOSED DATA CENTRE",
+   "other_fields": {
+    "agent_name": "Mr Decoy Agentperson",
+    "agent_address": "2 Decoy Road"
+   }
+  },
+  {
+   "name": "Newport/24/0584",
+   "uid": "24/0584",
+   "area_name": "Newport",
+   "app_type": "Amendment",
+   "app_size": "Small",
+   "app_state": "Permitted",
+   "start_date": "2024-07-08",
+   "url": "https://publicaccess.newport.gov.uk/online-applications/applicationDetails.do?activeTab=summary&keyVal=SGB5W3LCMKH00",
+   "description": "LAWFUL DEVELOPMENT CERTIFICATE (EXISTING) FOR THE OPERATIONAL DEVELOPMENT OF 47 STANDBY DIESEL GENERATORS AND ASSOCIATED FACILITIES COMPRISING SWITCHGEAR, WATER TANKS, FUEL TANKS AND ACOUSTIC FENCING, INSTALLED BETWEEN 2011 AND 2020, TO THE NORTH AND SOUTH OF THE DATA BUILDING AT THE CWL11 DATA CENTRE",
+   "other_fields": {
+    "agent_name": "Mr Decoy Agentperson",
+    "agent_address": "2 Decoy Road"
+   }
+  }
+ ]
+}

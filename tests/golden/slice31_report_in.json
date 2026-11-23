@@ -1,0 +1,45 @@
+{
+ "comment": "Slice 31: a report is checked before it is recorded, and every URL it cites is accounted for after (D56). The report cites four pages. The county notice is read and its quote found. The Gazette is read, but the report's quote from it is not on the page, so the recorder records what the page does say. The Courier cannot be read. The tracker is a pointer. The recorder takes the county page and the Gazette's own words, skips the tracker with a reason, and forgets the Courier; that URL is kept as a lead rather than lost, and the next prompt carries it. Invented names and pages.",
+ "today": "2026-09-25",
+ "write_policy": "auto",
+ "fetch": "record",
+ "documents": {
+  "news": "Kilbrae Compute develops the Alder campus in Texas, the Birch campus in Missouri and the Cedar campus in Alberta.",
+  "report": "# Kilbrae sites, September 2026\n\n- Alder: site work began on 20 July 2026 (county engineer, https://lomacounty.example/notices/alder): \"Crews began site work on the Alder campus on 20 July 2026\".\n- Birch: the Gazette says \"construction of the Birch Campus started in August\" ([Ash County Gazette](https://ash-gazette.example/birch)).\n- Cedar: the Courier reports the campus is delayed to 2028, https://courier.example/cedar.\n\n## WHERE I LOOKED\n- https://tracker.example/kilbrae: pointers only, nothing new.\n- Loma County notices: found the engineer's report."
+ },
+ "pages": {
+  "https://lomacounty.example/notices/alder": "sources/research-loop/loma-county-alder.html",
+  "https://ash-gazette.example/birch": "sources/research-loop/ash-gazette-birch.html"
+ },
+ "ops": [
+  {"tool": "write", "op": "event", "as": "e", "source": "https://kilbrae.example/news", "type": "press_release", "locator": "para. 1", "document": "news", "quote": "Kilbrae Compute develops the Alder campus in Texas, the Birch campus in Missouri and the Cedar campus in Alberta.", "published_at": "2026-02-10"},
+  {"tool": "write", "op": "entity", "as": "org", "type": "organisation", "from": "$e", "fields": {"name": "Kilbrae Compute", "type": "company"}, "rejected_candidates": "none"},
+  {"tool": "write", "op": "entity", "as": "alder", "type": "data_center", "from": "$e", "fields": {"name": "Alder Campus", "country": "US", "region": "TX", "county": "Loma County", "status": "announced"}, "edges": {"developer": "$org"}, "rejected_candidates": "none"},
+  {"tool": "write", "op": "entity", "as": "birch", "type": "data_center", "from": "$e", "fields": {"name": "Birch Campus", "country": "US", "region": "MO", "county": "Ash County", "status": "announced"}, "edges": {"developer": "$org"}, "rejected_candidates": "$alder"},
+  {"tool": "write", "op": "entity", "as": "cedar", "type": "data_center", "from": "$e", "fields": {"name": "Cedar Campus", "country": "CA", "region": "AB", "status": "announced"}, "edges": {"developer": "$org"}, "rejected_candidates": "$alder,$birch"},
+  {"tool": "review", "op": "merge", "all": true, "confirm": ["entity"], "by": "user", "why": "invented fixture sites"},
+  {"tool": "write", "op": "scope_add", "name": "kilbrae-sites", "type": "data_center", "anchor": "$org", "anchor_edges": ["developer", "operator"], "criteria": "campuses Kilbrae develops or operates"},
+  {"tool": "write", "op": "channels_from_pack", "scope": "kilbrae-sites"}
+ ],
+ "read": [
+  {"op": "check_report", "set": "kilbrae-sites", "report": "report", "comment": "before recording: four pages cited, two read; the county quote is on its page, the Gazette's is not; the Courier refuses; each page read says which members it names"}
+ ],
+ "then": [
+  {"tool": "write", "op": "sweep_record", "scope": "kilbrae-sites", "comment": "the recorder quotes the pages, not the report: the Gazette's own words (an approval, not a start of construction); skips the tracker with why; forgets the Courier, which is kept as a lead", "results": {
+    "researcher": "deep-research",
+    "report_document": "report",
+    "checked": [{"channel": "local-press", "note": "Loma County notices and the Ash County Gazette read; the Courier refused"}],
+    "documents": [
+     {"url": "https://lomacounty.example/notices/alder", "source_type": "official_record", "published_at": "2026-08-04",
+      "mentions": [{"entity_text": "Alder Campus", "type": "data_center", "property": "status", "value": "construction", "valid_from": "2026-07-20", "locator": "Engineer's report, para. 1", "quote": "Crews began site work on the Alder campus on 20 July 2026"}]},
+     {"url": "https://ash-gazette.example/birch", "source_type": "reporting", "published_at": "2026-09-03",
+      "mentions": [{"entity_text": "Birch Campus", "type": "data_center", "property": "status", "value": "permitted", "valid_from": "2026-09-02", "locator": "para. 1", "quote": "The Ash County board approved the Birch Campus site plan on 2 September 2026"}]}
+    ],
+    "skipped": [{"url": "https://tracker.example/kilbrae", "why": "a tracker: pointers only, and nothing it points at is new"}]
+  }},
+  {"tool": "review", "op": "merge", "all": true, "by": "user", "why": "the run's evidence"}
+ ],
+ "read_after": [
+  {"op": "sweep_brief", "set": "kilbrae-sites", "comment": "the next prompt carries the Courier as a lead, with the line the report cited it for"}
+ ]
+}

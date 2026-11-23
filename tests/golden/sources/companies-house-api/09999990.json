@@ -1,0 +1,22 @@
+{
+ "company_name": "INVENTED FIRTH HOLDINGS LTD",
+ "company_number": "09999990",
+ "company_status": "active",
+ "date_of_creation": "2023-11-01",
+ "jurisdiction": "england-wales",
+ "type": "ltd",
+ "registered_office_address": {
+  "address_line_1": "1 Invented Street",
+  "locality": "Firthmouth",
+  "postal_code": "ZZ1 1ZZ",
+  "country": "Scotland"
+ },
+ "sic_codes": [
+  "64209"
+ ],
+ "previous_company_names": [],
+ "links": {
+  "self": "/company/09999990"
+ },
+ "can_file": true
+}

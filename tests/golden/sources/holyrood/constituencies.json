@@ -1,0 +1,29 @@
+[
+ {
+  "ID": 901,
+  "ConstituencyCode": "S16009991",
+  "ShortName": "ftmh",
+  "Name": "Firthmouth",
+  "ValidFromDate": "2026-05-07T00:00:00",
+  "ValidUntilDate": null,
+  "RegionID": 951
+ },
+ {
+  "ID": 902,
+  "ConstituencyCode": "S16009992",
+  "ShortName": "glsd",
+  "Name": "Glenside",
+  "ValidFromDate": "2026-05-07T00:00:00",
+  "ValidUntilDate": null,
+  "RegionID": 951
+ },
+ {
+  "ID": 900,
+  "ConstituencyCode": "S16009990",
+  "ShortName": "ofth",
+  "Name": "Old Firth",
+  "ValidFromDate": "2011-05-05T00:00:00",
+  "ValidUntilDate": "2026-05-06T00:00:00",
+  "RegionID": 950
+ }
+]

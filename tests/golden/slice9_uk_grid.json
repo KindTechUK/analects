@@ -1,0 +1,125 @@
+{
+  "comment": "Slice 9: a UK site built from primary sources, and the question they leave open. Apatura's own consultation page for the Ravenscraig AI Energy Campus says the project secured a formal grid agreement with NESO in June 2025 and will connect at Wishaw and Newarthill. NESO's Transmission Entry Capacity register — the queue that decides when anything can actually draw power — has no connection called Ravenscraig, and none at either substation held by a company called Apatura. Both records are real, both are dated, neither is wrong, and the graph's job is to hold them side by side rather than reconcile them. Captured 2026-09-22.",
+  "today": "2026-09-22",
+  "write_policy": "auto",
+  "ops": [
+    {
+      "tool": "write",
+      "op": "import",
+      "name": "neso-tec",
+      "path": "sources/neso/tec-apatura.json",
+      "published_at": "2026-09-22",
+      "comment": "every connection the register holds for a company named Apatura: eighteen, each one named after a battery"
+    },
+    {
+      "tool": "write",
+      "op": "import",
+      "name": "neso-tec",
+      "path": "sources/neso/tec-newarthill.json",
+      "published_at": "2026-09-22",
+      "comment": "the second NESO query. Both queries hit one endpoint, so both are readings of ONE document — the TEC register — and the warning is the engine saying it kept both. Before slice 14 it kept only the first, and the two Newarthill events quoted words that were no longer anywhere in the archive (D41)"
+    }
+  ],
+  "read": [
+    {
+      "op": "get",
+      "entity": "Craigneuk 250MW BESS",
+      "comment": "one queue entry in full. `plant_type` is split into one claim per part, so `Demand` — a load, which is what a data center is to a grid — is a thing you can ask for"
+    },
+    {
+      "op": "query",
+      "type": "interconnection_request",
+      "where": [
+        "plant_type ~ Demand"
+      ],
+      "comment": "the register has no category for a data center; this is the closest it comes"
+    },
+    {
+      "op": "check",
+      "as": "campus",
+      "file": "sources/apatura/ravenscraig-the-project.txt",
+      "source": "https://consult.apatura.energy/ravenscraig/the-project",
+      "type": "management_statement",
+      "published_at": "2026-09-22",
+      "mentions": [
+        {
+          "entity_text": "Ravenscraig",
+          "type": "data_center",
+          "property": "it_power_mw",
+          "value": "550",
+          "locator": "The project",
+          "quote": "We are proposing a 550MW sustainably designed data campus"
+        },
+        {
+          "entity_text": "Ravenscraig",
+          "type": "data_center",
+          "property": "status",
+          "value": "announced",
+          "locator": "The project",
+          "quote": "We are proposing a 550MW sustainably designed data campus"
+        },
+        {
+          "entity_text": "Ravenscraig",
+          "type": "data_center",
+          "property": "capex",
+          "value": "GBP 3.9bn",
+          "locator": "The project",
+          "quote": "a total investment of £3.9 billion"
+        }
+      ],
+      "comment": "the £3.9bn is real and is reported widely — but not on this page, so it is refused. A figure you know is true is still not a figure this document supports (hard rule 6)"
+    }
+  ],
+  "then": [
+    {
+      "op": "staged_check",
+      "from_check": "campus"
+    },
+    {
+      "tool": "write",
+      "op": "defer",
+      "text": "Apatura's consultation page says the Ravenscraig campus secured a formal NESO grid agreement in June 2025 and will connect at Wishaw and Newarthill. The TEC register has no connection named Ravenscraig, and neither Wishaw nor Newarthill has one held by a company named Apatura. Which queue entry is it? The Newarthill entries are held by Dalzell (Newarthill) Ltd and SPV GPC 3 Ltd, and whether either is an Apatura company is a question for the company register.",
+      "reason": "missing_entity",
+      "source": "https://consult.apatura.energy/ravenscraig/the-project",
+      "comment": "the honest end of the session: not an accusation, a question with both sources attached"
+    },
+    {
+      "tool": "review",
+      "op": "merge",
+      "all": true,
+      "by": "user",
+      "why": "land the session's own work",
+      "comment": "merged explicitly. Until slice 21 the import below merged these too, because every write shared one changeset; an import now merges only its own rows (D47b)"
+    },
+    {
+      "tool": "write",
+      "op": "import",
+      "name": "neso-tec",
+      "path": "sources/neso/tec-apatura.json",
+      "published_at": "2026-09-22",
+      "comment": "and again: the queue id is an external id, so nothing is filed twice"
+    }
+  ],
+  "read_after": [
+    {
+      "op": "get",
+      "entity": "Ravenscraig",
+      "comment": "550MW from the developer's own words, and nothing invented around it: this page never states the site's country, so the pack's required `country` is simply missing and says so"
+    },
+    {
+      "op": "find",
+      "text": "Ravenscraig",
+      "type": "interconnection_request",
+      "comment": "the punchline. Nothing in the queue answers to the name, and the resolver does not reach for the nearest battery"
+    },
+    {
+      "op": "find",
+      "text": "Apatura Project 21 Ltd",
+      "type": "organisation",
+      "comment": "and the SPVs stay apart: five companies one character from each other, kept separate by the number in the name (D36b)"
+    },
+    {
+      "op": "deferred"
+    }
+  ]
+}

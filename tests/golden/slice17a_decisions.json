@@ -1,0 +1,111 @@
+{
+  "comment": "Slice 17a: who let this in, and why. Found tracing Project Flash for an audit: the evidence trail was complete (value, event, source, the exact words, the saved capture) but the decision trail did not exist. `kg reject --why` accepted a reason and threw it away, and a row merged on the user's instruction looked exactly like one the policy let through. This session is Flash's shape with invented names: a site created from one quote that does not state its county, a misread figure rejected with its reason, the policy landing evidence and holding the entity, an agent merging the entity on the user's say-so, and a second quote that does state the county. `trace` then reads it all back (D44, D44b, D44c).",
+  "today": "2026-09-22",
+  "write_policy": "confirm",
+  "documents": {
+    "dropped": "LANTERN COUNTY, Va. - A proposed data centre near Millbrook has been dropped after months of opposition. Documents showed talks of a 40- to 80-megawatt data centre, operated by Kilbrae Compute, possibly on county land. Kilbrae Compute did not respond to a request for comment."
+  },
+  "ops": [
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "talks",
+      "source": "https://news.example/lantern-dropped",
+      "type": "reporting",
+      "locator": "para. 2",
+      "quote": "Documents showed talks of a 40- to 80-megawatt data centre, operated by Kilbrae Compute",
+      "document": "dropped",
+      "published_at": "2026-08-17"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "site",
+      "type": "data_center",
+      "from": "$talks",
+      "fields": {"name": "Project Lantern", "country": "US", "region": "VA",
+                 "county": "Lantern County", "status": "rumoured"},
+      "rejected_candidates": "none",
+      "comment": "every creation field cites the creation event — including the county and the name, which that quote never says. This is exactly how Flash was written"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "entity": "$site",
+      "property": "it_power_mw",
+      "value": "40-80",
+      "from": "$talks",
+      "kind": "projection"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "as": "misread",
+      "entity": "$site",
+      "property": "it_power_mw",
+      "value": "800",
+      "from": "$talks",
+      "comment": "a misreading: 80 became 800"
+    },
+    {
+      "tool": "review",
+      "op": "reject",
+      "id": "$misread",
+      "why": "misread: the page says 40 to 80 MW, not 800",
+      "comment": "THE BUG. Before this slice the reason was accepted and discarded; the trace below shows it kept, with who gave it. No `by`, so over MCP the actor defaults to agent"
+    },
+    {
+      "tool": "review",
+      "op": "merge",
+      "all": true,
+      "comment": "the write policy chooses: the event lands on its own, the new entity waits for a person, and its claims wait with it"
+    },
+    {
+      "tool": "review",
+      "op": "merge",
+      "ids": ["$site"],
+      "why": "user: land Project Lantern",
+      "comment": "the agent merges the entity because the user said so, and says so. Its creation claims come with it as dependencies; the projection is released because it was only waiting on the entity"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "dateline",
+      "source": "https://news.example/lantern-dropped",
+      "type": "reporting",
+      "locator": "dateline",
+      "quote": "LANTERN COUNTY, Va. - A proposed data centre near Millbrook",
+      "document": "dropped",
+      "published_at": "2026-08-17"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "entity": "$site",
+      "property": "county",
+      "value": "Lantern County",
+      "from": "$dateline",
+      "comment": "the county again, from the words that state it. The old claim stays: the graph is append-only"
+    },
+    {
+      "tool": "review",
+      "op": "merge",
+      "all": true,
+      "by": "user",
+      "comment": "a person runs the bulk merge; a corroboration lands by policy"
+    }
+  ],
+  "read": [
+    {
+      "op": "trace",
+      "entity": "$site",
+      "comment": "THE PROOF. Every claim, the rejected one included, with its source, words, capture and each decision: who (declared), through what, how it was chosen, and why. The county and name created from the talks quote are flagged — that quote locates a passage and does not state them — and the dateline claim is not. Codes (US, VA), the projection and the status are not flagged: a source spells a code out, a number has units, and a status is a judgement about the text"
+    },
+    {
+      "op": "trace",
+      "entity": "$site",
+      "property": "it_power_mw",
+      "comment": "one property: the projection that landed and the misreading that did not, with the reason it did not"
+    }
+  ]
+}

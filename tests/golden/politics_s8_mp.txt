@@ -1,0 +1,177 @@
+import parliament-votes: deferred 4
+  deferred: 4 records (member 4030: no on Terminally Ill Adults (End of Life) Bill: Second R … member 4030: no on Cyber Security and Resilience (Network and Informa) — member 4030 is not in the graph — import them first with `analects import parliament-member`, then run this again
+import parliament-member: created 14  updated 9
+import parliament-votes: created 4
+import parliament-interests: updated 1  created 5
+
+history party:
+2026-09-21  Independent  valid 2026-09-21–…
+    interests-api.parliament.uk (official_record, w=0.85) items[0].member: “{ "id": 4030, "nameDisplayAs": "Karl Turner", "nameListAs":…”
+2026-03-31  Independent  valid 2026-03-31–…
+    members-api.parliament.uk (official_record, w=0.85) biography.partyAffiliations[0]: “{ "house": 1, "name": "Independent", "id": 8, "startDate": …”
+2010-05-06  Labour  valid 2010-05-06–2026-03-31
+    members-api.parliament.uk (official_record, w=0.85) biography.partyAffiliations[1]: “{ "house": 1, "name": "Labour", "id": 15, "startDate": "201…”
+
+Karl Turner  [person]  <en_id>
+  name                  Karl Turner  (0.85, 1 source)
+  aliases               Turner, Karl
+  given_name            Karl  (0.85, 1 source)
+  surname               Turner  (0.85, 1 source)
+  house                 commons
+  party                 Labour  (0.85, 1 source)
+  constituency          Kingston upon Hull East  (0.85, 1 source)
+  status                sitting  (0.85, 1 source)
+  parliament_member_id  4030  (1.00, 3 sources)
+  relations:
+    holds      Shadow Solicitor General
+    member_of  Justice Committee
+    declared   Trustee of Pelican Park Community Trust. This is an unpaid role. — 2022-12-02
+
+Karl Turner  [person]  <en_id>
+  name                  Karl Turner  (0.85, 1 source)
+  aliases               Turner, Karl
+  given_name            Karl  (0.85, 1 source)
+  surname               Turner  (0.85, 1 source)
+  house                 commons
+  party                 Independent  (0.98, 2 sources)
+  constituency          Kingston upon Hull East  (0.98, 2 sources)
+  status                sitting  (0.85, 1 source)
+  parliament_member_id  4030  (1.00, 3 sources)
+  relations:
+    member_of  Panel of Chairs
+    cast       Terminally Ill Adults (End of Life) Bill: Second Reading (decision=no) — 2026-09-11, Closure motion (decision=aye) — 2026-09-11, Draft Clean Air Zones Central Services (Fees) (England) (Amendment) Regulations 2026 (decision=aye) — 2026-06-16 (+1 earlier)
+    declared   Director of Pelican Park Community Trust. This is an unpaid role. — 2026-08-03, Guest Panellist - Hat Trick Productions Ltd — 2026-06-10, Payment expected for services on 14 May 2026 - £1,500.00 — 2026-06-10 (+2 earlier)
+
+Terminally Ill Adults (End of Life) Bill: Second Reading  [vote]  <en_id>
+  title        Terminally Ill Adults (End of Life) Bill: Second Reading  (0.85, 1 source)
+  date         2026-09-11  (0.85, 1 source)
+  house        commons  (0.85, 1 source)
+  result       rejected  (0.85, 1 source)  [derived]
+  ayes         270  (0.85, 1 source)
+  noes         286  (0.85, 1 source)
+  division_id  2428  (0.85, 1 source)
+  relations:
+    ← person.cast  Karl Turner (decision=no) — 2026-09-11
+
+Neil Hudgell Limited - £3,000.00  [interest]  <en_id>
+  summary            Neil Hudgell Limited - £3,000.00  (0.85, 1 source)
+  category           donation  (0.85, 1 source)
+  value              GBP 3,000  (0.85, 1 source)
+  registered_at      2026-01-22  (0.85, 1 source)
+  received_at        2026-01-10  (0.85, 1 source)
+  donor_name         Neil Hudgell Limited  (0.85, 1 source)
+  register_entry_id  14381  (0.85, 1 source)
+  relations:
+    declared_by  Karl Turner — 2026-01-22
+    donor        Neil Hudgell Limited
+
+Neil Hudgell Limited  [organisation]  <en_id>
+  name                Neil Hudgell Limited  (0.85, 1 source)
+  type                company  (0.85, 1 source)
+  companies_house_id  07078429  (0.85, 1 source)
+  relations:
+    ← interest.donor  Neil Hudgell Limited - £3,000.00
+
+Payment expected for services on 14 May 2026 - £1,500.00  [interest]  <en_id>
+  summary            Payment expected for services on 14 May 2026 - £1,500.00  (0.85, 1 source)
+  category           employment  (0.85, 1 source)
+  value              GBP 1,500  (0.85, 1 source)
+  registered_at      2026-06-10  (0.85, 1 source)
+  received_at        2026-05-14  (0.85, 1 source)
+  register_entry_id  15427  (0.85, 1 source)
+  relations:
+    declared_by  Karl Turner — 2026-06-10
+    part_of      Guest Panellist - Hat Trick Productions Ltd
+
+brief --full:
+Karl Turner  [person]  <en_id>  · parliament_member_id 4030
+status: sitting (since 2010-05-06)
+truth: (none yet — `analects truth <entity> --set "..."`)
+relations: member_of Panel of Chairs · cast 4 event(s), latest 2026-09-11 · declared 5 event(s), latest 2026-08-03
+nothing needs attention.
+
+--- current values ---
+Karl Turner  [person]  <en_id>
+  name                  Karl Turner  (0.85, 1 source)
+  aliases               Turner, Karl
+  given_name            Karl  (0.85, 1 source)
+  surname               Turner  (0.85, 1 source)
+  house                 commons
+  party                 Independent  (0.98, 2 sources)
+  constituency          Kingston upon Hull East  (0.98, 2 sources)
+  status                sitting  (0.85, 1 source)
+  parliament_member_id  4030  (1.00, 3 sources)
+  relations:
+    member_of  Panel of Chairs
+    cast       Terminally Ill Adults (End of Life) Bill: Second Reading (decision=no) — 2026-09-11, Closure motion (decision=aye) — 2026-09-11, Draft Clean Air Zones Central Services (Fees) (England) (Amendment) Regulations 2026 (decision=aye) — 2026-06-16 (+1 earlier)
+    declared   Director of Pelican Park Community Trust. This is an unpaid role. — 2026-08-03, Guest Panellist - Hat Trick Productions Ltd — 2026-06-10, Payment expected for services on 14 May 2026 - £1,500.00 — 2026-06-10 (+2 earlier)
+
+--- timeline ---
+2010-05-06  constituency → Kingston upon Hull East
+2010-05-06  house → commons
+2010-05-06  party → Labour
+2010-05-06  status → sitting
+2010-07-12  member_of → Justice Committee
+2012-11-26  member_of → Home Affairs Committee
+2013-01-11  holds → Opposition Assistant Whip (Commons)
+2013-01-21  member_of: Justice Committee ended
+2013-02-04  member_of: Home Affairs Committee ended
+2014-12-03  holds → Shadow Solicitor General
+2015-09-18  holds → Shadow Minister (Justice)
+2015-09-18  holds: Opposition Assistant Whip (Commons) ended
+2016-01-11  holds → Shadow Attorney General
+2016-01-11  holds: Shadow Minister (Justice) ended
+2016-01-11  holds: Shadow Solicitor General ended
+2016-06-26  holds: Shadow Attorney General ended
+2016-10-18  holds → Opposition Whip (Commons)
+2017-07-03  holds → Shadow Minister (Transport)
+2017-07-03  holds: Opposition Whip (Commons) ended
+2017-11-06  member_of → Regulatory Reform
+2019-11-06  member_of: Regulatory Reform ended
+2020-03-02  member_of → Regulatory Reform
+2020-04-10  holds → Shadow Minister (Justice)
+2020-04-10  holds: Shadow Minister (Transport) ended
+2021-05-20  member_of: Regulatory Reform ended
+2021-10-29  holds: Shadow Minister (Justice) ended
+2022-05-17  member_of → Justice Committee
+2022-12-02  declared: Trustee of Pelican Park Community Trust. This is an unpaid role.
+2023-01-11  member_of → Seafarers' Wages Bill [HL]
+2023-01-17  member_of: Seafarers' Wages Bill [HL] ended
+2023-11-28  holds → Shadow Solicitor General
+2023-12-05  member_of → Holocaust Memorial Bill Select Committee
+2024-01-24  member_of → Pet Abduction Bill
+2024-01-31  member_of: Pet Abduction Bill ended
+2024-04-26  member_of: Holocaust Memorial Bill Select Committee ended
+2024-04-30  member_of: Justice Committee ended
+2024-05-30  constituency: Kingston upon Hull East ended
+2024-05-30  holds: Shadow Solicitor General ended
+2024-07-04  constituency → Kingston upon Hull East
+2024-11-27  member_of → Panel of Chairs
+2026-01-22  declared: Neil Hudgell Limited - £3,000.00
+2026-03-31  party → Independent
+2026-03-31  party: Labour ended
+2026-06-10  declared: Guest Panellist - Hat Trick Productions Ltd
+2026-06-10  declared: Payment expected for services on 14 May 2026 - £1,500.00
+2026-06-16  cast: Cyber Security and Resilience (Network and Information Systems) Bill Remaining Stages: Amendment 3 (decision=no)
+2026-06-16  cast: Draft Clean Air Zones Central Services (Fees) (England) (Amendment) Regulations 2026 (decision=aye)
+2026-08-03  declared: Director of Pelican Park Community Trust. This is an unpaid role.
+2026-09-11  cast: Closure motion (decision=aye)
+2026-09-11  cast: Terminally Ill Adults (End of Life) Bill: Second Reading (decision=no)
+2026-09-21  constituency → Kingston upon Hull East
+2026-09-21  house → commons
+2026-09-21  party → Independent
+
+--- later that week ---
+import parliament-interests: unchanged 6
+import parliament-votes: unchanged 4
+
+find 'Charlie Turner' [person]: no_match
+  vetoed                     <en_id>  Karl Turner  — given_name: charlie ≠ karl
+  nothing to reuse: `analects add entity` may create it (`--rejected-candidates none`)
+
+find 'Turner, Karl' [person]: match
+  match     alias       1.00  <en_id>  Karl Turner  — same name once normalised: 'Karl Turner'
+  this is it: write to <en_id>
+
+dupes --type person:
+no likely duplicates.

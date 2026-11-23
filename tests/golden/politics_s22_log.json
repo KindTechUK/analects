@@ -1,0 +1,72 @@
+{
+  "comment": "Slice 22 on the politician pack. One real MP imported from the Members API — a captured official record, whose text travels with the dataset — and one invented MP from an invented party page, whose text does not. The graph is written out as bundles and rebuilt, and the session reads the rebuilt graph: the real member reads exactly as before, the Parliament record is re-checked from its shared text, and the party page is quoted and hashed but not held (D47c, D47d). Real people only through real sources; the invented one is invented (D29b).",
+  "today": "2026-09-23",
+  "write_policy": "auto",
+  "documents": {
+    "party": "The Harbour Party has one Member of Parliament: Ada Quill, elected for Saltmarsh in 2024."
+  },
+  "ops": [
+    {
+      "tool": "write",
+      "op": "import",
+      "name": "parliament-member",
+      "path": "sources/members-api/4030.json",
+      "published_at": "2026-09-21"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "e",
+      "who": "analyst/party",
+      "source": "https://harbour.example/our-mp",
+      "type": "management_statement",
+      "locator": "para. 1",
+      "document": "party",
+      "quote": "The Harbour Party has one Member of Parliament: Ada Quill, elected for Saltmarsh in 2024."
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "ada",
+      "who": "analyst/party",
+      "type": "person",
+      "from": "$e",
+      "fields": {"name": "Ada Quill", "given_name": "Ada", "surname": "Quill",
+                 "house": "commons", "constituency": "Saltmarsh",
+                 "parliament_member_id": "990001"},
+      "rejected_candidates": "none"
+    },
+    {
+      "tool": "review",
+      "op": "merge",
+      "staged_by": "/party",
+      "by": "user",
+      "why": "invented fixture person"
+    },
+    {
+      "op": "roundtrip",
+      "comment": "two bundles — the import and the party agent's work — and a new graph built from them alone; everything below reads it"
+    }
+  ],
+  "read": [
+    {
+      "op": "get",
+      "entity": "Karl Turner",
+      "comment": "the real member, read from the rebuilt graph, exactly as the import left him"
+    },
+    {
+      "op": "changesets",
+      "comment": "who wrote what, carried through the log"
+    },
+    {
+      "op": "audit",
+      "comment": "the Members API record re-checked from the text the dataset shared; the party page not held here, and not a failure"
+    },
+    {
+      "op": "trace",
+      "entity": "$ada",
+      "property": "constituency",
+      "comment": "the invented member's constituency: its capture marked not shared"
+    }
+  ]
+}

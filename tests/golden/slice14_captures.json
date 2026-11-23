@@ -1,0 +1,57 @@
+{
+  "comment": "Slice 14: the archive has to be able to produce the words it quotes. Found by probing, not by a test. NESO's TEC register is one API endpoint, so two queries against it are two readings of ONE document — and the engine kept only the first. It verified the second query's quotes against text it then discarded, leaving two events quoting words that were nowhere in the archive. Anyone re-checking later would find the quote missing and conclude the evidence was fabricated, when it was not. Captures fix it: every distinct reading is kept, each event is bound to the reading its quote was checked against, and `kg audit` asks the whole graph to prove itself (D41, D41b).",
+  "today": "2026-09-22",
+  "write_policy": "auto",
+  "ops": [
+    {
+      "tool": "write",
+      "op": "import",
+      "name": "neso-tec",
+      "path": "sources/neso/tec-apatura.json",
+      "published_at": "2026-09-22",
+      "comment": "the first query: eighteen Apatura connections"
+    },
+    {
+      "tool": "write",
+      "op": "import",
+      "name": "neso-tec",
+      "path": "sources/neso/tec-newarthill.json",
+      "published_at": "2026-09-22",
+      "comment": "and the second, against the same endpoint. The warning is the engine saying it kept both readings rather than silently keeping the first. Before this slice there was no warning, because there was nothing to warn about: the text simply went in the bin"
+    }
+  ],
+  "read": [
+    {
+      "op": "audit",
+      "comment": "the graph asked to prove itself. Every quote it holds is still present in a capture of the source it cites — including the two Newarthill ones, which before this slice were not. The two readings are reported as information, not as an error: one document queried twice is exactly as legitimate as a page that changed between visits"
+    }
+  ],
+  "then": [
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "recheck",
+      "source": "https://api.neso.energy/api/3/action/datastore_search?resource_id=17becbab-e3e8-473f-b303-3806f43a6a10",
+      "type": "official_record",
+      "locator": "records[1]",
+      "quote": "\"Project Name\": \"Newarthill Energy Park\"",
+      "comment": "THE PROOF, and the thing that used to fail. No text is supplied, so the quote is checked against what the archive holds — and these words are only in the SECOND reading. Before captures this was refused as a quote not found in the source, because the only text on file was the first query's"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "source": "https://api.neso.energy/api/3/action/datastore_search?resource_id=17becbab-e3e8-473f-b303-3806f43a6a10",
+      "type": "official_record",
+      "locator": "records[9]",
+      "quote": "\"Project Name\": \"Ravenscraig AI Energy Campus\"",
+      "expect_error": "quote not found",
+      "comment": "and the control. Hard rule 6 has not gone soft: a name that is in NEITHER reading is refused, checked across every capture we hold rather than just the latest. Ravenscraig is the connection Apatura says it has and the register does not list — the open question from slice 9, still open, and still not something the graph will invent"
+    }
+  ],
+  "read_after": [
+    {
+      "op": "audit",
+      "comment": "and the count is the proof: 20 events before, 21 after. The one that landed quotes words that exist ONLY in the second reading, and it was checked with no text supplied — so it was answered entirely out of the archive. That is the call that used to fail"
+    }
+  ]
+}

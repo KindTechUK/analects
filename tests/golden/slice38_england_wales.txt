@@ -1,0 +1,233 @@
+merged: 40 claims, 10 entities, 10 events
+channels from the pack: companies-house, council-committees, outside-lists, planit-search, planning-portals, planning-inspectorate, nsip-register, uk-operators, uk-press, epoch
+  skipped newsroom: the scope has no anchor
+  skipped trackers: the scope has no anchor
+  skipped local-press: no member or candidate matches country=US
+  skipped aprs-tracker: no member or candidate matches region=Scotland
+  skipped council-portals: no member or candidate matches region=Scotland
+  skipped dpea: no member or candidate matches region=Scotland
+  skipped energy-consents: no member or candidate matches region=Scotland
+  skipped statutory-notices: no member or candidate matches region=Scotland
+  skipped planit: no member or candidate matches region=Scotland
+  skipped operators: no member or candidate matches region=Scotland
+  skipped holyrood: no member or candidate matches region=Scotland
+  skipped councillors: no member or candidate matches region=Scotland
+  skipped scottish-press: no member or candidate matches region=Scotland
+  skipped parliament-briefings: no member or candidate matches region=Scotland
+  skipped pedw: no member or candidate matches region=Wales
+  skipped tax-abatements: no member or candidate matches region=TX
+  skipped tdlr: no member or candidate matches region=TX
+  skipped grid-queue: no member or candidate matches region=TX
+channels from the pack: companies-house, council-committees, outside-lists, planit-search, planning-portals, nsip-register, pedw, uk-operators, uk-press, epoch
+  skipped newsroom: the scope has no anchor
+  skipped trackers: the scope has no anchor
+  skipped local-press: no member or candidate matches country=US
+  skipped aprs-tracker: no member or candidate matches region=Scotland
+  skipped council-portals: no member or candidate matches region=Scotland
+  skipped dpea: no member or candidate matches region=Scotland
+  skipped energy-consents: no member or candidate matches region=Scotland
+  skipped statutory-notices: no member or candidate matches region=Scotland
+  skipped planit: no member or candidate matches region=Scotland
+  skipped operators: no member or candidate matches region=Scotland
+  skipped holyrood: no member or candidate matches region=Scotland
+  skipped councillors: no member or candidate matches region=Scotland
+  skipped scottish-press: no member or candidate matches region=Scotland
+  skipped parliament-briefings: no member or candidate matches region=Scotland
+  skipped planning-inspectorate: no member or candidate matches region=England
+  skipped tax-abatements: no member or candidate matches region=TX
+  skipped tdlr: no member or candidate matches region=TX
+  skipped grid-queue: no member or candidate matches region=TX
+import planning: created 13  updated 19  skipped 3
+  1 x warning: https://acp.planninginspectorate.gov.uk/ViewCase.aspx?caseid=3366043 already had 1 different capture; this reading is kept alongside them. A page that changed is worth knowing about — `analects audit` lists sources that differ between readings.
+  placed Arena Essex data centre at 51.493669,0.277207 (from_application)
+  placed Hayes data centre campus at 51.512375,-0.394834 (from_application)
+  placed Wexham Road data centre at 51.512604,-0.583605 (from_application)
+  placed Purchas Road data centre at 51.620439,-1.256992 (from_application)
+  placed SDC M40 Campus data centre at 51.58726,-0.59455 (from_application)
+  placed Waterton data centre campus at 51.4938,-3.54034 (from_application)
+  placed Global Centre of Rail Excellence data centre at 51.78714,-3.69469 (from_application)
+  search into england-data-centres: 5 application(s) — 2 matched, 2 excluded, 1 open; on Idox 3, Acolnet 1, Atrium 1
+  search into wales-data-centres: 5 application(s) — 1 excluded, 4 open; on Idox 5
+  search: 1 not recorded (in a nation the search was not asked to record)
+  skipped: R/2026/0337/FFM location — PlanIt publishes no location for this application
+  skipped: https://development.wiltshire.gov.uk/pr/s/planning-application/a0iQ3000006yo9lIAA — no reader for Arcus (a Salesforce site drawn in the browser): read the page by hand and record it with `analects sweep record`
+  skipped: PlanIt search "data centre" — 11 hits, recorded as candidates of their nation's scope — pointers, never claims (D38, D64)
+
+query run open_for_comment:
+authority         reference     site                     proposal                                          status        comments_until  objections  portal
+----------------  ------------  -----------------------  ------------------------------------------------  ------------  --------------  ----------  ------------------------------------------------
+Thurrock Council  25/00573/OUT  Arena Essex data centre  Hybrid planning application for the comprehensi…  under_review  2026-09-23      967         https://regs.thurrock.gov.uk/online-application…
+(1 row)
+
+query run decisions_due:
+authority         reference        site                       status        committee_at  determination_deadline  objections  portal
+----------------  ---------------  -------------------------  ------------  ------------  ----------------------  ----------  ------------------------------------------------
+                  P25/V2462/FUL    Purchas Road data centre   under_review                                                    https://valeofwhitehorse.planning-register.co.u…
+Thurrock Council  25/00573/OUT     Arena Essex data centre    under_review                2025-09-03              967         https://regs.thurrock.gov.uk/online-application…
+                  R/2026/0337/FFM  Wilton data centre campus  validated                   2026-10-30                          https://planning.redcar-cleveland.gov.uk/Planni…
+(3 rows)
+
+query --type permit --columns permit_number,permit_type,status,decision_level,authority,filed_at,decided_at,comments_until,hearing_at,nsip_stage --sort permit_number:
+name                                                              permit_number           permit_type          status        decision_level      authority                                 filed_at    decided_at  comments_until  hearing_at  nsip_stage       claims
+----------------------------------------------------------------  ----------------------  -------------------  ------------  ------------------  ----------------------------------------  ----------  ----------  --------------  ----------  ---------------  ------
+Hybrid planning application for the comprehensive redevelopment…  25/00573/OUT            outline              under_review                      Thurrock Council                          2025-05-12              2026-09-23                                   6
+Hybrid planning application for a four-phased redevelopment to …  78343/APP/2025/719      hybrid               granted                           London Borough of Hillingdon              2025-03-17  2025-10-29  2025-05-02                                   7
+Planning Appeal (W) APP/J0350/W/25/3366043                        APP/J0350/W/25/3366043  appeal               granted       inspector           Planning Inspectorate                     2025-06-11  2026-06-10  2025-07-16      2025-10-14                   9
+Global Centre of Rail Excellence and Associated Development       CAS-05134-C8C9N9        dns                  notified      welsh_ministers     Planning and Environment Decisions Wales  2026-06-10                                                           6
+SDC M40 Campus                                                    EN0110030               dco                  notified      secretary_of_state  Planning Inspectorate                                                                         pre_application  6
+Application for approval of reserved matters following outline …  P/00072/139             reserved_matters     granted       delegated                                                     2024-03-15  2024-08-14                                               6
+Hybrid planning application seeking: outline planning permissio…  P/25/247/HYB            hybrid               granted       committee           Bridgend County Borough Council           2025-04-17  2025-10-02                                               7
+Demolition of the existing building and structures on site, and…  P25/V2462/FUL           planning_permission  under_review  delegated                                                     2025-12-02              2026-04-10                                   6
+Data centre campus (Use Class B8) comprising data centre buildi…  R/2026/0337/FFM         planning_permission  validated                                                                   2026-05-08              2026-06-26                                   5
+(9 rows)
+
+query --type permit --columns permit_number,representations,objections,supporting,grid_reference,coordinates,determination_deadline,validated_at --sort permit_number:
+name                                                              permit_number           representations  objections  supporting  grid_reference     coordinates          determination_deadline  validated_at  claims
+----------------------------------------------------------------  ----------------------  ---------------  ----------  ----------  -----------------  -------------------  ----------------------  ------------  ------
+Hybrid planning application for the comprehensive redevelopment…  25/00573/OUT            969              967         1                              51.493669,0.277207   2025-09-03              2025-06-04    8
+Hybrid planning application for a four-phased redevelopment to …  78343/APP/2025/719                                                                  51.512375,-0.394834  2026-05-20              2025-03-28    4
+Planning Appeal (W) APP/J0350/W/25/3366043                        APP/J0350/W/25/3366043                                                                                                                         1
+Global Centre of Rail Excellence and Associated Development       CAS-05134-C8C9N9                                                 E 283205 N 211190  51.78714,-3.69469                                          3
+SDC M40 Campus                                                    EN0110030                                                        E 497467 N 188536  51.58726,-0.59455                                          3
+Application for approval of reserved matters following outline …  P/00072/139                                                                         51.512604,-0.583605  2024-06-14              2024-03-25    4
+Hybrid planning application seeking: outline planning permissio…  P/25/247/HYB                                                     E 293163 N 178332  51.4938,-3.54034                             2025-05-28    4
+Demolition of the existing building and structures on site, and…  P25/V2462/FUL                                                                       51.620439,-1.256992                                        2
+Data centre campus (Use Class B8) comprising data centre buildi…  R/2026/0337/FFM                                                                                          2026-10-30              2026-05-08    3
+(9 rows)
+
+SDC M40 Campus data centre  [data_center]  <en_id>
+  name         SDC M40 Campus data centre  (0.85, 1 source)
+  country      GB  (0.85, 1 source)
+  region       England  (0.85, 1 source)
+  locality     Gerrards Cross  (0.85, 1 source)
+  coordinates  51.58726,-0.59455  (0.85, 1 source)  [derived]
+  ! required property not stored: status
+  relations:
+    has_permit  SDC M40 Campus
+
+Global Centre of Rail Excellence data centre  [data_center]  <en_id>
+  name         Global Centre of Rail Excellence data centre  (0.85, 1 source)
+  country      GB  (0.85, 1 source)
+  region       Wales  (0.85, 1 source)
+  locality     Onllwyn  (0.85, 1 source)
+  coordinates  51.78714,-3.69469  (0.85, 1 source)  [derived]
+  ! required property not stored: status
+  relations:
+    has_permit  Global Centre of Rail Excellence and Associated Development
+
+Poyle data centre  [data_center]  <en_id>
+  name      Poyle data centre  (0.85, 1 source)
+  country   GB  (0.85, 1 source)
+  region    England  (0.85, 1 source)
+  locality  Slough  (0.85, 1 source)
+  ! required property not stored: status
+  relations:
+    has_permit  Planning Appeal (W) APP/J0350/W/25/3366043
+
+sweep plan england-data-centres:
+scope england-data-centres  [data_center]
+  members: where country=GB and region=England
+  criteria: Proposed and operating data centres in England, at any planning stage
+  excludes: not a proposal: a condition discharged, a non-material amendment, an advert, tree, listed-building or telecoms consent  (judgement)
+
+8 member(s)
+  Wilton data centre campus  (attention 9)
+  Arena Essex data centre  (attention 8)
+  Hayes data centre campus  (attention 7)
+  Wexham Road data centre  (attention 7)
+  Purchas Road data centre  (attention 9)
+  Spring Park data centre campus  (attention 7)
+  Poyle data centre  (attention 4)
+  SDC M40 Campus data centre  (attention 4)
+
+coverage: no source states how many there should be (`analects coverage add` when one does)
+
+found against each channel's names (D59)
+  planit-search: 5 name(s) — 2 matched, 2 excluded, 1 open (2 of 3 in scope held: 67%)
+
+channels
+  companies-house  [importer, evidence, every 30d]  never checked  DUE
+      kg import companies-house-api <file>: every company behind the scope's sites, up its chain of controlling companies, with each family's siblings; needs COMPANIES_HOUSE_API_KEY
+  council-committees  [register, evidence, every 14d]  never checked  DUE
+      the planning committee papers of (no member has a planning_authority yet): the report on each application and the minute of the meeting that decided it
+  epoch  [importer, evidence, every 30d]  never checked  DUE
+      kg import epoch-data-centers <latest archive>
+  nsip-register  [register, evidence, every 14d]  never checked  DUE
+      the national infrastructure register (national-infrastructure-consenting.planninginspectorate.gov.uk): data centres directed into the regime by section 35, and the energy projects built for them
+  outside-lists  [list, discovery, every 30d]  never checked  DUE
+      lists others keep of the same set — a newsroom's map, a campaign's tracker, a consultant's report — to check how much of each we hold
+  planit-search  [importer, discovery, every 14d]  last 2026-09-10, 0d ago by analyst/mcp
+      kg import planning <file> with a `search: planit` entry: PlanIt's search for data-centre applications across every council in England and Wales, recorded as candidates of each nation's scope
+  planning-inspectorate  [register, evidence, every 14d]  never checked  DUE
+      the Planning Inspectorate's appeals: the Appeals Casework Portal (acp.planninginspectorate.gov.uk) for a case started before 2026, and the comment-on-an-appeal service after
+  planning-portals  [register, evidence, every 7d]  never checked  DUE
+      each council's planning portal for the members' councils: (no member has a planning_authority yet)
+  uk-operators  [register, discovery, every 90d]  never checked  DUE
+      the operators' own lists of their sites in England and Wales, and any operator a member names
+  uk-press  [press, discovery, every 14d]  never checked  DUE
+      news on data centres in England and Wales: the national and trade press, and local papers for (no member has a planning_authority yet)
+
+open candidates
+  <cd_id>  Bucks/PL/25/2076/OA  via planit-search  https://publicaccess.buckinghamshire.gov.uk/online-applications/applicationDetails.do?activeTab=summary&keyVal=SYOD4GESM1P00
+
+decided, not members
+  CentralBedfordshire/CB/26/00349/DOC  excluded: not a proposal: a condition discharged, a non-material amendment, an advert, tree, listed-building or telecoms consent  (agent via import)
+  Windsor/25/02701/CONDIT  excluded: not a proposal: a condition discharged, a non-material amendment, an advert, tree, listed-building or telecoms consent  (agent via import)
+
+gaps: expect.required 8, expect.requires_edge 8  (`analects gaps --scope england-data-centres`)
+
+members needing attention: Wilton data centre campus (9), Purchas Road data centre (9), Arena Essex data centre (8), Hayes data centre campus (7), Wexham Road data centre (7), Spring Park data centre campus (7), Poyle data centre (4), SDC M40 Campus data centre (4)
+
+next: 9 channel(s) due (companies-house, council-committees, epoch, nsip-register, outside-lists, planning-inspectorate, planning-portals, uk-operators, uk-press), 1 open candidate(s)
+
+sweep plan wales-data-centres:
+scope wales-data-centres  [data_center]
+  members: where country=GB and region=Wales
+  criteria: Proposed and operating data centres in Wales, at any planning stage
+  excludes: not a proposal: a condition discharged, a non-material amendment, an advert, tree, listed-building or telecoms consent  (judgement)
+
+2 member(s)
+  Waterton data centre campus  (attention 9)
+  Global Centre of Rail Excellence data centre  (attention 4)
+
+coverage: no source states how many there should be (`analects coverage add` when one does)
+
+found against each channel's names (D59)
+  planit-search: 5 name(s) — 1 excluded, 4 open (0 of 4 in scope held: 0%)
+
+channels
+  companies-house  [importer, evidence, every 30d]  never checked  DUE
+      kg import companies-house-api <file>: every company behind the scope's sites, up its chain of controlling companies, with each family's siblings; needs COMPANIES_HOUSE_API_KEY
+  council-committees  [register, evidence, every 14d]  never checked  DUE
+      the planning committee papers of (no member has a planning_authority yet): the report on each application and the minute of the meeting that decided it
+  epoch  [importer, evidence, every 30d]  never checked  DUE
+      kg import epoch-data-centers <latest archive>
+  nsip-register  [register, evidence, every 14d]  never checked  DUE
+      the national infrastructure register (national-infrastructure-consenting.planninginspectorate.gov.uk): data centres directed into the regime by section 35, and the energy projects built for them
+  outside-lists  [list, discovery, every 30d]  never checked  DUE
+      lists others keep of the same set — a newsroom's map, a campaign's tracker, a consultant's report — to check how much of each we hold
+  pedw  [register, evidence, every 14d]  never checked  DUE
+      Planning and Environment Decisions Wales (planningcasework.service.gov.wales): appeals, call-ins, and Developments of National Significance and Significant Infrastructure Projects
+  planit-search  [importer, discovery, every 14d]  last 2026-09-10, 0d ago by analyst/mcp
+      kg import planning <file> with a `search: planit` entry: PlanIt's search for data-centre applications across every council in England and Wales, recorded as candidates of each nation's scope
+  planning-portals  [register, evidence, every 7d]  never checked  DUE
+      each council's planning portal for the members' councils: (no member has a planning_authority yet)
+  uk-operators  [register, discovery, every 90d]  never checked  DUE
+      the operators' own lists of their sites in England and Wales, and any operator a member names
+  uk-press  [press, discovery, every 14d]  never checked  DUE
+      news on data centres in England and Wales: the national and trade press, and local papers for (no member has a planning_authority yet)
+
+open candidates
+  <cd_id>  Cardiff/26/00109/HYB  via planit-search  https://www.cardiffidoxcloud.wales/publicaccess/applicationDetails.do?activeTab=summary&keyVal=T8YL3PECJ8T00
+  <cd_id>  Newport/25/0379  via planit-search  https://publicaccess.newport.gov.uk/online-applications/applicationDetails.do?keyVal=SWICAYLCIO400&activeTab=summary
+  <cd_id>  Newport/23/0323  via planit-search  https://publicaccess.newport.gov.uk/online-applications/applicationDetails.do?activeTab=summary&keyVal=RTGGZJLC0H400
+  <cd_id>  Newport/24/0584  via planit-search  https://publicaccess.newport.gov.uk/online-applications/applicationDetails.do?activeTab=summary&keyVal=SGB5W3LCMKH00
+
+decided, not members
+  Newport/24/0585  excluded: not a proposal: a condition discharged, a non-material amendment, an advert, tree, listed-building or telecoms consent  (agent via import)
+
+gaps: expect.required 2, expect.requires_edge 2  (`analects gaps --scope wales-data-centres`)
+
+members needing attention: Waterton data centre campus (9), Global Centre of Rail Excellence data centre (4)
+
+next: 9 channel(s) due (companies-house, council-committees, epoch, nsip-register, outside-lists, pedw, planning-portals, uk-operators, uk-press), 4 open candidate(s)

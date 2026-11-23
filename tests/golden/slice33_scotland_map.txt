@@ -1,0 +1,73 @@
+merged: 8 claims, 2 entities, 2 events
+import scottish-planning: created 4  updated 8  skipped 1
+  placed Larbert data centre at 56.03204,-3.843846 (from_application)
+  placed South Gyle data centre at 55.932402,-3.308468 (from_application)
+  skipped: https://citydev-portal.edinburgh.gov.uk/idoxpa-web/applicationDetails.do?keyVal=T16TBMEWJO800&activeTab=documents — could not read: https://citydev-portal.edinburgh.gov.uk/idoxpa-web/applicationDetails.do?keyVal=T16TBMEWJO800&activeTab=documents returned 403. Many sources refuse automated requests; open it yourself and pass the text with --text-file.
+sweep: checked 
+  document https://edevelopment.falkirk.gov.uk/online/files/0347A2A95EB37E5CB986E4312FF09B26/pdf/P_26_0237_FUL-Planning_Statement-1644123.pdf: staged 4 claim, 4 event
+merged: 4 claims, 4 events
+
+Larbert data centre  [data_center]  <en_id>
+  name                Larbert data centre  (0.85, 1 source)
+  country             GB  (0.85, 1 source)
+  region              Scotland  (0.85, 1 source)
+  locality            Larbert  (0.85, 1 source)
+  planning_authority  Falkirk Council  (0.85, 1 source)
+  coordinates         56.03204,-3.843846  (0.40, 1 source)  [derived]  [unverified]
+  floorspace_m2       ~120,000 m2  (0.65, 1 source)
+  height_m            24 m  (0.65, 1 source)
+  backup_fuel         diesel, a 48-hour supply  (0.65, 1 source)
+  jobs_operational    > expected: ~1,300 (0.65, 1 source)
+  ! required property not stored: status
+  relations:
+    has_permit  Construction of an AI Data Centre with 300MW Demand Utility Capacity and Car Parking, Land…
+  verify: coordinates
+
+sweep brief scotland-data-centres (the research prompt):
+RESEARCH BRIEF: The scotland-data-centres set
+(written 2026-07-01 from what the research record holds; you do not need access to it)
+
+THE TOPIC
+  Global data center buildout — campuses, permits, interconnection, power supply.
+  This run is about the scotland-data-centres set: Proposed and operating data centres in Scotland, at any planning stage.
+
+WHAT WE HOLD (2) — known already; report one only for something new or different about it
+  Larbert data centre (Larbert, Scotland, GB)
+  South Gyle data centre (Edinburgh, Scotland, GB)
+
+WHAT TO FIND — most needed first
+  Open for representations now — read each authority's dates page again and report any change, a new deadline, or a committee date:
+    Larbert data centre: P/26/0237/FUL (Falkirk Council), comments until 2026-07-12 — closes within 14 days — https://edevelopment.falkirk.gov.uk/online/applicationDetails.do?keyVal=TFY4B9HC05J00&activeTab=summary
+
+  1. Larbert data centre — status: we hold nothing.
+     - status: missing, and every data_center needs one
+     What stage is it at now, and on what date did it reach it? Quote the words that say so, and the date. Why: we hold nothing: find it.
+  2. Larbert data centre — operator|developer|owner: we hold nothing.
+     - no operator, developer or owner is named
+     Who is its operator, developer or owner? Name the organisation as the source does, and say which role. Why: nobody is named: find who builds, owns or runs it.
+  3. South Gyle data centre — status: we hold nothing.
+     - status: missing, and every data_center needs one
+     What stage is it at now, and on what date did it reach it? Quote the words that say so, and the date. Why: we hold nothing: find it.
+  4. South Gyle data centre — operator|developer|owner: we hold nothing.
+     - no operator, developer or owner is named
+     Who is its operator, developer or owner? Name the organisation as the source does, and say which role. Why: nobody is named: find who builds, owns or runs it.
+
+  Leads seen and not followed:
+    - Larbert data centre: P/26/0237/FUL: Planning statement (29 May 2026), open it from https://edevelopment.falkirk.gov.uk/online/applicationDetails.do?keyVal=TFY4B9HC05J00&activeTab=documents — read it for what the developer says it will build: megawatts, floorsp… (https://edevelopment.falkirk.gov.uk/online/files/0347A2A95EB37E5CB986E4312FF09B26/pdf/P_26_0237_FUL-Planning_Statement-1644123.pdf)
+    - Larbert data centre: P/26/0237/FUL: Design and access statement (05 Jun 2026), open it from https://edevelopment.falkirk.gov.uk/online/applicationDetails.do?keyVal=TFY4B9HC05J00&activeTab=documents — read it for what the developer says it will build: megawatts… (https://edevelopment.falkirk.gov.uk/online/files/425B7598233924A86636C2D86A0E6932/pdf/P_26_0237_FUL-Design_and_Access_Statement-1646341.pdf)
+    - Larbert data centre: P/26/0237/FUL: Eia report non-technical summary (29 May 2026), open it from https://edevelopment.falkirk.gov.uk/online/applicationDetails.do?keyVal=TFY4B9HC05J00&activeTab=documents — read it for what the developer says it will build: mega… (https://edevelopment.falkirk.gov.uk/online/files/04D18631320A9AFE6FA3CDBE820C52CC/pdf/P_26_0237_FUL-EIA_Report_Non-Technical_Summary-1644579.pdf)
+    - Larbert data centre: P/26/0237/FUL: Consultation response- scottish environmental protection agency (sepa) (24 Jul 2026), open it from https://edevelopment.falkirk.gov.uk/online/applicationDetails.do?keyVal=TFY4B9HC05J00&activeTab=documents — read it for what … (https://edevelopment.falkirk.gov.uk/online/files/5857D1A9E3129F6F5CEEC3644AF1BAA1/P_26_0237_FUL-Consultation_Response-_Scottish_Environmental_Protection_Agency__SEPA_-1675362.docx)
+    - Larbert data centre: P/26/0237/FUL: Aecom- technical review and gap analysis (17 Aug 2026), open it from https://edevelopment.falkirk.gov.uk/online/applicationDetails.do?keyVal=TFY4B9HC05J00&activeTab=documents — read it for what the consultee says (https://edevelopment.falkirk.gov.uk/online/files/B3C0C62A1E0F5E12E94AAA692C66DC57/pdf/P_26_0237_FUL-Aecom-_technical_review_and_gap_analysis-1681615.pdf)
+
+WHERE TO LOOK — the channels, and what earlier runs found there
+  None recorded: say in WHERE I LOOKED where members of this set show up.
+
+HOW TO ANSWER
+  - Write your findings as a normal report, in your own words and structure.
+  - For every fact, give the URL of the page that states it and, where you can, the exact words it rests on. A search-result snippet or a summary is not a page you read: say so when that is all you have.
+  - A status is a step: give the date it happened, not the date it was reported.
+  - A figure keeps the unit the source writes; a forecast is labelled as one.
+  - Only what is new or different from WHAT WE HOLD needs reporting; a newer or independent source for something we hold is worth giving.
+  - End with a section headed WHERE I LOOKED: every source, search or register you tried, one line each, saying whether it found something, found nothing new, or could not be read (and why: paywall, blocked, a PDF, gone). Add anything you learnt about how to search one of the channels, and any leads you saw and did not follow.
+  - Then a line headed WHAT I USED: the model you ran as and, if your tool shows them, its token counts (input, input read from a cache, output) and how many searches and pages you read. If it shows no counts, say so: "not shown" is an answer, and a guess is not.
+  - Read each page through analects: `analects read <url> --out <file>` and give that file as `text_file`, or, with no shell, read(op="page", url=…) and quote from its `text`. For a document a portal lists, name the page listing it too (`--via`, or via=…). If analects cannot read it, say `unreachable`: do not fetch it another way.

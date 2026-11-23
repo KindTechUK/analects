@@ -1,0 +1,15 @@
+{
+ "items": [
+  {
+   "title": "INVENTED FIRTH DC PROJECT 1 LTD",
+   "company_number": "SC700001",
+   "company_status": "active"
+  },
+  {
+   "title": "INVENTED FIRTH DC PROJECT 11 LTD",
+   "company_number": "SC700011"
+  }
+ ],
+ "total_results": 2,
+ "kind": "search#companies"
+}

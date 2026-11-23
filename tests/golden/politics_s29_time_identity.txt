@@ -1,0 +1,50 @@
+merged: 18 claims, 1 decisions, 4 entities, 3 events
+
+Ada Quill  [person]  <en_id>
+  name                  Ada Quill  (0.65, 1 source)
+  given_name            Ada  (0.65, 1 source)
+  surname               Quill  (0.65, 1 source)
+  house                 commons
+  constituency          Saltmarsh  (0.65, 1 source)  [stale: 806d]
+  status                sitting  (0.65, 1 source)  [stale: 806d]
+  parliament_member_id  990101  (0.65, 1 source)
+
+Ada Quill  [person]  <en_id>
+  name                  Ada Quill  (0.65, 1 source)
+  given_name            Ada  (0.65, 1 source)
+  surname               Quill  (0.65, 1 source)
+  house                 commons
+  constituency          Saltmarsh  (0.65, 1 source)
+  status                sitting  (0.65, 1 source)
+  parliament_member_id  990101  (0.65, 1 source)
+  relations:
+    member_of  Harbour Party  [may have ended by 2026-03]
+
+Ada Quill  [person]  <en_id>
+  name                  Ada Quill  (0.65, 1 source)
+  given_name            Ada  (0.65, 1 source)
+  surname               Quill  (0.65, 1 source)
+  house                 commons
+  constituency          Saltmarsh  (0.65, 1 source)
+  status                sitting  (0.65, 1 source)
+  parliament_member_id  990101  (0.65, 1 source)
+
+history member_of:
+2026-04-02  Harbour Party  [ended by 2026-03]  valid …–2026-03
+    saltmarsh-news.example (reporting, w=0.45) para 1: “Ada Quill left the Harbour Party before the March conferenc…”
+2024-07  Harbour Party  valid 2024-07–…
+    harbour.example (management_statement, w=0.65) para 1: “Ada Quill, elected for Saltmarsh in July 2024, sits for the…”
+
+brief:
+Ada Quill  [person]  <en_id>  · parliament_member_id 990101
+status: sitting (since 2024-07-10)
+truth: (none yet — `analects truth <entity> --set "..."`)
+stale:
+  - status: the best source for sitting is 806 days old (wants one under 365 while sitting) — look for a newer one
+  - constituency: the best source for Saltmarsh is 806 days old (wants one under 365) — look for a newer one
+gaps:
+  - party: missing while sitting
+  - status: sitting since an unknown date — find when it happened
+
+dupes --type organisation:
+no likely duplicates.

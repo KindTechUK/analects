@@ -1,0 +1,92 @@
+# The docs site (D65). `uv run --extra docs mkdocs serve` to read it locally.
+site_name: Analects
+site_description: A research knowledge graph where every value cites a quoted, captured source.
+site_url: https://kindtechuk.github.io/analects/
+repo_url: https://github.com/KindTechUK/analects
+edit_uri: edit/main/docs/
+docs_dir: docs
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle: {icon: material/weather-night, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle: {icon: material/weather-sunny, name: Light mode}
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc: {permalink: true}
+  - pymdownx.superfences
+  - pymdownx.details
+
+# A link from these docs to the code, the packs or the skill points outside the
+# site; `tests/unit/test_docs.py` checks every link resolves in the repository.
+validation:
+  links:
+    not_found: info
+    absolute_links: info
+    unrecognized_links: info
+  omitted_files: info
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - Install: getting-started/install.md
+      - Configure: getting-started/configure.md
+      - Your first research run: getting-started/first-research-run.md
+  - Guides:
+      - Research with an agent: guides/research-with-an-agent.md
+      - Connect an MCP client: guides/connect-mcp.md
+      - Import public sources: guides/import-sources.md
+      - Publish a site: guides/publish-a-site.md
+      - Share a dataset: guides/share-a-dataset.md
+      - Host a peer: guides/host-a-peer.md
+      - Write a pack: guides/write-a-pack.md
+  - Reference:
+      - CLI: reference/cli.md
+      - MCP tools: reference/mcp.md
+      - Packs: reference/packs.md
+      - Design: reference/design.md
+  - Decisions: decisions/README.md
+  - Project:
+      - Roadmap: project/roadmap.md
+      - Backlog: project/backlog.md
+      - History: project/history.md
+
+plugins:
+  - search
+  - llmstxt:
+      full_output: llms-full.txt
+      markdown_description: >
+        analects is a research knowledge graph where every stored value cites a quoted,
+        captured source. A person and their agents research entities (data centres,
+        companies, permits, politicians), stage writes for review, and publish
+        datasets and static sites. It runs as a CLI and an MCP server.
+      sections:
+        Start here:
+          - index.md: What analects is, its six rules, and who it is for
+          - getting-started/install.md: Install analects as a tool
+          - getting-started/configure.md: analects.yaml, where the graph lives, policies
+          - getting-started/first-research-run.md: A first research loop on the examples
+        Guides:
+          - guides/research-with-an-agent.md: The research loop for an agent, with the skill
+          - guides/connect-mcp.md: Claude Code, Claude Desktop, claude.ai and other MCP clients
+          - guides/import-sources.md: The importers and the public sources they read
+          - guides/publish-a-site.md: A static public site for a scope
+          - guides/share-a-dataset.md: Datasets as signed bundles in git
+          - guides/host-a-peer.md: A hosted peer people sign in to
+          - guides/write-a-pack.md: Types, properties, identity rules and channels
+        Reference:
+          - reference/cli.md: Every analects command and option
+          - reference/mcp.md: The four MCP tools and their ops
+          - reference/packs.md: The pack format
+          - reference/design.md: The design as it is now

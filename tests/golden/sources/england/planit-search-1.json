@@ -1,0 +1,127 @@
+{
+ "from": 0,
+ "to": 299,
+ "total": 311,
+ "records": [
+  {
+   "name": "Thurrock/25/00573/OUT",
+   "uid": "25/00573/OUT",
+   "area_name": "Thurrock",
+   "app_type": "Outline",
+   "app_size": "Large",
+   "app_state": "Undecided",
+   "start_date": "2025-05-12",
+   "url": "https://regs.thurrock.gov.uk/online-applications/applicationDetails.do?activeTab=summary&keyVal=SW5PMMQGMBJ00",
+   "description": "Hybrid planning application for the comprehensive redevelopment of the Site to deliver a data centre campus comprising: 1. Full planning application for the demolition of existing buildings and structures, preparatory earthworks including remediation and levelling, and access works; and 2. Outline planning application (with all matters reserved except access) for the construction of up to four data centre buildings (Use Class B8) with a total gross external area (GEA) of up to 130,500 sqm (excluding external plant) and a separate office building of up to 4,000 sqm (GEA), together with ancillary equipment and associated works including security fencing, entrance and service yards, external plant, utility infrastructure (including sub-stations and emergency back-up power generators), energy storage (fuel tanks and/or battery storage), electric vehicle charging stations, internal road networks, car parking for up to 450 vehicles, cycle spaces, hard and soft landscaping, and habitat creation and open space enhancements including the provision of a mountain bike track, pedestrian and cycle linkages to the Mar Dyke Local Wildlife Site and Lakeside, as well as associated access and public realm works.",
+   "other_fields": {
+    "agent_name": "Mr Decoy Agentperson",
+    "agent_address": "2 Decoy Road"
+   }
+  },
+  {
+   "name": "Redcar/R/2026/0337/FFM",
+   "uid": "R/2026/0337/FFM",
+   "area_name": "Redcar and Cleveland",
+   "app_type": "Full",
+   "app_size": "Large",
+   "app_state": "Undecided",
+   "start_date": "2026-05-08",
+   "url": "https://planning.redcar-cleveland.gov.uk/Planning/Display/R/2026/0337/FFM",
+   "description": "Data centre campus (Use Class B8) comprising data centre buildings, communications and power buildings, security and support office buildings, backup generators, storage tanks and pump buildings, together with associated plant, infrastructure, access, parking, landscaping and ancillary works",
+   "other_fields": {
+    "agent_name": "Mr Decoy Agentperson",
+    "agent_address": "2 Decoy Road"
+   }
+  },
+  {
+   "name": "CentralBedfordshire/CB/26/00349/DOC",
+   "uid": "CB/26/00349/DOC",
+   "area_name": "Central Bedfordshire",
+   "app_type": "Conditions",
+   "app_size": "Large",
+   "app_state": "Conditions",
+   "start_date": "2026-02-04",
+   "url": "https://plantech.centralbedfordshire.gov.uk/PLANTECH/DCWebPages/acolnetcgi.gov?ACTION=UNWRAP&RIPNAME=Root.PgeResultDetail&TheSystemkey=644506",
+   "description": "Discharge of Conditions 8 and 29, against planning permission ref. CB/12/03613/OUT (Outline planning permission with the details of access, appearance, landscaping, layout and scale reserved for later determination. Development to comprise: up to 5,150 dwellings (Use Class C3); up to 202,500 sqm gross of additional development in Use Classes: A1, A2, A3 (retail), A4 (public house), A5 (take away); B1, B2, B8 (offices, industrial and storage and distribution); C1 (hotel), C2 (care home), D1 and D2 (community and leisure); car showroom; data centre; petrol filling station; car parking; primary substation; energy centre; and for the laying out of the buildings; routes and open spaces within the development; and all associated works and operations including but not limited to: demolition; earthworks; engineering operations. All development, works and operations to be in accordance with the Development Parameters Schedule and Plans.)",
+   "other_fields": {
+    "agent_name": "Mr Decoy Agentperson",
+    "agent_address": "2 Decoy Road"
+   }
+  },
+  {
+   "name": "Windsor/25/02701/CONDIT",
+   "uid": "25/02701/CONDIT",
+   "area_name": "Windsor",
+   "app_type": "Conditions",
+   "app_size": "Large",
+   "app_state": "Conditions",
+   "start_date": "2025-10-13",
+   "url": "https://publicaccess.rbwm.gov.uk/online-applications/applicationDetails.do?activeTab=summary&keyVal=T3WUK1NII3F00",
+   "description": "Details required by Condition 2 (Replacement Oak Tree) of 25/01184/NMA, relating to original planning permission 16/03115/OUT; a hybrid planning application comprising: 1) Application for full planning permission for the development of a new Elective Care Hospital and associated Admin Hub with associated parking, vehicle access, highway works, plant and landscaping 2) Application for full planning permission for the change of use of existing building to provide GP Practice, Office, Data Centre and Staff Restaurant in association with the Elective Care Hospital 3) Application for outline planning permission (access and layout determined with all other matters reserved for future consideration) for demolition of existing hospital and redevelopment of up to 250 dwellings with associated vehicle access and highway works 4) Application for full planning permission for the change of use of existing woodland to Suitable Alternative Natural Greenspace (SANG) in association with the outline residential planning permission.",
+   "other_fields": {
+    "agent_name": "Mr Decoy Agentperson",
+    "agent_address": "2 Decoy Road"
+   }
+  },
+  {
+   "name": "Bucks/PL/25/2076/OA",
+   "uid": "PL/25/2076/OA",
+   "area_name": "Buckinghamshire",
+   "app_type": "Outline",
+   "app_size": "Large",
+   "app_state": "Permitted",
+   "start_date": "2025-07-03",
+   "url": "https://publicaccess.buckinghamshire.gov.uk/online-applications/applicationDetails.do?activeTab=summary&keyVal=SYOD4GESM1P00",
+   "description": "Outline planning application with all matters reserved, except for the principal points of access from Pinewood Road and Uxbridge Road, to comprise data centre (Use Class B8) of up to 55,030 sq m (592,338 sq ft) GIA of data hall building floorspace, with additional power sub stations, associated plant, emergency back-up generators and associated fuel storage, vehicular and pedestrian access, car and cycle parking, landscaping, sustainable drainage system, other associated works, community garden (including growing space, orchard, informal recreation, learning space and multi-use site hub building of up to 500 sq m GIA) all to be delivered in phases (each phase being a separate and severable part of the development).",
+   "other_fields": {
+    "agent_name": "Mr Decoy Agentperson",
+    "agent_address": "2 Decoy Road"
+   }
+  },
+  {
+   "name": "Cardiff/26/00109/HYB",
+   "uid": "26/00109/HYB",
+   "area_name": "Cardiff",
+   "app_type": null,
+   "app_size": "Large",
+   "app_state": "Undecided",
+   "start_date": "2026-01-16",
+   "url": "https://www.cardiffidoxcloud.wales/publicaccess/applicationDetails.do?activeTab=summary&keyVal=T8YL3PECJ8T00",
+   "description": "Hybrid Application for the demolition of existing structures and redevelopment of the site to provide a data centre and associated buildings, structures, car parking, access roads, bridge across the Rhymney River, site wide landscaping, and associated works.",
+   "other_fields": {
+    "agent_name": "Mr Decoy Agentperson",
+    "agent_address": "2 Decoy Road"
+   }
+  },
+  {
+   "name": "Newport/25/0379",
+   "uid": "25/0379",
+   "area_name": "Newport",
+   "app_type": "Conditions",
+   "app_size": "Small",
+   "app_state": "Conditions",
+   "start_date": "2025-05-19",
+   "url": "https://publicaccess.newport.gov.uk/online-applications/applicationDetails.do?keyVal=SWICAYLCIO400&activeTab=summary",
+   "description": "S73 APPLICATION TO VARY CONDITIONS 1 (APPROVED PLANS), 3 (LANDSCAPING), 4 (LEMP), 15 (PARKING), 16 (CYCLE STORAGE DETAILS), 17 (FOUL DRAINAGE) AND TO REMOVE CONDITION 6 (DORMICE METHOD STATEMENT) OF 24/0006 DEMOLITION OF REMAINDER OF EXISTING PRINCIPAL BUILDING AND REMAINING STRUCTURES AND CONSTRUCTION OF NEW DATA CENTRE (USE CLASS B8) ACROSS TWO MAIN BUILDINGS PLUS ANCILLARY STRUCTURES ANDS OTHER ASSOCIATED WORKS. AMENDMENTS INCLUDE CHANGES TO LAYOUT AND LANDSCAPING TO ACCOMMODATE SAB REQUIREMENTS, AMENDMENTS AND ADDITIONS TO ADMIN AND DATA HALL BUILDINGS, DESIGN AND SPECIFICATION OF GENERATORS, REVISIONS TO EXTERNAL LIGHTING AND REVISED DETAILS OF ANCILLARY STRUCTURES INCLUDING NEW CONDITION FOR FUTURE PRIMARY SUBSTATION",
+   "other_fields": {
+    "agent_name": "Mr Decoy Agentperson",
+    "agent_address": "2 Decoy Road"
+   }
+  },
+  {
+   "name": "Falkirk/P/26/0237/FUL",
+   "uid": "P/26/0237/FUL",
+   "area_name": "Falkirk",
+   "app_type": "Full",
+   "app_size": "Large",
+   "app_state": "Undecided",
+   "start_date": "2026-05-29",
+   "url": "https://edevelopment.falkirk.gov.uk/online/applicationDetails.do?keyVal=TFY4B9HC05J00&activeTab=summary",
+   "description": "Construction of an AI Data Centre with 300MW Demand Utility Capacity and Car Parking, Landscaping, Roads, Access and Associated Works",
+   "other_fields": {
+    "agent_name": "Mr Decoy Agentperson",
+    "agent_address": "2 Decoy Road"
+   }
+  }
+ ]
+}

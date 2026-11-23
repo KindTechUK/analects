@@ -1,0 +1,50 @@
+merged: 9 claims, 2 entities, 1 events
+sweep: checked party-pages
+  new channel(s): party-pages
+  what the run used: disclosed for 1 model(s)
+usage recorded on harbour-mps in <cs_id>
+  gemini-example-app (unknown): 6 web searches
+
+footprint harbour-mps:
+footprint of harbour-mps — estimated, from what each run disclosed (D60)
+  runs: 2, 1 with token counts, 1 not known
+  tokens: 30k fresh input, 120k read from a cache, 6000 output
+
+  energy        16 Wh–42 Wh (central 31 Wh)
+    of which output (EcoLogits floor)  8.8 Wh–13 Wh (central 11 Wh)
+    of which input (analects' own term)     7.5 Wh–29 Wh (central 20 Wh)
+  CO2e          6.7 g–17 g (central 12 g)
+  water         0.059 L–0.15 L (central 0.11 L)
+  not known: a chat app's run on the constituencies by analyst/mcp (gemini-example-app, 6 tool calls)
+  if the 1 run(s) not known were like the median disclosed one: about 31 Wh more (an extrapolation, not a count)
+
+  runs
+    2026-09-29  sweep: party-pages  by analyst/api-run
+      gpt-4.1 (measured): 30k input, 120k cached input, 6000 output
+    2026-09-29  a chat app's run on the constituencies  by analyst/mcp
+      gemini-example-app (unknown): no counts
+
+  method 2026-09-29: EcoLogits 0.11.1 on output; input at 200–400 Wh per million fresh tokens, a cached token at 1%–25% of that (sources: analects footprint --json)
+  not counted: the input tokens' share in EcoLogits' floor: it counts output only; reasoning a tool's log does not keep; the small model some tools run over each page they fetch; this machine's own computing: reading pages and running analects; training the models; embodied hardware for the input term (EcoLogits' floor includes its share)
+
+sweep plan harbour-mps:
+scope harbour-mps  [person]
+  members: any current member_of edge to Harbour Party
+  criteria: sitting MPs who currently take the Harbour Party whip
+
+1 member(s)
+  Ada Quill  (attention 5)
+
+coverage: no source states how many there should be (`analects coverage add` when one does)
+
+made with 2 run(s), 1 with token counts: est. 16 Wh–42 Wh (central 31 Wh) (`analects footprint harbour-mps`, D60)
+
+channels
+  party-pages  [register, discovery]  last 2026-09-29, 0d ago by analyst/api-run
+      the party's own MP pages
+
+gaps: expect.required 1, expect.required_when 1  (`analects gaps --scope harbour-mps`)
+
+members needing attention: Ada Quill (5)
+
+next: 0 channel(s) due, 0 open candidate(s)

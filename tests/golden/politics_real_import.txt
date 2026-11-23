@@ -1,0 +1,68 @@
+import parliament-member: created 8  updated 4
+
+Mrs Natalie Elphicke  [person]  <en_id>
+  name                  Mrs Natalie Elphicke  (0.85, 1 source)
+  aliases               Elphicke, Mrs Natalie
+  given_name            Natalie  (0.85, 1 source)
+  surname               Elphicke  (0.85, 1 source)
+  house                 commons
+  status                former  (0.85, 1 source)
+  parliament_member_id  4795  (0.85, 1 source)
+
+history party:
+2024-05-08  Labour  valid 2024-05-08–2024-05-30
+    members-api.parliament.uk (official_record, w=0.85) biography.partyAffiliations[0]: “{ "house": 1, "name": "Labour", "id": 15, "startDate": "202…”
+2019-12-12  Conservative  valid 2019-12-12–2024-05-08
+    members-api.parliament.uk (official_record, w=0.85) biography.partyAffiliations[1]: “{ "house": 1, "name": "Conservative", "id": 4, "startDate":…”
+
+Mrs Natalie Elphicke  [person]  <en_id>
+  name                  Mrs Natalie Elphicke  (0.85, 1 source)
+  aliases               Elphicke, Mrs Natalie
+  given_name            Natalie  (0.85, 1 source)
+  surname               Elphicke  (0.85, 1 source)
+  house                 commons
+  party                 Conservative  (0.85, 1 source)
+  constituency          Dover  (0.85, 1 source)
+  status                sitting  (0.85, 1 source)
+  parliament_member_id  4795  (0.85, 1 source)
+  relations:
+    member_of  Standing Orders Committee (Commons)
+
+Mrs Natalie Elphicke  [person]  <en_id>
+  name                  Mrs Natalie Elphicke  (0.85, 1 source)
+  aliases               Elphicke, Mrs Natalie
+  given_name            Natalie  (0.85, 1 source)
+  surname               Elphicke  (0.85, 1 source)
+  house                 commons
+  party                 Labour  (0.85, 1 source)
+  constituency          Dover  (0.85, 1 source)
+  status                sitting  (0.85, 1 source)
+  parliament_member_id  4795  (0.85, 1 source)
+  relations:
+    member_of  Standing Orders Committee (Commons)
+
+brief:
+Mrs Natalie Elphicke  [person]  <en_id>  · parliament_member_id 4795
+status: former (since 2024-05-30)
+milestones: sitting 2019-12-12 · former 2024-05-30
+truth: (none yet — `analects truth <entity> --set "..."`)
+nothing needs attention.
+
+--- later that week ---
+import parliament-member: unchanged 12
+import parliament-member: created 10  updated 6
+
+Lord Cameron of Chipping Norton  [person]  <en_id>
+  name                  Lord Cameron of Chipping Norton  (0.85, 1 source)
+  aliases               Cameron of Chipping Norton, L.
+  house                 lords
+  party                 Conservative  (0.85, 1 source)
+  status                sitting  (0.85, 1 source)
+  parliament_member_id  1467  (0.85, 1 source)
+
+find 'Elphicke, Mrs Natalie' [person]: match
+  match     alias       1.00  <en_id>  Mrs Natalie Elphicke  — same name once normalised: 'Mrs Natalie Elphicke'
+  this is it: write to <en_id>
+
+dupes --type person:
+no likely duplicates.

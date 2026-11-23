@@ -1,0 +1,107 @@
+import parliament-member: created 14  updated 9
+merged: 7 claims, 2 entities, 1 events
+contributors: analyst (maintainer), bea (maintainer), rhea (researcher); agent analyst/mcp in *; agent rhea/whips in harbour-mps
+channels from the pack: members-api, register-of-interests, divisions, hansard, whip-and-by-elections
+shared harbour-mps: scopes/harbour-mps.yaml with divisions, hansard, members-api, register-of-interests, whip-and-by-elections; kept here (local only): whips-notebook
+publish (export, signed):
+<bd_id>  <cs_id>  analyst/mcp  “import parliament-member”  (121 rows, 121 reviews)
+<bd_id>  <cs_id>  analyst/mcp  (10 rows, 10 reviews, 1 reading(s) not shared)
+  CI: ok    <bd_id>  changeset  by analyst
+  ok    <bd_id>  changeset  by analyst
+  verified.
+rhea/whips, in their own graph:
+claimed harbour-mps/members-api for rhea/whips until 16:00
+refused: sweep_claim — harbour-mps/members-api is being swept by rhea/whips until 2026-09-24 16:00 (lease <ls_id>). Leave it, wait for the lease to run out, or renew it with --lease <ls_id>
+sweep: checked members-api
+  candidate Ada Quill: matched — <en_id>
+  candidate Ben Rook: open
+  gave back the claim on members-api
+pull request by rhea/whips:
+  CI: ok    <bd_id>  changeset  by rhea/whips
+          ! sweep <sw_id> of harbour-mps does not say what the run used (`run.usage` in its results, or `analects usage add --sweep`; `known: unknown` is an answer)
+  verified.
+  merged into the dataset
+pull request by bea:
+  CI: ok    <bd_id>  changeset  by bea
+  verified.
+  merged into the dataset
+merged: 1 truths
+claimed harbour-mps/hansard for analyst/hansard until 16:00
+pull:
+<bd_id>  yours — recorded
+<bd_id>  yours — recorded
+<bd_id>  rhea/whips  “sweep harbour-mps: members-api”  (2 candidates, 1 dispositions, 1 sweeps) — where they looked, taken as it is (D47m)
+<bd_id>  bea  (2 rows) — already decided
+added: 2 candidates, 1 captures, 2 changesets, 1 claims, 1 dispositions, 1 events, 2 reviews, 1 sources, 1 sweeps
+
+sweep plan harbour-mps:
+scope harbour-mps  [person]  shared: the dataset's file is its definition
+  members: any current member_of edge to Harbour Party
+  criteria: sitting MPs who currently take the Harbour Party whip
+
+1 member(s)
+  Ada Quill  (attention 5)
+
+coverage: no source states how many there should be (`analects coverage add` when one does)
+
+found against each channel's names (D59)
+  members-api: 2 name(s) — 1 matched, 1 open (1 of 2 in scope held: 50%)
+
+channels
+  divisions  [importer, evidence, every 7d]  never checked  DUE
+      kg import parliament-votes for divisions since the last sweep
+  hansard  [importer, evidence, every 14d]  never checked  DUE · claimed by analyst/hansard until 16:00
+      kg import hansard for each member's spoken contributions since the last sweep
+  members-api  [importer, evidence, every 30d]  last 2026-09-24, 0d ago by rhea/whips
+      kg import parliament-member for each member of Harbour Party: party, constituency, posts
+  register-of-interests  [importer, evidence, every 14d]  never checked  DUE
+      kg import parliament-interests for each member — published fortnightly
+  whip-and-by-elections  [press, discovery, every 7d]  never checked  DUE
+      news of by-elections, defections, suspensions and whip changes affecting Harbour Party
+  whips-notebook  [list, discovery]  never checked  DUE · local only
+
+open candidates
+  <cd_id>  Ben Rook  via members-api
+
+gaps: expect.required 1  (`analects gaps --scope harbour-mps`)
+
+members needing attention: Ada Quill (5)
+
+next: 4 channel(s) due (divisions, register-of-interests, whip-and-by-elections, whips-notebook), 1 being swept (hansard), 1 open candidate(s)
+
+brief:
+Ada Quill  [person]  <en_id>  · parliament_member_id 990001
+truth [inference · 2026-09-24]: Ada Quill is one of the Harbour Party's two MPs. Her seat is not yet recorded here.
+  ! its writer had not seen 1 claim(s) now held: bea's <cs_id> (1) — read them before you rewrite it
+verify:
+  - constituency: Saltmarsh is the best available but nothing supports it well (0.45, 1 source)
+gaps:
+  - house: missing, and every person needs one
+relations: member_of Harbour Party
+
+log
+analyst  (maintainer)
+  analyst/hansard
+    sweeping harbour-mps/hansard now, until 2026-09-24 16:00
+  analyst/mcp
+    3 changeset(s) · 132 row(s): 132 merged
+bea  (maintainer)
+    1 changeset(s) · 2 row(s): 2 merged
+rhea  (researcher)
+  rhea/whips
+    1 changeset(s)
+    swept 1 time(s): harbour-mps/members-api (2026-09-24)
+    found 2 candidate(s): 1 matched, 1 open
+
+Karl Turner  [person]  <en_id>
+  name                  Karl Turner  (0.85, 1 source)
+  aliases               Turner, Karl
+  given_name            Karl  (0.85, 1 source)
+  surname               Turner  (0.85, 1 source)
+  house                 commons
+  party                 Independent  (0.85, 1 source)
+  constituency          Kingston upon Hull East  (0.85, 1 source)
+  status                sitting  (0.85, 1 source)
+  parliament_member_id  4030  (0.85, 1 source)
+  relations:
+    member_of  Panel of Chairs

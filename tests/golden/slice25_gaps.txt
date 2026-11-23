@@ -1,0 +1,104 @@
+merged: 31 claims, 6 entities, 3 events
+dismissed expect.required_when (county): “the release names only the state; the county is not public yet”
+refused: gap_dismiss — Alder Campus has no expect.range finding to dismiss. It has: expect.status_dated (status)
+
+gaps rules:
+data_center
+  [2] expect.required            name
+  [2] expect.required            country
+  [2] expect.required            status
+  [2] expect.required_when       county while permitted, construction, energised where country=US
+      the county is the permitting authority: its records are where the next step shows up
+  [2] expect.required_when       planning_authority while announced, permitted, construction, energised where country=GB
+      in the UK the council decides: its portal is where every deadline and decision appears
+  [2] expect.requires_edge       operator or developer or owner
+      a site nobody is named as building, owning or running cannot be followed
+  [3] expect.range               it_power_mw in 1–5000
+      no single campus is outside this; a value that is was probably grid capacity, or a unit slip
+  [2] expect.status_freshness    announced 180d, permitted 120d, construction 90d, energised 60d, operational 365d, expanding 180d, paused 180d
+  [1] expect.status_dated        the date each stage happened, while permitted, construction, energised
+      a step is dated by when it happened, not by when a source mentioned it (D49d)
+  [2] stale.projection_passed    first_delivery
+  [2] stale.status_dwell         announced, 365
+  [2] stale.max_age              status 120d, it_power_mw 90d, grid_capacity_mw 180d, compute_h100e 90d, capex 180d
+
+gaps:
+gaps in every data_center (5 entities)
+
+by rule (most serious first):
+  [3] expect.range                  1   it_power_mw
+  [2] expect.requires_edge          1   operator|developer|owner
+  [2] expect.status_freshness       1   status
+  [1] expect.status_dated           3   status 3
+  [1] completeness                  2   county, developer
+
+worklist (most in need first):
+   1. Elm Site  (<en_id>)  score 4: completeness, expect.requires_edge, expect.status_dated
+   2. Cedar Campus  (<en_id>)  score 3: expect.range
+   3. Birch Campus  (<en_id>)  score 2: completeness, expect.status_dated
+   4. Dunmore Campus  (<en_id>)  score 2: expect.status_freshness
+   5. Alder Campus  (<en_id>)  score 1: expect.status_dated
+
+1 finding(s) dismissed and not shown (`--include-dismissed`)
+
+gaps --rule expect --detail:
+gaps in every data_center (5 entities)  filtered: --rule expect
+
+by rule (most serious first):
+  [3] expect.range                  1   it_power_mw
+  [2] expect.requires_edge          1   operator|developer|owner
+  [2] expect.status_freshness       1   status
+  [1] expect.status_dated           3   status 3
+
+expect.range:
+  <en_id>  Cedar Campus: it_power_mw: 90,000 MW is outside 1–5000
+
+expect.requires_edge:
+  <en_id>  Elm Site: no operator, developer or owner is named
+
+expect.status_freshness:
+  <en_id>  Dunmore Campus: status: the best source for announced is 258 days old (wants one under 180 while announced) — look for a newer one
+
+expect.status_dated:
+  <en_id>  Alder Campus: status: construction since an unknown date — find when it happened
+  <en_id>  Birch Campus: status: construction since an unknown date — find when it happened
+  <en_id>  Elm Site: status: permitted since an unknown date — find when it happened
+
+1 finding(s) dismissed and not shown (`--include-dismissed`)
+saved 5 as watchlist fix-first
+
+brief --set fix-first:
+fix-first: 5 entities
+  Cedar Campus                        announced        1 gaps
+  Elm Site                            permitted        2 gaps
+  Dunmore Campus                      announced        1 stale
+  Alder Campus                        construction     1 gaps
+  Birch Campus                        construction     1 gaps
+
+worklist (most attention first):
+  1. Cedar Campus — it_power_mw: 90,000 MW is outside 1–5000
+  2. Elm Site — no operator, developer or owner is named
+  3. Dunmore Campus — status: the best source for announced is 258 days old (wants one under 180 while announce…
+  4. Alder Campus — status: construction since an unknown date — find when it happened
+  5. Birch Campus — status: construction since an unknown date — find when it happened
+
+gaps coverage --by region:
+coverage of every data_center by region (data_center)
+region    n        status        county   it_power_mw     developer
+MO        1           1/1           0/1           0/1           1/1
+TX        4           4/4           4/4           1/4           3/4
+all       5           5/5           4/5           1/5           4/5
+
+--- later that week ---
+merged: 1 claims, 1 events
+
+gaps --rule expect.required_when:
+gaps in every data_center (5 entities)  filtered: --rule expect.required_when
+
+by rule (most serious first):
+  [2] expect.required_when          1   county
+
+worklist (most in need first):
+   1. Birch Campus  (<en_id>)  score 2: expect.required_when
+
+back: Birch Campus — expect.required_when (county) was dismissed by analyst/mcp on 2026-09-25 (“the release names only the state; the county is not public yet”); the entity has changed since

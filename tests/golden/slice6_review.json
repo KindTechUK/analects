@@ -1,0 +1,53 @@
+{
+  "comment": "Slice 6. The write policy, and the review it feeds. Under the default `confirm`: evidence lands on its own, judgements wait. A new entity waits, and so do the claims that ARE it — a claim cannot land while the thing it describes is still staged. Then a corroboration lands silently, a contradiction waits, an unchecked quote waits, and a rumour lands because it can never become current. Finally the changeset is read back as a diff: what did this session change.",
+  "today": "2026-09-21",
+  "write_policy": "confirm",
+  "documents": {
+    "filing": "Crusoe's filing records that the Abilene campus will reach 200 MW in 2026, that Crusoe operates it, and that construction began in June 2024.",
+    "trade": "Datacenter Weekly reports the Abilene campus is now drawing 260 MW, up from 200 MW earlier in the year, and that it remains under construction."
+  },
+  "ops": [
+    {"tool": "write", "op": "event", "as": "e1", "source": "https://crusoe.test/filing",
+     "type": "primary_filing", "locator": "p.4", "published_at": "2026-02-01",
+     "quote": "the Abilene campus will reach 200 MW in 2026", "document": "filing"},
+    {"tool": "write", "op": "entity", "as": "org", "type": "organisation",
+     "from_event": "$e1", "rejected_candidates": "none",
+     "fields": {"name": "Crusoe", "type": "company"}},
+    {"tool": "write", "op": "entity", "as": "site", "type": "data_center",
+     "from_event": "$e1", "rejected_candidates": "none",
+     "edges": {"operator": "$org"},
+     "fields": {"name": "Abilene", "country": "US", "region": "TX",
+                "status": "construction", "it_power_mw": "200"}},
+    {"tool": "review", "op": "list",
+     "comment": "two new entities wait, and every claim that describes them waits too"},
+    {"tool": "review", "op": "merge", "all": true,
+     "comment": "only the event lands: it asserts nothing on its own"},
+    {"tool": "review", "op": "merge", "ids": ["$org", "$site"],
+     "comment": "a person names them, so they land — and pull their claims with them"}
+  ],
+  "read": [
+    {"op": "get", "entity": "$site"}
+  ],
+  "then": [
+    {"tool": "write", "op": "event", "as": "e2", "source": "https://dcweekly.test/abilene",
+     "type": "reporting", "locator": "¶2", "published_at": "2026-09-01",
+     "quote": "the Abilene campus is now drawing 260 MW", "document": "trade"},
+    {"tool": "write", "op": "claim", "entity": "$site", "property": "status",
+     "value": "construction", "from_event": "$e2",
+     "comment": "says what we already believe: corroboration, nothing to ask"},
+    {"tool": "write", "op": "claim", "entity": "$site", "property": "it_power_mw",
+     "value": "260", "from_event": "$e2", "valid_from": "2026-09-01",
+     "comment": "disagrees with the 200 MW we hold — the one thing worth asking about"},
+    {"tool": "write", "op": "event", "as": "e3", "source": "https://unchecked.test/x",
+     "type": "reporting", "locator": "¶1", "published_at": "2026-09-05",
+     "quote": "a fourth building is planned",
+     "comment": "no document passed, so nobody checked this quote"},
+    {"tool": "write", "op": "claim", "entity": "$site", "property": "buildings",
+     "value": "4", "from_event": "$e3", "kind": "rumoured", "valid_from": "2026-09-05",
+     "comment": "a rumour can never become current, so it needs nobody's permission"}
+  ],
+  "read_after": [
+    {"op": "review",
+     "comment": "grouped under the entity, each row against what we hold"}
+  ]
+}

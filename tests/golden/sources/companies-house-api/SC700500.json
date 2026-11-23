@@ -1,0 +1,19 @@
+{
+ "company_name": "INVENTED HARBOUR TRADING LTD",
+ "company_number": "SC700500",
+ "company_status": "active",
+ "date_of_creation": "2019-05-01",
+ "jurisdiction": "scotland",
+ "type": "ltd",
+ "registered_office_address": {
+  "address_line_1": "2 Invented Quay",
+  "locality": "Harbourtown",
+  "postal_code": "ZZ9 9ZZ"
+ },
+ "sic_codes": [
+  "70100"
+ ],
+ "links": {
+  "self": "/company/SC700500"
+ }
+}

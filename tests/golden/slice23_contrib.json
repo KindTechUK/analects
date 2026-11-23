@@ -1,0 +1,105 @@
+{
+  "comment": "Slice 23: several people, one dataset. The maintainer publishes a signed dataset and lists who may contribute: a researcher, an agent of the maintainer's allowed in one scope, and the maintainer's own MCP client. Each contribution is a pull request: the contributor works in their own graph, exports signed bundles, and CI (`kg bundle verify`) decides whether it may merge — a stranger's cannot. The researcher merged her own work in her own graph; upstream it arrives staged, because only maintainers decide. The maintainer pulls, the agent's work waits on probation and its site looks like one the researcher sent, and the maintainer decides and publishes the decisions, signed. A graph rebuilt from the dataset reads the result (D47g-k). Invented names (D29b).",
+  "today": "2026-09-23",
+  "write_policy": "confirm",
+  "documents": {
+    "news": "Kilbrae Compute develops the Alder campus in Loma County, Texas.",
+    "press": "LOMA COUNTY — The Alder campus will reach 240 MW, the county was told on Tuesday. Kilbrae has also bought land for a second site, Hazel Yard, near Loma.",
+    "register": "Project: HAZEL YARD DC1 BUILDING A. Owner: Hazel Yard DC1, LLC. Estimated cost: $380,000,000. Status: Registered.",
+    "rumour": "Word is Kilbrae will build a third campus at Juniper Flats next year."
+  },
+  "ops": [
+    {"tool": "write", "op": "event", "as": "e", "source": "https://kilbrae.example/news",
+     "type": "press_release", "locator": "para. 1", "document": "news",
+     "quote": "Kilbrae Compute develops the Alder campus in Loma County, Texas.",
+     "published_at": "2026-06-09"},
+    {"tool": "write", "op": "entity", "as": "org", "type": "organisation", "from": "$e",
+     "fields": {"name": "Kilbrae Compute", "type": "company"}, "rejected_candidates": "none"},
+    {"tool": "write", "op": "entity", "as": "alder", "type": "data_center", "from": "$e",
+     "fields": {"name": "Alder Campus", "country": "US", "region": "TX",
+                "county": "Loma County", "status": "announced"},
+     "edges": {"developer": "$org"}, "rejected_candidates": "none"},
+    {"tool": "review", "op": "merge", "all": true, "confirm": ["entity"], "by": "user",
+     "why": "invented fixture site"},
+    {
+      "op": "contributors",
+      "people": {"analyst": "maintainer", "ada": "researcher", "mallory": "unlisted"},
+      "agents": {"analyst/mcp": ["*"], "analyst/tdlr": ["kilbrae-us"]},
+      "probation_rows": 3,
+      "comment": "who may contribute: each person has a key; the maintainer's MCP client is listed as an agent too, because it is one"
+    },
+    {"op": "publish", "comment": "the maintainer's own work, signed; CI passes it"},
+    {"op": "snapshot", "name": "start"},
+    {
+      "op": "contribute",
+      "person": "ada",
+      "from": "start",
+      "merge_own": true,
+      "ops": [
+        {"op": "event", "as": "$p1", "source": "https://loma-press.example/abatement",
+         "type": "reporting", "locator": "para. 1", "document": "press",
+         "quote": "The Alder campus will reach 240 MW, the county was told on Tuesday.",
+         "published_at": "2026-09-20"},
+        {"op": "claim", "entity": "$alder", "property": "it_power_mw", "value": "240",
+         "from": "$p1", "kind": "projection"},
+        {"op": "event", "as": "$p2", "source": "https://loma-press.example/abatement",
+         "type": "reporting", "locator": "para. 2", "document": "press",
+         "quote": "Kilbrae has also bought land for a second site, Hazel Yard, near Loma.",
+         "published_at": "2026-09-20"},
+        {"op": "entity", "as": "$hazel", "type": "data_center", "from": "$p2",
+         "fields": {"name": "Hazel Yard", "country": "US", "region": "TX", "status": "rumoured"},
+         "edges": {"developer": "$org"}, "rejected_candidates": "none"}
+      ],
+      "comment": "a researcher's pull request. She merged it all in her own graph"
+    },
+    {
+      "op": "contribute",
+      "person": "analyst",
+      "as": "analyst/tdlr",
+      "from": "start",
+      "intent": "sweep kilbrae-us: tdlr",
+      "scope": "kilbrae-us",
+      "ops": [
+        {"op": "event", "as": "$r1", "source": "https://www.tdlr.texas.gov/TABS/Project/HAZELYARD1",
+         "type": "official_record", "locator": "project detail", "document": "register",
+         "quote": "Owner: Hazel Yard DC1, LLC. Estimated cost: $380,000,000."},
+        {"op": "entity", "as": "$hazel_dc1", "type": "data_center", "from": "$r1",
+         "fields": {"name": "Hazel Yard DC1", "country": "US", "region": "TX",
+                    "status": "announced"}, "rejected_candidates": "none"},
+        {"op": "claim", "entity": "$hazel_dc1", "property": "capex", "value": "USD 380m",
+         "from": "$r1"}
+      ],
+      "comment": "the maintainer's register agent, in its scope, starting from the same dataset: it has not seen Ada's Hazel Yard"
+    },
+    {
+      "op": "contribute",
+      "person": "mallory",
+      "from": "start",
+      "ops": [
+        {"op": "event", "as": "$x", "source": "https://forum.example/thread/9", "type": "reporting",
+         "locator": "post 3", "document": "rumour",
+         "quote": "Word is Kilbrae will build a third campus at Juniper Flats next year."},
+        {"op": "entity", "type": "data_center", "from": "$x",
+         "fields": {"name": "Juniper Flats", "country": "US", "status": "rumoured"},
+         "rejected_candidates": "none"}
+      ],
+      "comment": "someone nobody listed: CI refuses it, and it never reaches the dataset"
+    },
+    {"op": "pull", "comment": "the maintainer takes in what was merged: both arrive staged"},
+    {"tool": "review", "op": "list", "flag": true,
+     "comment": "THE REVIEW. Ada's claim can land; her new site waits (a researcher's judgement). The agent's work waits on probation, and its site looks like Ada's"},
+    {"tool": "review", "op": "merge", "staged_by": "ada", "by": "user",
+     "why": "user: the county reporting checks out"},
+    {"tool": "review", "op": "merge", "ids": ["$hazel"], "by": "user",
+     "why": "user: a named site, sourced"},
+    {"tool": "review", "op": "reject", "staged_by": "analyst/tdlr", "by": "user",
+     "why": "Hazel Yard DC1 is the Hazel Yard Ada sent: resend the capex against it"},
+    {"op": "publish", "comment": "the maintainer's decisions, signed: they are what changes status in the dataset"},
+    {"op": "roundtrip", "comment": "a graph rebuilt from the dataset alone; everything below reads it"}
+  ],
+  "read": [
+    {"op": "changesets", "comment": "who contributed what, and what became of it"},
+    {"op": "trace", "entity": "$alder", "property": "it_power_mw",
+     "comment": "Ada staged it; a maintainer let it in; her own merge in her own graph is not what counts"}
+  ]
+}

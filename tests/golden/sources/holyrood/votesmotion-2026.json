@@ -1,0 +1,434 @@
+[
+ {
+  "ID": "M90001E1P1VM1",
+  "Detail": {
+   "ID": 1,
+   "MotionAgendaItemID": 8101,
+   "AgendaID": 5001,
+   "Decision": "Division",
+   "DecisionID": 3,
+   "VoteMSP": "No",
+   "VoteResult": "Carried",
+   "VoteFor": 3,
+   "VoteAgainst": 2,
+   "VoteCasting": null,
+   "MSPSharesParty": "Yes"
+  },
+  "Motion": {
+   "Title": "Invented Data Hall Moratorium",
+   "Reference": "S7M-09001.2",
+   "ID": 15101
+  },
+  "Person": {
+   "ID": 90001,
+   "ParliamentaryName": "Brodie, Isla",
+   "DisplayName": "Isla Brodie",
+   "PartyAbbreviation": "X",
+   "PartyName": "Invented Green Party",
+   "ConstituencyRegion": "Firthmouth"
+  },
+  "Time": {
+   "Start": "2026-09-16T14:00:00",
+   "End": "2026-09-16T14:00:00",
+   "ParliamentaryYear": null,
+   "Session": "S7"
+  },
+  "UpdatedElasticDate": "2026-09-17T09:22:03.8587652+00:00"
+ },
+ {
+  "ID": "M90002E1P1VM2",
+  "Detail": {
+   "ID": 2,
+   "MotionAgendaItemID": 8101,
+   "AgendaID": 5001,
+   "Decision": "Division",
+   "DecisionID": 3,
+   "VoteMSP": "Yes",
+   "VoteResult": "Carried",
+   "VoteFor": 3,
+   "VoteAgainst": 2,
+   "VoteCasting": null,
+   "MSPSharesParty": "Yes"
+  },
+  "Motion": {
+   "Title": "Invented Data Hall Moratorium",
+   "Reference": "S7M-09001.2",
+   "ID": 15101
+  },
+  "Person": {
+   "ID": 90002,
+   "ParliamentaryName": "Mackay, Ross",
+   "DisplayName": "Ross Mackay",
+   "PartyAbbreviation": "X",
+   "PartyName": "Invented Unionist Party",
+   "ConstituencyRegion": "Firth and Glens"
+  },
+  "Time": {
+   "Start": "2026-09-16T14:00:00",
+   "End": "2026-09-16T14:00:00",
+   "ParliamentaryYear": null,
+   "Session": "S7"
+  },
+  "UpdatedElasticDate": "2026-09-17T09:22:03.8587652+00:00"
+ },
+ {
+  "ID": "M90003E1P1VM3",
+  "Detail": {
+   "ID": 3,
+   "MotionAgendaItemID": 8101,
+   "AgendaID": 5001,
+   "Decision": "Division",
+   "DecisionID": 3,
+   "VoteMSP": "Yes",
+   "VoteResult": "Carried",
+   "VoteFor": 3,
+   "VoteAgainst": 2,
+   "VoteCasting": null,
+   "MSPSharesParty": "Yes"
+  },
+  "Motion": {
+   "Title": "Invented Data Hall Moratorium",
+   "Reference": "S7M-09001.2",
+   "ID": 15101
+  },
+  "Person": {
+   "ID": 90003,
+   "ParliamentaryName": "Mackay, Ruth",
+   "DisplayName": "Ruth Mackay",
+   "PartyAbbreviation": "X",
+   "PartyName": "Invented Unionist Party",
+   "ConstituencyRegion": "Firth and Glens"
+  },
+  "Time": {
+   "Start": "2026-09-16T14:00:00",
+   "End": "2026-09-16T14:00:00",
+   "ParliamentaryYear": null,
+   "Session": "S7"
+  },
+  "UpdatedElasticDate": "2026-09-17T09:22:03.8587652+00:00"
+ },
+ {
+  "ID": "M90005E1P1VM4",
+  "Detail": {
+   "ID": 4,
+   "MotionAgendaItemID": 8101,
+   "AgendaID": 5001,
+   "Decision": "Division",
+   "DecisionID": 3,
+   "VoteMSP": "Yes",
+   "VoteResult": "Carried",
+   "VoteFor": 3,
+   "VoteAgainst": 2,
+   "VoteCasting": null,
+   "MSPSharesParty": "Yes"
+  },
+  "Motion": {
+   "Title": "Invented Data Hall Moratorium",
+   "Reference": "S7M-09001.2",
+   "ID": 15101
+  },
+  "Person": {
+   "ID": 90005,
+   "ParliamentaryName": "Cairns, Alasdair",
+   "DisplayName": "Alasdair Cairns",
+   "PartyAbbreviation": "X",
+   "PartyName": "Invented National Party",
+   "ConstituencyRegion": "Glenside"
+  },
+  "Time": {
+   "Start": "2026-09-16T14:00:00",
+   "End": "2026-09-16T14:00:00",
+   "ParliamentaryYear": null,
+   "Session": "S7"
+  },
+  "UpdatedElasticDate": "2026-09-17T09:22:03.8587652+00:00"
+ },
+ {
+  "ID": "M90006E1P1VM5",
+  "Detail": {
+   "ID": 5,
+   "MotionAgendaItemID": 8101,
+   "AgendaID": 5001,
+   "Decision": "Division",
+   "DecisionID": 3,
+   "VoteMSP": "Not Voted",
+   "VoteResult": "Carried",
+   "VoteFor": 3,
+   "VoteAgainst": 2,
+   "VoteCasting": null,
+   "MSPSharesParty": "Yes"
+  },
+  "Motion": {
+   "Title": "Invented Data Hall Moratorium",
+   "Reference": "S7M-09001.2",
+   "ID": 15101
+  },
+  "Person": {
+   "ID": 90006,
+   "ParliamentaryName": "Nairn, Shona",
+   "DisplayName": "Shona Nairn",
+   "PartyAbbreviation": "X",
+   "PartyName": "Invented Green Party",
+   "ConstituencyRegion": "Firth and Glens"
+  },
+  "Time": {
+   "Start": "2026-09-16T14:00:00",
+   "End": "2026-09-16T14:00:00",
+   "ParliamentaryYear": null,
+   "Session": "S7"
+  },
+  "UpdatedElasticDate": "2026-09-17T09:22:03.8587652+00:00"
+ },
+ {
+  "ID": "M90001E1P1VM6",
+  "Detail": {
+   "ID": 6,
+   "MotionAgendaItemID": 8104,
+   "AgendaID": 5001,
+   "Decision": "Division",
+   "DecisionID": 3,
+   "VoteMSP": "Abstain",
+   "VoteResult": "Carried",
+   "VoteFor": 3,
+   "VoteAgainst": 0,
+   "VoteCasting": null,
+   "MSPSharesParty": "Yes"
+  },
+  "Motion": {
+   "Title": "Invented Data Hall Moratorium",
+   "Reference": "S7M-09001",
+   "ID": 15104
+  },
+  "Person": {
+   "ID": 90001,
+   "ParliamentaryName": "Brodie, Isla",
+   "DisplayName": "Isla Brodie",
+   "PartyAbbreviation": "X",
+   "PartyName": "Invented Green Party",
+   "ConstituencyRegion": "Firthmouth"
+  },
+  "Time": {
+   "Start": "2026-09-16T14:00:00",
+   "End": "2026-09-16T14:00:00",
+   "ParliamentaryYear": null,
+   "Session": "S7"
+  },
+  "UpdatedElasticDate": "2026-09-17T09:22:03.8587652+00:00"
+ },
+ {
+  "ID": "M90002E1P1VM7",
+  "Detail": {
+   "ID": 7,
+   "MotionAgendaItemID": 8104,
+   "AgendaID": 5001,
+   "Decision": "Division",
+   "DecisionID": 3,
+   "VoteMSP": "Yes",
+   "VoteResult": "Carried",
+   "VoteFor": 3,
+   "VoteAgainst": 0,
+   "VoteCasting": null,
+   "MSPSharesParty": "Yes"
+  },
+  "Motion": {
+   "Title": "Invented Data Hall Moratorium",
+   "Reference": "S7M-09001",
+   "ID": 15104
+  },
+  "Person": {
+   "ID": 90002,
+   "ParliamentaryName": "Mackay, Ross",
+   "DisplayName": "Ross Mackay",
+   "PartyAbbreviation": "X",
+   "PartyName": "Invented Unionist Party",
+   "ConstituencyRegion": "Firth and Glens"
+  },
+  "Time": {
+   "Start": "2026-09-16T14:00:00",
+   "End": "2026-09-16T14:00:00",
+   "ParliamentaryYear": null,
+   "Session": "S7"
+  },
+  "UpdatedElasticDate": "2026-09-17T09:22:03.8587652+00:00"
+ },
+ {
+  "ID": "M90003E1P1VM8",
+  "Detail": {
+   "ID": 8,
+   "MotionAgendaItemID": 8104,
+   "AgendaID": 5001,
+   "Decision": "Division",
+   "DecisionID": 3,
+   "VoteMSP": "Yes",
+   "VoteResult": "Carried",
+   "VoteFor": 3,
+   "VoteAgainst": 0,
+   "VoteCasting": null,
+   "MSPSharesParty": "Yes"
+  },
+  "Motion": {
+   "Title": "Invented Data Hall Moratorium",
+   "Reference": "S7M-09001",
+   "ID": 15104
+  },
+  "Person": {
+   "ID": 90003,
+   "ParliamentaryName": "Mackay, Ruth",
+   "DisplayName": "Ruth Mackay",
+   "PartyAbbreviation": "X",
+   "PartyName": "Invented Unionist Party",
+   "ConstituencyRegion": "Firth and Glens"
+  },
+  "Time": {
+   "Start": "2026-09-16T14:00:00",
+   "End": "2026-09-16T14:00:00",
+   "ParliamentaryYear": null,
+   "Session": "S7"
+  },
+  "UpdatedElasticDate": "2026-09-17T09:22:03.8587652+00:00"
+ },
+ {
+  "ID": "M90005E1P1VM9",
+  "Detail": {
+   "ID": 9,
+   "MotionAgendaItemID": 8104,
+   "AgendaID": 5001,
+   "Decision": "Division",
+   "DecisionID": 3,
+   "VoteMSP": "Yes",
+   "VoteResult": "Carried",
+   "VoteFor": 3,
+   "VoteAgainst": 0,
+   "VoteCasting": null,
+   "MSPSharesParty": "Yes"
+  },
+  "Motion": {
+   "Title": "Invented Data Hall Moratorium",
+   "Reference": "S7M-09001",
+   "ID": 15104
+  },
+  "Person": {
+   "ID": 90005,
+   "ParliamentaryName": "Cairns, Alasdair",
+   "DisplayName": "Alasdair Cairns",
+   "PartyAbbreviation": "X",
+   "PartyName": "Invented National Party",
+   "ConstituencyRegion": "Glenside"
+  },
+  "Time": {
+   "Start": "2026-09-16T14:00:00",
+   "End": "2026-09-16T14:00:00",
+   "ParliamentaryYear": null,
+   "Session": "S7"
+  },
+  "UpdatedElasticDate": "2026-09-17T09:22:03.8587652+00:00"
+ },
+ {
+  "ID": "M90006E1P1VM10",
+  "Detail": {
+   "ID": 10,
+   "MotionAgendaItemID": 8104,
+   "AgendaID": 5001,
+   "Decision": "Division",
+   "DecisionID": 3,
+   "VoteMSP": "Abstain",
+   "VoteResult": "Carried",
+   "VoteFor": 3,
+   "VoteAgainst": 0,
+   "VoteCasting": null,
+   "MSPSharesParty": "Yes"
+  },
+  "Motion": {
+   "Title": "Invented Data Hall Moratorium",
+   "Reference": "S7M-09001",
+   "ID": 15104
+  },
+  "Person": {
+   "ID": 90006,
+   "ParliamentaryName": "Nairn, Shona",
+   "DisplayName": "Shona Nairn",
+   "PartyAbbreviation": "X",
+   "PartyName": "Invented Green Party",
+   "ConstituencyRegion": "Firth and Glens"
+  },
+  "Time": {
+   "Start": "2026-09-16T14:00:00",
+   "End": "2026-09-16T14:00:00",
+   "ParliamentaryYear": null,
+   "Session": "S7"
+  },
+  "UpdatedElasticDate": "2026-09-17T09:22:03.8587652+00:00"
+ },
+ {
+  "ID": "M90001E1P1VM11",
+  "Detail": {
+   "ID": 11,
+   "MotionAgendaItemID": 8200,
+   "AgendaID": 5001,
+   "Decision": "Division",
+   "DecisionID": 3,
+   "VoteMSP": "Yes",
+   "VoteResult": "Defeated",
+   "VoteFor": 90,
+   "VoteAgainst": 20,
+   "VoteCasting": null,
+   "MSPSharesParty": "Yes"
+  },
+  "Motion": {
+   "Title": "Invented Fisheries",
+   "Reference": "S7M-09999",
+   "ID": 15200
+  },
+  "Person": {
+   "ID": 90001,
+   "ParliamentaryName": "Brodie, Isla",
+   "DisplayName": "Isla Brodie",
+   "PartyAbbreviation": "X",
+   "PartyName": "Invented Green Party",
+   "ConstituencyRegion": "Firthmouth"
+  },
+  "Time": {
+   "Start": "2026-09-16T14:00:00",
+   "End": "2026-09-16T14:00:00",
+   "ParliamentaryYear": null,
+   "Session": "S7"
+  },
+  "UpdatedElasticDate": "2026-09-17T09:22:03.8587652+00:00"
+ },
+ {
+  "ID": "M90002E1P1VM12",
+  "Detail": {
+   "ID": 12,
+   "MotionAgendaItemID": 8200,
+   "AgendaID": 5001,
+   "Decision": "Division",
+   "DecisionID": 3,
+   "VoteMSP": "Yes",
+   "VoteResult": "Defeated",
+   "VoteFor": 90,
+   "VoteAgainst": 20,
+   "VoteCasting": null,
+   "MSPSharesParty": "Yes"
+  },
+  "Motion": {
+   "Title": "Invented Fisheries",
+   "Reference": "S7M-09999",
+   "ID": 15200
+  },
+  "Person": {
+   "ID": 90002,
+   "ParliamentaryName": "Mackay, Ross",
+   "DisplayName": "Ross Mackay",
+   "PartyAbbreviation": "X",
+   "PartyName": "Invented Unionist Party",
+   "ConstituencyRegion": "Firth and Glens"
+  },
+  "Time": {
+   "Start": "2026-09-16T14:00:00",
+   "End": "2026-09-16T14:00:00",
+   "ParliamentaryYear": null,
+   "Session": "S7"
+  },
+  "UpdatedElasticDate": "2026-09-17T09:22:03.8587652+00:00"
+ }
+]

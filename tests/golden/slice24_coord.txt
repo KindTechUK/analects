@@ -1,0 +1,117 @@
+merged: 13 claims, 3 entities, 1 events
+contributors: analyst (maintainer), bea (maintainer), ada (researcher); agent analyst/mcp in *; agent ada/press in kilbrae-us
+channels from the pack: newsroom, trackers, local-press, tax-abatements, tdlr, grid-queue, epoch
+  skipped aprs-tracker: no member or candidate matches region=Scotland
+  skipped council-portals: no member or candidate matches region=Scotland
+  skipped dpea: no member or candidate matches region=Scotland
+  skipped energy-consents: no member or candidate matches region=Scotland
+  skipped statutory-notices: no member or candidate matches region=Scotland
+  skipped planit: no member or candidate matches region=Scotland
+  skipped operators: no member or candidate matches region=Scotland
+  skipped companies-house: no member or candidate matches region in [Scotland, England, Wales]
+  skipped holyrood: no member or candidate matches region=Scotland
+  skipped councillors: no member or candidate matches region=Scotland
+  skipped council-committees: no member or candidate matches region in [Scotland, England, Wales]
+  skipped scottish-press: no member or candidate matches region=Scotland
+  skipped parliament-briefings: no member or candidate matches region=Scotland
+  skipped outside-lists: no member or candidate matches region in [Scotland, England, Wales]
+  skipped planit-search: no member or candidate matches region in [England, Wales]
+  skipped planning-portals: no member or candidate matches region in [England, Wales]
+  skipped planning-inspectorate: no member or candidate matches region=England
+  skipped nsip-register: no member or candidate matches region in [England, Wales]
+  skipped pedw: no member or candidate matches region=Wales
+  skipped uk-operators: no member or candidate matches region in [England, Wales]
+  skipped uk-press: no member or candidate matches region in [England, Wales]
+shared kilbrae-us: scopes/kilbrae-us.yaml with epoch, grid-queue, local-press, newsroom, tax-abatements, tdlr, trackers; kept here (local only): partner-list
+shared kilbrae-ca: scopes/kilbrae-ca.yaml with newsroom
+publish (export, signed):
+<bd_id>  <cs_id>  analyst/mcp  (17 rows, 17 reviews, 1 reading(s) not shared)
+  CI: ok    <bd_id>  changeset  by analyst
+  verified.
+ada/press, in their own graph:
+claimed kilbrae-us/tax-abatements for ada/press until 16:00
+refused: sweep_claim — kilbrae-us/tax-abatements is being swept by ada/press until 2026-09-24 16:00 (lease <ls_id>). Leave it, wait for the lease to run out, or renew it with --lease <ls_id>
+sweep: checked tax-abatements
+  candidate Juniper Ridge: open
+  gave back the claim on tax-abatements
+pull request by ada/press:
+  CI: ok    <bd_id>  changeset  by ada/press
+          ! sweep <sw_id> of kilbrae-us does not say what the run used (`run.usage` in its results, or `analects usage add --sweep`; `known: unknown` is an answer)
+  verified.
+  merged into the dataset
+ada/press, in their own graph:
+sweep: checked newsroom
+pull request by ada/press:
+  CI: FAIL  <bd_id>  changeset  by ada/press
+          ✗ ada/press may work in kilbrae-us, not in scope 'kilbrae-ca'
+          ! sweep <sw_id> of kilbrae-ca does not say what the run used (`run.usage` in its results, or `analects usage add --sweep`; `known: unknown` is an answer)
+  verification failed.
+  not merged: CI failed
+pull request by bea:
+  CI: ok    <bd_id>  changeset  by bea
+  verified.
+  merged into the dataset
+merged: 1 truths
+claimed kilbrae-us/newsroom for analyst/newsroom until 16:00
+pull:
+<bd_id>  yours — recorded
+<bd_id>  ada/press  “sweep kilbrae-us: tax-abatements”  (1 candidates, 1 sweeps) — where they looked, taken as it is (D47m)
+<bd_id>  bea  (2 rows) — already decided
+added: 1 candidates, 1 captures, 2 changesets, 1 claims, 1 events, 2 reviews, 1 sources, 1 sweeps
+
+sweep plan kilbrae-us:
+scope kilbrae-us  [data_center]  shared: the dataset's file is its definition
+  members: any current developer, operator edge to Kilbrae Compute, where country=US
+  criteria: US campuses Kilbrae Compute develops or operates
+
+1 member(s)
+  Alder Campus
+
+coverage: no source states how many there should be (`analects coverage add` when one does)
+
+found against each channel's names (D59)
+  tax-abatements: 1 name(s) — 1 open (0 of 1 in scope held: 0%)
+
+channels
+  epoch  [importer, evidence, every 30d]  never checked  DUE
+      kg import epoch-data-centers <latest archive>
+  grid-queue  [register, discovery, every 90d]  never checked  DUE
+      the grid operator's large-load interconnection reporting (ERCOT, for the Texas members)
+  local-press  [press, discovery, every 30d]  never checked  DUE
+      local news by county, not by company name: Loma County; and 'Kilbrae Compute data center' with each county seat
+  newsroom  [newsroom, discovery, every 14d]  never checked  DUE · claimed by analyst/newsroom until 16:00
+      Kilbrae Compute's own newsroom — list EVERY post, not a search: campuses are announced there first
+  partner-list  [list, discovery]  never checked  DUE · local only
+  tax-abatements  [register, discovery, every 30d]  last 2026-09-24, 0d ago by ada/press
+      county commissioners' agendas for tax abatements and reinvestment zones (Texas Chapter 312), where early sites appear before any announcement: Loma County
+  tdlr  [register, discovery, every 30d]  never checked  DUE
+      Texas TDLR TABS project search by owner name, including the SPVs sites are filed under — searching the company name finds only a few
+  trackers  [tracker, discovery, every 30d]  never checked  DUE
+      at least three trackers for Kilbrae Compute (Baxtel, DataCenterMap, Compute Atlas, cleanview, usdatamap) — discovery only, never evidence
+
+open candidates
+  <cd_id>  Juniper Ridge  via tax-abatements  https://loma-county.gov/commissioners/2026-09-15
+
+next: 6 channel(s) due (epoch, grid-queue, local-press, partner-list, tdlr, trackers), 1 being swept (newsroom), 1 open candidate(s)
+
+brief:
+Alder Campus  [data_center]  <en_id>
+status: announced (since 2026-06-09)
+truth [inference · 2026-09-24]: Alder is Kilbrae Compute's Texas campus in Loma County, announced in June. Nothing yet says how large it will be.
+  ! its writer had not seen 1 claim(s) now held: bea's <cs_id> (1) — read them before you rewrite it
+relations: developer Kilbrae Compute
+nothing needs attention.
+
+log
+ada  (researcher)
+  ada/press
+    1 changeset(s)
+    swept 1 time(s): kilbrae-us/tax-abatements (2026-09-24)
+    found 1 candidate(s): 1 open
+analyst  (maintainer)
+  analyst/mcp
+    2 changeset(s) · 18 row(s): 18 merged
+  analyst/newsroom
+    sweeping kilbrae-us/newsroom now, until 2026-09-24 16:00
+bea  (maintainer)
+    1 changeset(s) · 2 row(s): 2 merged

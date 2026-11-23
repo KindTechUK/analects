@@ -1,0 +1,51 @@
+{
+  "comment": "Slice 8: a real research session on one MP, from three real Parliament APIs. Karl Turner has been MP for Kingston upon Hull East since 2010 and sat as Labour until 2026-03-31, when he became an Independent — so his party is two adjoining ranges and 'which party was he in' has an answer by date. His register carries one company donation with a Companies House number, and his voting record carries the assisted-dying second reading. Real people appear only through captured real sources (D29b); every value here is a field of a JSON response and every quote is the object it came from.",
+  "today": "2026-09-21",
+  "ops": [
+    {"tool": "write", "op": "import", "name": "parliament-votes",
+     "path": "sources/commonsvotes-api/4030-membervoting.json",
+     "published_at": "2026-09-21",
+     "comment": "votes FIRST, deliberately. The member-voting endpoint names nobody — it has a MemberId and nothing else — so it may not invent the person. All four records wait, as one question, not four (D35b)."},
+    {"tool": "write", "op": "import", "name": "parliament-member",
+     "path": "sources/members-api/4030.json", "published_at": "2026-09-21",
+     "comment": "now the person, with every party, seat, office and committee the API dates"},
+    {"tool": "write", "op": "import", "name": "parliament-votes",
+     "path": "sources/commonsvotes-api/4030-membervoting.json",
+     "published_at": "2026-09-21",
+     "comment": "and again: the same file, the same records, now that there is somebody to attach them to"},
+    {"tool": "write", "op": "import", "name": "parliament-interests",
+     "path": "sources/interests-api/4030-interests.json", "published_at": "2026-09-21"}
+  ],
+  "read": [
+    {"op": "history", "entity": "Karl Turner", "property": "party",
+     "comment": "the defection: two adjoining ranges, not an edit"},
+    {"op": "get", "entity": "Karl Turner", "as_of": "2023-12-01",
+     "comment": "Labour, a shadow law officer, on the Justice Committee"},
+    {"op": "get", "entity": "Karl Turner",
+     "comment": "today: Independent, and none of those offices"},
+    {"op": "get", "entity": "Terminally Ill Adults (End of Life) Bill: Second Reading",
+     "comment": "the division as its own entity, with his vote on it. `result` is marked [derived] because the API gives the counts and not the outcome (D35d)"},
+    {"op": "get", "entity": "Neil Hudgell Limited - £3,000.00",
+     "comment": "the donation, its value in the currency the register used, and the donor resolved"},
+    {"op": "get", "entity": "Neil Hudgell Limited",
+     "comment": "the donor is an organisation because the register says DonorStatus is Company, and it carries the Companies House number the register gave"},
+    {"op": "get", "entity": "Payment expected for services on 14 May 2026 - £1,500.00",
+     "comment": "a child entry keeps its parent rather than copying the payer down into itself"},
+    {"op": "brief", "entity": "Karl Turner", "full": true}
+  ],
+  "then": [
+    {"tool": "write", "op": "import", "name": "parliament-interests",
+     "path": "sources/interests-api/4030-interests.json", "published_at": "2026-09-21",
+     "comment": "the register again: every entry has its own id, so nothing is filed twice"},
+    {"tool": "write", "op": "import", "name": "parliament-votes",
+     "path": "sources/commonsvotes-api/4030-membervoting.json",
+     "published_at": "2026-09-21"}
+  ],
+  "read_after": [
+    {"op": "find", "text": "Charlie Turner", "type": "person",
+     "comment": "a different person with the same surname. The pack says UK names are given-name-first, so the resolver splits the query to compare and vetoes on the given name rather than proposing a near miss (D35, closing the slice-4 gap)"},
+    {"op": "find", "text": "Turner, Karl", "type": "person",
+     "comment": "and the API's own list form still resolves: a comma means the source used another order, so it is never split"},
+    {"op": "dupes", "type": "person"}
+  ]
+}

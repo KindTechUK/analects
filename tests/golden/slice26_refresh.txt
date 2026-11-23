@@ -1,0 +1,300 @@
+merged: 21 claims, 4 entities, 2 events
+
+gaps --detail:
+gaps in every data_center (3 entities)
+
+by rule (most serious first):
+  [2] expect.status_freshness       3   status 3
+  [2] stale.max_age                 1   it_power_mw
+  [1] expect.status_dated           2   status 2
+
+expect.status_freshness:
+  <en_id>  Alder Campus: status: the best source for construction is 208 days old (wants one under 90 while construction) — look for a newer one
+  <en_id>  Birch Campus: status: the best source for permitted is 208 days old (wants one under 120 while permitted) — look for a newer one
+  <en_id>  Cedar Campus: status: the best source for announced is 208 days old (wants one under 180 while announced) — look for a newer one
+
+stale.max_age:
+  <en_id>  Cedar Campus: it_power_mw: the best source for 400 MW is 208 days old (wants one under 90) — look for a newer one
+
+expect.status_dated:
+  <en_id>  Alder Campus: status: construction since an unknown date — find when it happened
+  <en_id>  Birch Campus: status: permitted since an unknown date — find when it happened
+
+refresh brief:
+refresh every data_center: 4 task(s) over 3 member(s), in 2 brief(s)
+
+Refresh every data_center (part 1 of 2)
+
+TASKS (3):
+1. Cedar Campus  (Ward County, TX, US)  [data_center <en_id>] — status
+   we hold: announced since 2026-03-01 (the date a source mentioned it) — https://kilbrae.example/news/sites
+   - status: the best source for announced is 208 days old (wants one under 180 while announced) — look for a newer one
+   ASK: What stage is it at now, and on what date did it reach it? Quote the words that say so, and give that date as `valid_from`. Why: our best source is old for this stage: find a newer one.
+2. Cedar Campus  (Ward County, TX, US)  [data_center <en_id>] — it_power_mw
+   we hold: 400 MW since 2026-03-01 (the date a source mentioned it) — https://kilbrae.example/news/sites
+   - it_power_mw: the best source for 400 MW is 208 days old (wants one under 90) — look for a newer one
+   ASK: What is its it_power_mw (MW)? Quote the figure with its unit, and the date it applies from. Why: our best source is old: find a newer one.
+3. Birch Campus  (Pecos County, TX, US)  [data_center <en_id>] — status
+   we hold: permitted since 2026-03-01 (the date a source mentioned it) — https://kilbrae.example/news/sites
+   - status: the best source for permitted is 208 days old (wants one under 120 while permitted) — look for a newer one
+   - status: permitted since an unknown date — find when it happened
+   ASK: What stage is it at now, and on what date did it reach it? Quote the words that say so, and give that date as `valid_from`. Why: our best source is old for this stage: find a newer one; find the date it reached this stage.
+
+THE RULES:
+  - Work only the tasks listed. Each names what we hold and why it needs work: a newer source, a second independent one, a missing value, a date.
+  - Every value needs a source URL, a locator and the exact words, checked against the whole text you read. Save that text and name the file.
+  - A status is a step: give the date it HAPPENED as `valid_from`, not the date the article was published.
+  - A figure keeps the unit the source writes (1.2 GW is fine); a forecast is `"kind": "projection"`.
+  - A source that says the same as what we hold is worth returning if it is newer or independent: that is `confirmed`.
+  - Found nothing newer? Say so in `outcomes`, with where you looked. That is a result, and it stops the task being sent out again for a while.
+
+DO NOT: write to the graph; run any analects command; quote a search-result snippet or a summary as if you had read the page; return a value you inferred rather than read
+
+RETURN exactly this JSON: one outcome per task, and the documents (drop keys you have nothing for):
+{
+ "researcher": "refresh",
+ "refresh": {
+  "target": {
+   "type": "data_center"
+  },
+  "props": null
+ },
+ "outcomes": [
+  {
+   "entity": "<en_id>",
+   "property": "status",
+   "outcome": "<updated | confirmed | nothing_newer | unreachable>",
+   "note": "<one line: what you found, or where you looked>"
+  },
+  {
+   "entity": "<en_id>",
+   "property": "it_power_mw",
+   "outcome": "<updated | confirmed | nothing_newer | unreachable>",
+   "note": "<one line: what you found, or where you looked>"
+  },
+  {
+   "entity": "<en_id>",
+   "property": "status",
+   "outcome": "<updated | confirmed | nothing_newer | unreachable>",
+   "note": "<one line: what you found, or where you looked>"
+  }
+ ],
+ "documents": [
+  {
+   "url": "<the page you read>",
+   "source_type": "<one of: aggregator | llm_inference | management_statement | official_record | press_release | primary_filing | reporting | satellite_or_sensor>",
+   "published_at": "<YYYY-MM-DD>",
+   "text_file": "<the file you saved the whole page text to>",
+   "mentions": [
+    {
+     "entity_text": "<the entity, as the task names it>",
+     "type": "<the task's type>",
+     "property": "<a property; for a relation leave this out and give edge instead>",
+     "edge": "<for a relation only: developer | operator | owner | \u2026; leave this out for a property>",
+     "value": "<the value as written, or the other entity>",
+     "valid_from": "<YYYY-MM-DD when it became true, if the source says>",
+     "locator": "<where in the document>",
+     "quote": "<the exact words, copied from the text>"
+    }
+   ]
+  }
+ ]
+}
+
+Refresh every data_center (part 2 of 2)
+
+TASKS (1):
+1. Alder Campus  (Loma County, TX, US)  [data_center <en_id>] — status
+   we hold: construction since 2026-03-01 (the date a source mentioned it) — https://kilbrae.example/news/sites
+   - status: the best source for construction is 208 days old (wants one under 90 while construction) — look for a newer one
+   - status: construction since an unknown date — find when it happened
+   ASK: What stage is it at now, and on what date did it reach it? Quote the words that say so, and give that date as `valid_from`. Why: our best source is old for this stage: find a newer one; find the date it reached this stage.
+
+THE RULES:
+  - Work only the tasks listed. Each names what we hold and why it needs work: a newer source, a second independent one, a missing value, a date.
+  - Every value needs a source URL, a locator and the exact words, checked against the whole text you read. Save that text and name the file.
+  - A status is a step: give the date it HAPPENED as `valid_from`, not the date the article was published.
+  - A figure keeps the unit the source writes (1.2 GW is fine); a forecast is `"kind": "projection"`.
+  - A source that says the same as what we hold is worth returning if it is newer or independent: that is `confirmed`.
+  - Found nothing newer? Say so in `outcomes`, with where you looked. That is a result, and it stops the task being sent out again for a while.
+
+DO NOT: write to the graph; run any analects command; quote a search-result snippet or a summary as if you had read the page; return a value you inferred rather than read
+
+RETURN exactly this JSON: one outcome per task, and the documents (drop keys you have nothing for):
+{
+ "researcher": "refresh",
+ "refresh": {
+  "target": {
+   "type": "data_center"
+  },
+  "props": null
+ },
+ "outcomes": [
+  {
+   "entity": "<en_id>",
+   "property": "status",
+   "outcome": "<updated | confirmed | nothing_newer | unreachable>",
+   "note": "<one line: what you found, or where you looked>"
+  }
+ ],
+ "documents": [
+  {
+   "url": "<the page you read>",
+   "source_type": "<one of: aggregator | llm_inference | management_statement | official_record | press_release | primary_filing | reporting | satellite_or_sensor>",
+   "published_at": "<YYYY-MM-DD>",
+   "text_file": "<the file you saved the whole page text to>",
+   "mentions": [
+    {
+     "entity_text": "<the entity, as the task names it>",
+     "type": "<the task's type>",
+     "property": "<a property; for a relation leave this out and give edge instead>",
+     "edge": "<for a relation only: developer | operator | owner | \u2026; leave this out for a property>",
+     "value": "<the value as written, or the other entity>",
+     "valid_from": "<YYYY-MM-DD when it became true, if the source says>",
+     "locator": "<where in the document>",
+     "quote": "<the exact words, copied from the text>"
+    }
+   ]
+  }
+ ]
+}
+refresh data_center: recorded as <rf_id> in <cs_id>
+outcomes: 1 nothing newer, 3 updated
+  https://kilbrae.example/news/alder-groundbreaking: 1 alongside, 1 missing
+  https://kilbrae.example/news/cedar-doubled: 1 missing, 1 stale
+  https://pecos-herald.example/birch: 1 stale
+staged 5 claim(s): 3 supported, 1 unclear, 1 not supported
+next: `analects refresh support-brief --changeset <cs_id>` for a checker, then `analects review --queue`
+
+refresh support-brief:
+Check support: 1 proposal(s) the rules could not read
+
+1. Birch Campus — status = construction from 2026-06  [<cl_id>]
+   quote: “Birch Campus: work on site began this summer, the county said.”
+   source: https://pecos-herald.example/birch
+   rules: unclear — does not say construction in words the pack knows; the date 2026-06 is not in the quote
+
+THE RULES:
+  - Judge only whether the quote, read in its context, states the value (and the date, where one is given). Not whether it is true, and not what else you know.
+  - `supported`: it says so. `not_supported`: it says something else in its place. `unclear`: it does not say, either way.
+  - One line of why: the words that decide it.
+
+DO NOT: write to the graph; run any analects command; look anything up
+
+RETURN exactly this JSON:
+{
+ "researcher": "checker",
+ "judgements": [
+  {
+   "target": "<cl_id>",
+   "verdict": "<supported | unclear | not_supported>",
+   "why": "<the words that decide it>"
+  }
+ ]
+}
+recorded 1 supported, judged by analyst/minicheck — `analects review --queue`
+
+review --queue:
+queue: 5 proposal(s)  · support: 1 not supported, 4 supported  · 1 alongside, 2 changed, 1 corroborates, 1 missing
+
+https://kilbrae.example/news/alder-groundbreaking
+  <cl_id>  Alder Campus — status: construction from 2025-09-02  [corroborates; supported]
+  <cl_id>  Alder Campus — status: energised from 2027-06  [alongside; supported]
+
+https://kilbrae.example/news/cedar-doubled
+  <cl_id>  Cedar Campus — grid_capacity_mw: 1,200 MW  [missing; not supported]
+  <cl_id>  Cedar Campus — it_power_mw: 400 MW → 1,200 MW  [changed; supported]
+
+https://pecos-herald.example/birch
+  <cl_id>  Birch Campus — status: permitted → construction from 2026-06  [changed; supported]
+
+[1/5] Alder Campus — status  (corroborates)   <cl_id>  by analyst/scout
+  old: construction since 2026-03-01 (1 source)
+  new: construction from 2025-09-02
+  “Kilbrae broke ground on the Alder campus in Loma County on 2 September 2025.”
+  — https://kilbrae.example/news/alder-groundbreaking  (press_release, 2026-09-10)  para. 1
+  support: rule: supported — says construction, on 2025-09-02
+
+[2/5] Alder Campus — status  (alongside)   <cl_id>  by analyst/scout
+  old: construction since 2026-03-01 (1 source)
+  new: energised from 2027-06  [projection]
+  “The first hall is expected to be energised in June 2027.”
+  — https://kilbrae.example/news/alder-groundbreaking  (press_release, 2026-09-10)  para. 2
+  support: rule: supported — says energised, on 2027-06
+
+[3/5] Cedar Campus — grid_capacity_mw  (missing)   <cl_id>  by analyst/scout
+  old: nothing
+  new: 1,200 MW
+  “Cedar will draw 1,500 MW from the grid.”
+  — https://kilbrae.example/news/cedar-doubled  (press_release, 2026-09-18)  para. 2
+  support: rule: not_supported — says 1500 MW, not 1,200 MW
+
+[4/5] Cedar Campus — it_power_mw  (changed)   <cl_id>  by analyst/scout
+  old: 400 MW since 2026-03-01 (1 source)
+  new: 1,200 MW
+  “The Cedar campus is now planned at 1.2 GW after Kilbrae doubled the site.”
+  — https://kilbrae.example/news/cedar-doubled  (press_release, 2026-09-18)  para. 1
+  support: rule: supported — says 1,200 MW
+
+[5/5] Birch Campus — status  (changed)   <cl_id>  by analyst/scout
+  old: permitted since 2026-03-01 (1 source)
+  new: construction from 2026-06
+  “Birch Campus: work on site began this summer, the county said.”
+  — https://pecos-herald.example/birch  (reporting, 2026-09-15)  para. 1
+  support: rule: unclear — does not say construction in words the pack knows; the date 2026-06 is not in the quote · checker (analyst/minicheck): supported — “work on site began” is construction starting; “this summer” is June to August 2026
+applied: 1 rejected
+applied: 4 accepted
+
+review --queue:
+queue: 0 proposal(s)
+
+brief:
+Alder Campus  [data_center]  <en_id>
+status: construction (since 2025-09-02)
+milestones: construction 2025-09-02 · energised expected 2027-06
+truth: (none yet — `analects truth <entity> --set "..."`)
+relations: developer Kilbrae Compute
+nothing needs attention.
+
+gaps --detail:
+gaps in every data_center (3 entities)
+
+by rule (most serious first):
+  [2] expect.status_freshness       2   status 2
+  [2] contested                     1   it_power_mw
+  [2] verify.unverified_update      1   status
+  [1] expect.status_dated           1   status
+
+expect.status_freshness:
+  <en_id>  Birch Campus: status: the best source for permitted is 208 days old (wants one under 120 while permitted) — look for a newer one
+  <en_id>  Cedar Campus: status: the best source for announced is 208 days old (wants one under 180 while announced) — look for a newer one  (searched 2026-09-25 by analyst/scout: nothing newer)
+
+contested:
+  <en_id>  Cedar Campus: it_power_mw: 1,200 MW (0.70, 1 source) vs 400 MW (0.70, 1 source)
+
+verify.unverified_update:
+  <en_id>  Birch Campus: status: unverified update → construction (0.45, 1 source: pecos-herald.example)
+
+expect.status_dated:
+  <en_id>  Birch Campus: status: permitted since an unknown date — find when it happened
+staged revert <dc_id> of <cs_id> “refresh data_center”: 4 events, 4 claims would be rejected.
+It waits for a person: `analects merge <dc_id>` applies it.
+
+review:
+<cs_id>  analyst/mcp (assisted)  (1 decisions)  — 1 waiting
+  (not tied to one entity)
+    ? <dc_id>  REVERT <cs_id> “refresh data_center”  [waits for `analects merge <dc_id>`]  the researcher's sources were not checked against…
+        ← undoing merged work always waits for a person (D49e)
+
+1 row(s) wait for you. `analects merge --all` applies everything that does not, `analects merge <id>` lands one you have looked at, `analects reject <id> --why "..."` drops it.
+merged: 1 decisions, 4 reverted claims, 4 reverted events
+
+brief:
+Alder Campus  [data_center]  <en_id>
+status: construction (since 2026-03-01)
+truth: (none yet — `analects truth <entity> --set "..."`)
+stale:
+  - status: the best source for construction is 208 days old (wants one under 90 while construction) — look for a newer one
+gaps:
+  - status: construction since an unknown date — find when it happened
+relations: developer Kilbrae Compute

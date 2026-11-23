@@ -1,0 +1,80 @@
+{
+  "comment": "Slice 12: following the document the aggregator cited. This is the oldest gap in the project, open since slice 5 — Epoch names a primary source for every site it lists and the importer dropped the link, so every imported value sat at the aggregator's 0.40, one source deep, flagged for verification forever. The site now carries a note saying what Epoch cites and has not been read, and this session reads one of them: Mortenson's own page for the Abilene project, which Epoch cites and which is the builder talking about its own work. Watch `locality` move. The session replays the captured page rather than fetching it, because a golden that made a live request would not be a golden (D26); the fetch itself is verified against the live site in the sweep.",
+  "today": "2026-09-22",
+  "write_policy": "auto",
+  "ops": [
+    {
+      "tool": "write",
+      "op": "import",
+      "name": "epoch-data-centers",
+      "path": "sources/epoch",
+      "published_at": "2026-09-21"
+    }
+  ],
+  "read": [
+    {
+      "op": "brief",
+      "entity": "OpenAI Stargate Abilene",
+      "comment": "before. Fourteen properties rest on epoch.ai alone — and now, beside that, the three documents epoch.ai cites for them and nobody has opened"
+    },
+    {
+      "op": "check",
+      "as": "cited",
+      "file": "sources/mortenson/abilene-data-center-development.txt",
+      "source": "https://www.mortenson.com/projects/abilene-data-center-development",
+      "type": "management_statement",
+      "published_at": "2026-09-22",
+      "mentions": [
+        {
+          "entity_text": "OpenAI Stargate Abilene",
+          "type": "data_center",
+          "property": "locality",
+          "value": "Abilene",
+          "locator": "Project Overview",
+          "quote": "hyperscale AI data center campus in Abilene, Texas since 2022"
+        },
+        {
+          "entity_text": "OpenAI Stargate Abilene",
+          "type": "data_center",
+          "edge": "developer",
+          "value": "Mortenson",
+          "locator": "Project Overview",
+          "quote": "As power delivery EPC contractor, Mortenson has supported the development"
+        },
+        {
+          "entity_text": "OpenAI Stargate Abilene",
+          "type": "data_center",
+          "property": "it_power_mw",
+          "value": "1000",
+          "locator": "Key Takeaways",
+          "quote": "a 1 GW campus at Abilene"
+        }
+      ],
+      "comment": "the third mention is the trap this page sets. It really does say '1 GW' — of a SUBSTATION, one of several — and a reader skimming for numbers would file it as the site's power. The quote as written is not on the page, so it is refused, and hard rule 6 catches a misreading it was never designed to catch"
+    }
+  ],
+  "then": [
+    {
+      "op": "staged_check",
+      "from_check": "cited"
+    },
+    {
+      "tool": "review",
+      "op": "merge",
+      "all": true,
+      "comment": "and land it"
+    }
+  ],
+  "read_after": [
+    {
+      "op": "get",
+      "entity": "OpenAI Stargate Abilene",
+      "comment": "after: `locality` is no longer one source deep and no longer unverified. Two sources, on different domains, one of them the company that built the thing"
+    },
+    {
+      "op": "brief",
+      "entity": "OpenAI Stargate Abilene",
+      "comment": "and the Verify line is two properties shorter. The parked note stays open, because one of the three cited documents has been read and two have not"
+    }
+  ]
+}

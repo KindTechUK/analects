@@ -1,0 +1,1386 @@
+pack: datacenter
+version: 0.1
+license: CC-BY-4.0
+imports: [_shared@0.1, politician-uk@0.1]   # a permit is decided_in a committee vote (D62)
+description: >
+  Global data center buildout — campuses, permits, interconnection, power supply.
+  Shaped to reproduce an Epoch-style entity page (current template + buildout
+  history) from claims alone. Global by design; the US is simply where we fill
+  first, so US-specific external ids sit alongside the generic ones.
+
+entities:
+  data_center:
+    description: One campus or named site. Multi-building campuses are one entity; buildings/phases are claims with period.
+    identity:
+      external_ids: [epoch_id, fractracker_id, osm_way_id, permit_docket_url, queue_id]
+      name_fields: [name, aliases]
+      blocking: {any_of: [[operator], [country, region]]}
+      discriminators: [country, region, operator, owner]
+      # a different town or county counts against a match, without ruling it out:
+      # one source's suburb and another's city can be the same place (D53)
+      separators: [locality, county]
+      create_requires:
+        any_of:
+          - [external_id]
+          - [edge: operator, prop: country]
+          - [edge: owner, prop: country]    # aggregators publish the owner, not the operator
+    normalisation:
+      filler: [data, center, centre, datacenter, campus, site, facility, project, the, county]
+      strip_fields: [operator, locality, region]
+      qualifiers: [north, south, east, west, central, upper, lower, new, old, phase, stage, building, block, unit, hall, plot, extension, expansion, one, two, three, four, five, first, second, third, i, ii, iii, iv, v, a, b, c]
+    status_machine:
+      property: status
+      transitions:
+        rumoured:       [announced, cancelled]
+        announced:      [permitted, construction, paused, cancelled]
+        permitted:      [construction, paused, cancelled]
+        construction:   [energised, operational, paused, cancelled]
+        energised:      [operational, paused, cancelled]
+        operational:    [expanding, paused, decommissioned]
+        expanding:      [operational, decommissioned]
+        paused:         [construction, cancelled]
+        cancelled:      []              # terminal
+        decommissioned: []              # terminal
+    stale_rules:
+      - {rule: projection_passed, property: first_delivery, while_status: [construction, energised]}
+      - {rule: status_dwell, status: announced, days: 365}
+    # What every site should have, checked over a whole set by `kg gaps` (D48).
+    # County is where a US site is permitted, so it is expected from the permit
+    # on; an operating site's status changes rarely, so it may be a year old.
+    expectations:
+      - {rule: required_when, property: county, status: [permitted, construction, energised], where: "country=US", severity: 2,
+         note: "the county is the permitting authority: its records are where the next step shows up"}
+      - {rule: required_when, property: planning_authority, status: [announced, permitted, construction, energised], where: "country=GB", severity: 2,
+         note: "in the UK the council decides: its portal is where every deadline and decision appears"}
+      - {rule: requires_edge, any_of: [operator, developer, owner], severity: 2,
+         note: "a site nobody is named as building, owning or running cannot be followed"}
+      - {rule: range, property: it_power_mw, min: 1, max: 5000, severity: 3,
+         note: "no single campus is outside this; a value that is was probably grid capacity, or a unit slip"}
+      - {rule: status_freshness, days: {announced: 180, permitted: 120, construction: 90, energised: 60, operational: 365, expanding: 180, paused: 180}, severity: 2}
+      - {rule: status_dated, status: [permitted, construction, energised], severity: 1,
+         note: "a step is dated by when it happened, not by when a source mentioned it (D49d)"}
+    properties:
+      name:              {type: string, value_shape: point, temporal: static, required: true}
+      aliases:           {type: string, value_shape: point, temporal: static, multi: true}
+      country:           {type: string, value_shape: point, temporal: static, required: true, description: "ISO-3166 alpha-2"}
+      region:            {type: string, value_shape: point, temporal: static, description: "State, province, prefecture"}
+      locality:          {type: string, value_shape: point, temporal: static, description: "City or district"}
+      address:           {type: string, value_shape: point, temporal: static, description: "Street address as the source writes it. Not a discriminator: sources spell one address many ways, so matching on it needs normalisation first."}
+      county:            {type: string, value_shape: point, temporal: static, description: "US county, where it is the permitting authority"}
+      planning_authority: {type: string, value_shape: point, temporal: static, description: "UK: the council (local planning authority) that decides the site's applications"}
+      coordinates:       {type: string, value_shape: point, temporal: static, unit: "lat,lon", description: "WGS84 decimal degrees; in the UK usually derived from an application's point or a grid reference (D58), never geocoded from an address"}
+      grid_reference:    {type: string, value_shape: point, temporal: static, description: "UK: an Ordnance Survey easting and northing as the source writes it (\"X 285000, Y 683700\"); coordinates are derived from it"}
+      council_ward:      {type: string, value_shape: point, temporal: valid_range, description: "UK: the council ward the site's point lies in, 'Name (GSS code)'; the ward's councillors represent it (D62)"}
+      holyrood_constituency: {type: string, value_shape: point, temporal: valid_range, description: "Scotland: the Scottish Parliament constituency the site's point lies in, 'Name (GSS code)'"}
+      holyrood_region:   {type: string, value_shape: point, temporal: valid_range, description: "Scotland: the Scottish Parliament region the site's point lies in, 'Name (GSS code)'; its list MSPs represent it too"}
+      westminster_constituency: {type: string, value_shape: point, temporal: valid_range, description: "UK: the UK Parliament constituency the site's point lies in, \"Name (GSS)\", from MapIt; its MP is joined by the code (D66)"}
+      acreage:           {type: number, value_shape: point, temporal: valid_range, unit: acres}
+      status:            {type: enum, values: [rumoured, announced, permitted, construction, energised, operational, expanding, paused, cancelled, decommissioned], value_shape: point, temporal: valid_range, max_age: 120, required: true,
+                          value_phrases: {
+                            announced: [announced, unveiled, plans to build, proposed],
+                            permitted: [permitted, permit was issued, permit approved, approved, approval, rezoning, rezoned],
+                            construction: [under construction, broke ground, groundbreaking, being built, construction began, construction started, construction is underway, construction has begun, going up],
+                            energised: [energized, energised, powered on, power on, first power],
+                            operational: [operational, in operation, came online, now online, went live, opened],
+                            expanding: [expansion, expanding],
+                            paused: [paused, on hold, halted, suspended],
+                            cancelled: [cancelled, canceled, scrapped, abandoned, withdrawn],
+                            decommissioned: [decommissioned, shut down]}}
+      it_power_mw:       {type: number, value_shape: point_with_range, temporal: valid_range, unit: MW, max_age: 90}
+      grid_capacity_mw:  {type: number, value_shape: point_with_range, temporal: valid_range, unit: MW, max_age: 180}
+      compute_h100e:     {type: number, value_shape: point_with_range, temporal: valid_range, unit: H100-eq, max_age: 90}
+      capex:             {type: money, value_shape: point_with_range, temporal: valid_range, max_age: 180}
+      cooling_type:      {type: enum, values: [air, liquid, hybrid, unknown], value_shape: point, temporal: valid_range}
+      first_delivery:    {type: date, value_shape: point, temporal: valid_range, description: "Date the first phase is/was expected operational; normally kind=projection until a status=operational claim lands"}
+      buildings:         {type: integer, value_shape: point, temporal: valid_range}
+      workforce_construction: {type: integer, value_shape: point_with_range, temporal: period}
+      # What a developer says it will build, as its own planning documents say it
+      # (D58). A developer's statement is management_statement, and a forecast
+      # (jobs, water once running) is a projection. A figure the statement leaves
+      # out is a lead, never a blank.
+      floorspace_m2:     {type: number, value_shape: point_with_range, temporal: valid_range, unit: m2, description: "gross internal area, as the application states it"}
+      height_m:          {type: number, value_shape: point_with_range, temporal: valid_range, unit: m, description: "the tallest building's height, as the application states it (flues and stacks are said in backup_fuel or the quote)"}
+      backup_generators: {type: integer, value_shape: point_with_range, temporal: valid_range, description: "how many standby generators, when the developer says"}
+      backup_fuel:       {type: string, value_shape: point, temporal: valid_range, description: "the standby fuel and how much is stored, as written (\"diesel, a 48-hour supply\")"}
+      water_use:         {type: string, value_shape: point, temporal: valid_range, description: "water the site will draw, as written with its unit and period (\"1.3 million litres to fill the system\")"}
+      heat_reuse:        {type: string, value_shape: point, temporal: valid_range, description: "what becomes of the waste heat, as written; \"no off-taker identified\" is an answer"}
+      grid_connection:   {type: string, value_shape: point, temporal: valid_range, description: "the connection as written: voltage, substation, transformers"}
+      jobs_operational:  {type: integer, value_shape: point_with_range, temporal: valid_range, description: "permanent jobs once running, as the developer forecasts them (a projection)"}
+      construction_job_years: {type: integer, value_shape: point_with_range, temporal: valid_range, description: "job-years of construction work, as the developer forecasts them (a projection)"}
+    edges:
+      operator:          {to: organisation, evidence_policy: required, temporal: valid_range}
+      owner:             {to: organisation, evidence_policy: required, temporal: valid_range}
+      tenant:            {to: organisation, evidence_policy: required, temporal: valid_range, multi: true}
+      developer:         {to: organisation, evidence_policy: required, temporal: valid_range}
+      served_by:         {to: utility, evidence_policy: inferable, temporal: valid_range}
+      has_permit:          {inverse_of: permit.for}
+      has_interconnection: {inverse_of: interconnection_request.for}
+      supplied_by:         {inverse_of: power_supply.supplies}
+      financed_by:         {inverse_of: financing.funds}
+    # Where sites show up (D45c). A scope instantiates these with its own anchor
+    # and its members' counties. Found checking one developer's projects against
+    # an outside list: the company's own newsroom had a campus we missed, early
+    # Texas sites surfaced only in county tax-break votes and small local papers,
+    # and one tracker is not a census.
+    discovery:
+      - name: newsroom
+        kind: newsroom
+        how: "{anchor}'s own newsroom — list EVERY post, not a search: campuses are announced there first"
+        cadence_days: 14
+        needs_anchor: true
+        playbook: |
+          Walk the newsroom's pagination to the last page and list every post; a search
+          box will not do — posts that name a site in passing never match a query for it.
+          Read each post's body, not the card. Record a candidate for every named site,
+          campus or modular deployment, anywhere in the world. Ignore funding, hires,
+          board changes, product launches and partnerships with no site.
+          Expect most members NOT to appear: a developer announces the campuses it has a
+          customer for, so the newsroom is the wrong channel for early sites.
+        traps:
+          - "A post often names a site only in a quote or an aside ('our project in Claude'); read the body."
+          - "Listing pages are often JS-rendered: fetch with curl and read the text."
+          - "Posts that only link out to outside press are not evidence; follow to the outlet."
+        evidence: "The company's own post is a press_release: quote it directly."
+      - name: trackers
+        kind: tracker
+        how: "at least three trackers for {anchor} (Baxtel, DataCenterMap, Compute Atlas, cleanview, usdatamap) — discovery only, never evidence"
+        cadence_days: 30
+        needs_anchor: true
+        playbook: |
+          Use three or more, because each misses different sites, and read each one's FULL
+          listing for the company rather than its first page. Some publish the underlying
+          data (an /api endpoint or a bundled JS dataset) — that is quicker and complete.
+          A tracker only points: for every new site, find the primary document (company
+          release, county record, regulator filing, local reporting) before anything is
+          written. Trackers also carry stale or mis-geocoded rows: treat a site that only
+          one tracker has, with no primary source, as unsourced rather than real.
+        traps:
+          - "Several block automated reads (429/403). Say which you could not read; a Wayback snapshot may be stale."
+          - "A tracker may attribute a site to the tenant or the landowner rather than the developer."
+          - "Buildings and phases are often separate rows: group them under the campus."
+        evidence: "None. A tracker is a pointer; cite the primary document it leads to."
+      - name: local-press
+        kind: press
+        how: "local news by county, not by company name: {counties}; and '{anchor} data center' with each county seat"
+        cadence_days: 30
+        applies_when: "country=US"
+        playbook: |
+          Search county by county, and by county seat, not by the company: a small paper
+          writes 'the data center' and names the developer once, often only in the SPV's
+          name. Cover every member's county, then the neighbouring ones.
+          This is the channel that finds status changes — votes, permits, construction
+          starts, withdrawals — so for each member return the document and the sentences
+          that state what changed, as a `documents` entry with mentions.
+        traps:
+          - "Weekly papers often carry no per-article date; take the date from the issue or the event described."
+          - "Many local sites are paywalled: the lede is usually quotable, and the full text is not. Never quote a search-result snippet as if you had read the page."
+          - "A county's approval of a reinvestment zone is a first step, not an abatement and not a permit."
+        evidence: "Local reporting is `reporting`; a county's own document is `official_record`."
+      - name: aprs-tracker
+        kind: list
+        how: "APRS's tracker of Scottish data centre proposals (aprs.scot/data-centre-map), which gives each site's council and planning references"
+        cadence_days: 14
+        applies_when: "region=Scotland"
+        playbook: |
+          The Association for the Protection of Rural Scotland keeps the most complete
+          list of Scottish proposals, one page per site with its planning references and
+          portal links. Use it to find sites and references, then read each council's own
+          portal page for every value: the tracker is secondary, and its dates and
+          megawatts are sometimes a stage or a year out.
+        traps:
+          - "A date on the tracker can be a year out (a PPP dated 2025 that was lodged in 2026): take dates from the portal."
+          - "Megawatt figures differ between the tracker, SPICe and the press: quote the application's own figure."
+        evidence: "None. It points; cite the council portal or the application's documents."
+      - name: council-portals
+        kind: register
+        how: "each council's planning portal (Idox Public Access) for the members' councils: {authorities}"
+        role: evidence
+        cadence_days: 7
+        applies_when: "region=Scotland"
+        playbook: |
+          Every application, screening request and Proposal of Application Notice (PAN)
+          is a page on the council's portal, addressed by `applicationDetails.do?keyVal=…`.
+          Find each member's applications by searching the portal for the site's address
+          or the applicant, and list their URLs with the site they are for; the recorder
+          reads the summary, dates, comments and details tabs with
+          `kg import scottish-planning`. A PAN comes at least 12 weeks before the
+          application and is the earliest public signal; North Lanarkshire takes PANs by
+          email, so look for them in its weekly lists instead.
+        traps:
+          - "Consultation deadlines move (an extension after an error, a re-advertisement): read the dates tab each time, never trust a remembered date."
+          - "The comments count on a portal can be lower than the objections a council reports, where representations arrived by email: say which."
+          - "Never copy a resident's name or address from the comments tab. Only the counts are recorded."
+        evidence: "`official_record`: the council's own page, table by table."
+      - name: dpea
+        kind: register
+        how: "Planning and Environmental Appeals Division case search (dpea.scotland.gov.uk) for appeals, Ministerial recalls and EIA directions on the members"
+        role: evidence
+        cadence_days: 14
+        applies_when: "region=Scotland"
+        playbook: |
+          A refusal can be appealed, and Scottish Ministers can recall an appeal or
+          direct that an environmental impact assessment is required. Each is a DPEA
+          case (`CaseDetails.aspx?ID=…`) naming the council's reference. List the case
+          URLs with the site; the recorder reads them with `kg import scottish-planning`.
+        traps:
+          - "A case's 'Case overview' is updated in place: the newest line is what changed."
+        evidence: "`official_record`: the case page."
+      - name: energy-consents
+        kind: register
+        how: "the Energy Consents Unit (energyconsents.scot) for Section 36/37 consents linked to the members: battery storage, private-wire generation"
+        cadence_days: 30
+        applies_when: "region=Scotland"
+        playbook: |
+          A data centre's battery or on-site generation above the thresholds is consented
+          by the Energy Consents Unit, not the council, under an ECU reference. The
+          application often names the data centre it serves.
+        evidence: "`official_record`: the ECU case page and its documents."
+      - name: statutory-notices
+        kind: register
+        how: "tellmescotland.gov.uk public notices for the members' councils: {authorities}"
+        cadence_days: 14
+        applies_when: "region=Scotland"
+        playbook: |
+          Statutory notices — PANs, applications advertised for representations, EIA
+          reports — are published here with their closing dates. A notice that names a
+          data centre before any portal search finds it is a new candidate.
+        evidence: "`official_record`: the notice."
+      - name: planit
+        kind: query
+        how: "PlanIt (planit.org.uk) search for 'data centre' across Scottish planning authorities"
+        cadence_days: 14
+        applies_when: "region=Scotland"
+        playbook: |
+          PlanIt aggregates council portals into one searchable feed (JSON at
+          planit.org.uk/api). Search 'data centre' and 'data center' by authority and
+          date, and follow each hit to the council's own page.
+        traps:
+          - "It is a pointer: its dates and descriptions come from the portals and can lag."
+        evidence: "None. Cite the council portal it leads to."
+      # What is not in planning (D59): sites operating for years, and proposals
+      # named before any application. Found missing when the scope was checked
+      # against a newsroom's map: every channel above is a planning channel.
+      - name: operators
+        kind: register
+        how: "the operators' own lists of their Scottish sites: DataVita, Pulsant, Brightsolid, iomart, Asanti, Atos, and any operator a member names"
+        cadence_days: 90
+        applies_when: "region=Scotland"
+        playbook: |
+          An operating data centre was consented years ago and does not appear in this
+          year's planning. Its operator's own page is where it is named, with its town
+          and often its capacity. Check each operator's locations page, then each site
+          page. A building an operator names on its own (SC-2, DV2) is a site of its
+          own; a phase of one campus is not.
+        traps:
+          - "An operator's 'locations' page can list offices and network points of presence: a data centre is a building that hosts others' equipment or its own at scale."
+          - "Acquired operators keep old names on old pages: check who runs it now."
+        evidence: "`management_statement`: the operator's own page for the site."
+      # Who is behind the SPVs a planning application names (D61).
+      - name: companies-house
+        kind: importer
+        role: evidence
+        how: "kg import companies-house-api <file>: every company behind the scope's sites, up its chain of controlling companies, with each family's siblings; needs COMPANIES_HOUSE_API_KEY"
+        cadence_days: 30
+        applies_when: "region in [Scotland, England, Wales]"
+        playbook: |
+          A planning application names a special-purpose company. The register says
+          which company controls it, and which controls that. Follow control, not
+          names: a family of look-alike names is searched for, and a company joins
+          it only when its own control record names the same parent. A sibling with
+          no site is a lead: look for an application or a notice in its name.
+        traps:
+          - "A shared registered office is not a relationship: formation agents host thousands of companies at one address (D37b)."
+          - "An individual with significant control is counted and described, never named; the register's page names them, and the site links to it (D61)."
+          - "A controller registered outside the UK ends the chain here: say where, and look for that company in its own register."
+        evidence: "`official_record`: the register's control record for the company."
+      # How their representatives voted (D62): MSPs, councillors and the
+      # committees that decide the applications.
+      - name: holyrood
+        kind: importer
+        role: evidence
+        how: "kg import holyrood <file>: the MSPs, every division on the data-centre motions you list, and the questions and motions whose text mentions data centres"
+        cadence_days: 7
+        applies_when: "region=Scotland"
+        playbook: |
+          data.parliament.scot publishes every MSP, their party and seat with dates,
+          and how each MSP voted in each division, by year. List the motions that
+          matter (S7M-01177, Hyperscale Data Centres; S6M-07442, NPF4) and the years
+          to read; the importer keeps only those divisions and the questions and
+          motions that mention data centres. Run `kg import areas` too, so each site
+          knows its constituency and region, and so who represents it.
+        traps:
+          - "A vote 'for the motion' is for its words at that moment: when an amendment has already replaced them, the motion is no longer what was lodged. Read the amendments decided before it."
+          - "'Not Voted' is not an abstention: nothing is stored for it."
+          - "A region's name differs between sources ('Central Scot' and 'Central Scotland'); its GSS code does not."
+        evidence: "`official_record`: the Parliament's own data, quoted row by row."
+      - name: councillors
+        kind: importer
+        role: evidence
+        how: "kg import councillors <file>: the councillors elected for {authorities}, by ward, from Democracy Club"
+        cadence_days: 90
+        applies_when: "region=Scotland"
+        playbook: |
+          Democracy Club records each council election and by-election with the
+          candidates elected, their party and the ward (with its GSS code). It says
+          who was elected, not who sits now: compare a council's own list of
+          councillors before relying on a ward's.
+        traps:
+          - "A by-election fills one seat, and the record does not say whose: the councillor it replaced is still listed as elected in 2022."
+          - "Only the elected are recorded. A candidate who lost is not an office holder and is never stored."
+        evidence: "`aggregator`: Democracy Club, CC BY 4.0, compiled from each council's declarations."
+      - name: council-committees
+        kind: register
+        role: evidence
+        how: "the planning committee papers of {authorities}: the report on each application and the minute of the meeting that decided it"
+        cadence_days: 14
+        applies_when: "region in [Scotland, England, Wales]"
+        playbook: |
+          A committee's minute records its decision and, where there was a division,
+          who voted for the motion and who for the amendment. Find the meeting from
+          the application's committee date, read the minute (a PDF on the council's
+          committee pages), and transcribe the decision with
+          `kg import committee-votes`: kg checks every quote and every name against
+          the minute's own text. The report on the application gives the officers'
+          recommendation and the full count of representations.
+        traps:
+          - "'For the Motion' is not 'for the development': read what the motion was — to grant, to refuse, to continue."
+          - "Only elected members are named. Officers, the applicant's agents and anyone who spoke at the meeting stay unnamed, whatever the minute says."
+          - "A decision with no division has no named votes: do not infer a unanimous vote."
+          - "Some councils' committee sites refuse scripted readers: read the minute yourself and pass its text as `text_file`."
+        evidence: "`official_record`: the council's minute, quoted."
+      - name: scottish-press
+        kind: press
+        how: "Scottish news on data centres: BBC Scotland, The Herald, The Scotsman, The Ferret, Deadline News, and local papers for {authorities}"
+        cadence_days: 14
+        applies_when: "region=Scotland"
+        playbook: |
+          Proposals are named in the press before any application, and operating sites
+          when they change hands or expand. Search each council area as well as the
+          phrase 'data centre'. Follow every site named to its primary page: the
+          operator's, the council's, or the developer's.
+        traps:
+          - "Many papers are paywalled: the lede is usually quotable, and the full text is not. Never quote a search-result snippet as if you had read the page."
+          - "A figure the press gives (megawatts, jobs) is the developer's, reported: quote the developer's own document where there is one."
+        evidence: "`reporting`; the council's or developer's own document for any value it holds."
+      - name: parliament-briefings
+        kind: list
+        how: "the Scottish Parliament Information Centre's data centre briefings (spice-spotlight.scot) and Scottish Government answers on data centres"
+        cadence_days: 60
+        applies_when: "region=Scotland"
+        playbook: |
+          SPICe summarises the pipeline for MSPs, with the sites it counts and their
+          sources. Use it to find names and a count, then read each site's own pages.
+        traps:
+          - "A briefing is dated: a site it lists may have moved on since."
+        evidence: "A briefing's count may be recorded as coverage; each site needs its own source."
+      - name: outside-lists
+        kind: list
+        how: "lists others keep of the same set — a newsroom's map, a campaign's tracker, a consultant's report — to check how much of each we hold"
+        cadence_days: 30
+        applies_when: "region in [Scotland, England, Wales]"
+        playbook: |
+          Record every name on the list as a candidate on a channel of its own (one
+          channel per list), with `member` where it is one of ours. Then give each a
+          disposition: matched, added from its own primary page, excluded by a rule,
+          a duplicate, or unsourced when no primary page says it. `kg sweep plan`
+          then says how much of the list the scope holds.
+        traps:
+          - "A newsroom's map is a pointer, never evidence: its points and phases are its own, and can be wrong (two sites at one point, a site at another's coordinates)."
+          - "Lists count differently: a building, a phase and a campus can each be a row. Match a phase to its campus; keep a separately named building separate."
+        evidence: "None. Cite each site's own primary page."
+      # England and Wales (D64): the councils' portals, the national casework
+      # services, and a search that finds applications across every council.
+      - name: planit-search
+        kind: importer
+        how: "kg import planning <file> with a `search: planit` entry: PlanIt's search for data-centre applications across every council in England and Wales, recorded as candidates of each nation's scope"
+        cadence_days: 14
+        applies_when: "region in [England, Wales]"
+        playbook: |
+          PlanIt reads every council's portal. Its search finds each application whose
+          words say "data centre"; `kg import planning` records every hit as a
+          candidate of its nation's scope, matched where the application is held and
+          excluded by the scope's rule where it is plainly not a proposal (a condition
+          discharged, a non-material amendment). Work the open candidates: read each
+          council page, and record a site with `kg sweep record` from its own words.
+        traps:
+          - "A hit is a pointer: PlanIt's dates and descriptions come from the portals and can lag. Quote the council's page."
+          - "One campus is many applications — outline, reserved matters, each phase — so many hits are one site: match each to its campus."
+          - "A search for 'data centre' also finds a data centre in a school or an office: read the proposal before recording a site."
+        evidence: "None. It points; cite the council's own page."
+      - name: planning-portals
+        kind: register
+        how: "each council's planning portal for the members' councils: {authorities}"
+        role: evidence
+        cadence_days: 7
+        applies_when: "region in [England, Wales]"
+        playbook: |
+          List each member's application URLs with the site they are for; the recorder
+          reads them with `kg import planning`. Idox (`applicationDetails.do`), Atrium
+          (`/Planning/Display/…`), Agile Applications (`…/application-details/<id>`) and
+          Ocella (`/OcellaWeb/planningDetails`) are read; an application on any other
+          portal (Arcus, NEC, Tascomi) is said to have no reader, and is read by hand.
+        traps:
+          - "Some Atrium registers show a disclaimer first; the reader agrees to it once per council and says so."
+          - "An outline and its reserved matters are separate applications with their own references and deadlines."
+          - "Never copy a resident's name or address from a comments tab. Only the counts are recorded."
+        evidence: "`official_record`: the council's own page."
+      - name: planning-inspectorate
+        kind: register
+        how: "the Planning Inspectorate's appeals: the Appeals Casework Portal (acp.planninginspectorate.gov.uk) for a case started before 2026, and the comment-on-an-appeal service after"
+        role: evidence
+        cadence_days: 14
+        applies_when: "region=England"
+        playbook: |
+          A refusal can be appealed to an inspector; the Secretary of State can recover
+          an appeal or call in an application and decide it. Find each case by the
+          council's reference or the site's postcode, list its URL with the site, and
+          the recorder reads it with `kg import planning`. The deadline for interested
+          parties' comments is a date campaigners can act on.
+        traps:
+          - "A case on the older portal is not on the new service, and the reverse."
+          - "The new service's search lists appellants by name: read only the case page, never copy a name."
+        evidence: "`official_record`: the case page."
+      - name: nsip-register
+        kind: register
+        how: "the national infrastructure register (national-infrastructure-consenting.planninginspectorate.gov.uk): data centres directed into the regime by section 35, and the energy projects built for them"
+        role: evidence
+        cadence_days: 14
+        applies_when: "region in [England, Wales]"
+        playbook: |
+          Since January 2026 a data centre may be directed into the regime for
+          nationally significant projects (a section 35 direction, published on
+          GOV.UK), and then needs development consent, decided by the Secretary of
+          State. The register lists each project with its stage and dates, and a
+          project page says when you can register to have your say. List the project
+          page with the site; the recorder reads it with `kg import planning`.
+        traps:
+          - "A data centre with its own power station can be registered as a generating station."
+          - "Registering to have your say is open only for a few weeks after the application is accepted."
+        evidence: "`official_record`: the register and the project page."
+      - name: pedw
+        kind: register
+        how: "Planning and Environment Decisions Wales (planningcasework.service.gov.wales): appeals, call-ins, and Developments of National Significance and Significant Infrastructure Projects"
+        role: evidence
+        cadence_days: 14
+        applies_when: "region=Wales"
+        playbook: |
+          PEDW handles appeals and the projects Welsh Ministers decide. Each case is a
+          page (`/en/achos/<reference>`); list it with the site and the recorder reads
+          it with `kg import planning`.
+        traps:
+          - "The register is bilingual: the English comes first in each field."
+        evidence: "`official_record`: the case page."
+      - name: uk-operators
+        kind: register
+        how: "the operators' own lists of their sites in England and Wales, and any operator a member names"
+        cadence_days: 90
+        applies_when: "region in [England, Wales]"
+        playbook: |
+          An operating data centre was consented years ago and does not appear in this
+          year's planning. Its operator's own page names it, with its town and often
+          its capacity.
+        traps:
+          - "An operator's 'locations' page can list offices and network points of presence."
+        evidence: "`management_statement`: the operator's own page for the site."
+      - name: uk-press
+        kind: press
+        how: "news on data centres in England and Wales: the national and trade press, and local papers for {authorities}"
+        cadence_days: 14
+        applies_when: "region in [England, Wales]"
+        playbook: |
+          Proposals are named in the press before any application. Follow every site
+          named to its primary page: the council's, the Inspectorate's, or the
+          developer's.
+        traps:
+          - "A figure the press gives (megawatts, jobs) is the developer's, reported: quote the developer's own document."
+        evidence: "`reporting`; the primary document for any value it holds."
+      - name: tax-abatements
+        kind: register
+        how: "county commissioners' agendas for tax abatements and reinvestment zones (Texas Chapter 312), where early sites appear before any announcement: {counties}"
+        cadence_days: 30
+        applies_when: "region=TX"
+        playbook: |
+          Texas counties designate a reinvestment zone (Chapter 312) and then negotiate an
+          abatement; both are public and both predate any company announcement. Search the
+          county's own site for agendas, minutes and executed agreements, and the local
+          paper for the vote. An executed agreement names the SPV, the acreage, the phases
+          and the capital costs, and is signed by someone at the developer — which is often
+          the only document tying the site to the company.
+        traps:
+          - "A zone is named for the company ('X County <Developer> RZ 2026') even when the counterparty is an SPV."
+          - "A rejected abatement is not a dead project: check for a revised agreement weeks later."
+          - "Some counties have no zoning at all, so no county vote will ever happen — absence of a vote is not absence of a project."
+        evidence: "The county's agreement or minutes are an `official_record`: quote the recitals."
+      - name: tdlr
+        kind: register
+        how: "Texas TDLR TABS project search by owner name, including the SPVs sites are filed under — searching the company name finds only a few"
+        cadence_days: 30
+        applies_when: "region=TX"
+        playbook: |
+          Every Texas building project registers with TDLR's Architectural Barriers system.
+          JSON search: POST https://www.tdlr.texas.gov/TABS/Search/SearchProjects with
+          DataTables params (draw, start, length, order[0][column]=3,
+          columns[3][data]=ProjectCreatedOn) plus ONE text filter — OwnerName,
+          FacilityName, ProjectName or ArchitectName. Detail page:
+          /TABS/Search/Project/<TABS number>.
+          Data centres are filed under single-purpose companies named "<site> DC<n>, LLC"
+          ("<town> DC1", "<town> DC9"), usually at the developer's head office, so
+          query DC1, DC2, DC3, DC9 — the company's own name returns almost nothing. The
+          detail page gives the facility name, address, county, estimated cost and dates;
+          one campus is many filings (core & shell, then tenant improvement).
+        traps:
+          - "LocationCity and LocationCounty take codes: free text returns the whole register."
+          - "Abandon any query returning more than ~300 rows; a multi-word owner filter ORs the words."
+          - "It throttles under heavy paging: 10 seconds between requests, about 25 requests a sweep."
+          - "curl may fail to resolve the host: add --resolve www.tdlr.texas.gov:443:<ip> -4."
+          - "An SPV name matching the convention is not proof of ownership: corroborate before treating it as evidence."
+        evidence: "The project detail page is an `official_record`: quote its fields verbatim."
+      - name: grid-queue
+        kind: register
+        how: "the grid operator's large-load interconnection reporting (ERCOT, for the Texas members)"
+        cadence_days: 90
+        applies_when: "region=TX"
+        playbook: |
+          In ERCOT (Texas), large-load interconnection data is published AGGREGATED by
+          rule: no customer names, no per-project MW, no per-project dates, and (as of
+          the June 2026 working-group deck) no county breakout either — totals come by
+          load zone, weather zone, transmission provider, size and type only. So this
+          channel cannot find or confirm a site, and cannot even place load in a
+          member's county. Read the newest large-load status deck (LLWG or TAC) and the
+          market notices; record any rule that names a member's county (a study
+          requirement, a moratorium) as context in the sweep note, and nothing else.
+          Check it quarterly, and first thing whenever a deck adds county detail.
+        traps:
+          - "Never infer that a zone's or county's load is a member's project: the totals are many times any one campus."
+          - "ercot.com blocks automated reads; the documents are readable through a text proxy (r.jina.ai) or the PUCT filings. The zone charts are images and do not survive the proxy."
+          - "Batch Zero replaced the old large-load process in July 2026 and classifications were provisional in September: the next meaningful check is December 2026."
+          - "Third-party ERCOT queue trackers carry the same aggregates; their project rows lack county and point of interconnection."
+        evidence: "An aggregate is context, not a value for a site. Store nothing from it without a named source."
+      - name: epoch
+        kind: importer
+        how: "kg import epoch-data-centers <latest archive>"
+        role: evidence
+        cadence_days: 30
+        playbook: |
+          Download https://epoch.ai/data/data_centers/data_centers.zip, unzip, and import
+          the directory. The importer resolves each row against what is already held, so a
+          re-import corroborates rather than duplicates. Compare the new archive with the
+          last one first: it usually differs by a row or two.
+        traps:
+          - "Epoch is an aggregator: its rows are stored as `aggregator` and are weak evidence on their own."
+          - "Its address column can carry a neighbouring campus's address."
+
+  permit:
+    description: One permit or filing with a regulator. The docket URL is the identity.
+    identity:
+      external_ids: [docket_url, permit_number]
+      name_fields: [title]
+      blocking: {any_of: [[authority]]}
+      discriminators: [authority, permit_number]
+      create_requires:
+        any_of:
+          - [external_id]
+          - [prop: title, prop: authority]
+    # A live application's deadlines move week to week, so what we hold about one
+    # under review is stale after a week; a decided one changes rarely (D57).
+    expectations:
+      - {rule: status_freshness, days: {notified: 30, filed: 14, validated: 7, under_review: 7, appealed: 14, recalled: 30}, severity: 2,
+         note: "read the authority's page again: deadlines and committee dates move"}
+    properties:
+      title:             {type: string, value_shape: point, temporal: static, required: true}
+      authority:         {type: string, value_shape: point, temporal: static, required: true}
+      permit_type:       {type: enum, values: [air, water, wetlands, zoning, building, environmental_review, planning_permission, section_36, abstraction, discharge, pan, eia_screening, eia_scoping, ppp, appeal, ministerial_recall, eia_direction, local_review, outline, reserved_matters, hybrid, recovered_appeal, call_in, dco, s35_direction, dns, other], value_shape: point, temporal: static, required: true, description: "UK: planning_permission is a council application for full permission; ppp is planning permission in principle (Scotland), outline its English and Welsh counterpart, reserved_matters the details that follow one, and hybrid part full, part outline; pan is the Proposal of Application Notice, the earliest public signal in Scotland; eia_screening and eia_scoping ask whether and how an environmental impact assessment is needed; appeal is decided by a reporter (DPEA), an inspector (Planning Inspectorate) or PEDW; ministerial_recall and eia_direction are Scottish Ministers' (DPEA); recovered_appeal and call_in are decided by the Secretary of State or Welsh Ministers; dco is a development consent order for a nationally significant project, which a data centre may seek after an s35_direction (D64); dns is a Welsh Development of National Significance or Significant Infrastructure Project; section_36 is an Electricity Act consent, which is why one campus can need both."}
+      filed_at:          {type: date, value_shape: point, temporal: static}
+      granted_at:        {type: date, value_shape: point, temporal: static}
+      validated_at:      {type: date, value_shape: point, temporal: static, description: "when the authority accepted the application as complete; statutory clocks run from here"}
+      decided_at:        {type: date, value_shape: point, temporal: static}
+      committee_at:      {type: date, value_shape: point, temporal: valid_range, description: "the committee or hearing date, as last published; it moves"}
+      comments_until:    {type: date, value_shape: point, temporal: valid_range, description: "the last date for comments, where the authority publishes one, as last published; it moves"}
+      neighbour_consultation_expires: {type: date, value_shape: point, temporal: valid_range, description: "the neighbour notification period's end, as last published; councils extend it, so each reading is dated"}
+      advert_expires:    {type: date, value_shape: point, temporal: valid_range, description: "the end of the period a press or site notice opened for representations, as last published"}
+      determination_deadline: {type: date, value_shape: point, temporal: valid_range, description: "the statutory date by which the authority should decide, as last published"}
+      eia_required:      {type: enum, values: ["yes", "no"], value_shape: point, temporal: valid_range, description: "whether an environmental impact assessment is required, as the latest screening opinion or Ministerial direction decided; a later direction overrides a council's opinion"}
+      representations:   {type: integer, value_shape: point, temporal: valid_range, description: "comments received, as counted on the authority's own page; only the count is kept, never who commented"}
+      objections:        {type: integer, value_shape: point, temporal: valid_range, description: "representations counted as objections on the authority's own page"}
+      supporting:        {type: integer, value_shape: point, temporal: valid_range, description: "representations counted as supporting on the authority's own page"}
+      status:            {type: enum, values: [notified, filed, validated, under_review, granted, denied, withdrawn, appealed, recalled, determined], value_shape: point, temporal: valid_range, max_age: 180, description: "UK: notified is a PAN, a screening request, or a national project before its application; denied is a refusal; recalled means Ministers or the Secretary of State took the decision themselves (a recall, a call-in); an appeal allowed is granted, dismissed is denied"}
+      decision_level:    {type: enum, values: [delegated, committee, full_council, local_review_body, reporter, ministers, inspector, secretary_of_state, welsh_ministers], value_shape: point, temporal: valid_range, description: "UK: who decides it — the council's officers under delegated powers, its planning committee or the full council, its local review body, a Scottish Government reporter or Scottish Ministers, a Planning Inspectorate or PEDW inspector, the Secretary of State, or Welsh Ministers (D64). The portal's expected level can change, so each reading is dated (D62)"}
+      nsip_stage:        {type: enum, values: [pre_application, acceptance, pre_examination, examination, recommendation, decision, post_decision, withdrawn], value_shape: point, temporal: valid_range, description: "a nationally significant project's stage on the Planning Inspectorate's register, as last read (D64)"}
+      hearing_at:        {type: date, value_shape: point, temporal: valid_range, description: "the day an appeal's hearing or inquiry opens, as last published; it moves (D64)"}
+      docket_url:        {type: string, value_shape: point, temporal: static}
+      coordinates:       {type: string, value_shape: point, temporal: static, unit: "lat,lon", description: "the application site's point, WGS84, as PlanIt or the authority publishes it, or derived from its grid reference"}
+      grid_reference:    {type: string, value_shape: point, temporal: static, description: "an Ordnance Survey easting and northing as the source writes it"}
+    edges:
+      for:               {to: data_center, evidence_policy: required, temporal: static}   # canonical
+      applicant:         {to: organisation, evidence_policy: required, temporal: static}
+      follows:           {to: permit, evidence_policy: required, temporal: static, description: "the earlier step this one continues: a PPP follows its PAN, an appeal follows the refused application"}
+      decided_in:        {to: vote, evidence_policy: required, temporal: static, description: "the committee's vote that decided it, from the minute (D62)"}
+
+  interconnection_request:
+    description: A request in an ISO/RTO or utility queue. Queue id is the identity.
+    identity:
+      external_ids: [queue_id]
+      name_fields: [project_name]
+      blocking: {any_of: [[iso_or_utility]]}
+      discriminators: [iso_or_utility, queue_id]
+      create_requires:
+        any_of:
+          - [external_id]
+          - [prop: iso_or_utility, prop: queue_id]
+    properties:
+      project_name:      {type: string, value_shape: point, temporal: static}
+      iso_or_utility:    {type: string, value_shape: point, temporal: static, required: true}
+      queue_id:          {type: string, value_shape: point, temporal: static, required: true}
+      requested_mw:      {type: number, value_shape: point, temporal: valid_range, unit: MW}
+      status:            {type: enum, values: [queued, study, agreement, awaiting_consents, consented, under_construction, withdrawn, energised], value_shape: point, temporal: valid_range, max_age: 180}
+      plant_type:        {type: string, value_shape: point, temporal: static, multi: true, description: "The register's own categories, one claim each. A queue entry reading 'Demand;Energy Storage System' is a load AND a battery; 'Demand' is how a data center appears in a queue that has no category for one."}
+      connection_site:   {type: string, value_shape: point, temporal: static, description: "The substation the connection is to. Often the only clue tying a queue entry to a place."}
+      agreement_type:    {type: enum, values: [direct_connection, embedded], value_shape: point, temporal: static}
+      filed_at:          {type: date, value_shape: point, temporal: static}
+      expected_in_service: {type: date, value_shape: point, temporal: valid_range}
+    edges:
+      for:               {to: data_center, evidence_policy: required, temporal: static}   # canonical
+      customer:          {to: organisation, evidence_policy: required, temporal: valid_range, description: "The party holding the connection. Usually an SPV, so the parent needs a company register to find."}
+
+  utility:
+    description: Electric utility or balancing authority serving a site.
+    identity:
+      external_ids: [eia_utility_id, wikidata_qid]
+      name_fields: [name, aliases]
+      blocking: {any_of: [[country]]}
+      discriminators: [eia_utility_id, country]
+      create_requires:
+        any_of:
+          - [external_id]
+          - [prop: name]
+    properties:
+      name:              {type: string, value_shape: point, temporal: static, required: true}
+      aliases:           {type: string, value_shape: point, temporal: static, multi: true}
+      eia_utility_id:    {type: string, value_shape: point, temporal: static}
+      country:           {type: string, value_shape: point, temporal: static}
+      region:            {type: string, value_shape: point, temporal: static}
+    edges:
+      is:                {to: organisation, evidence_policy: inferable, temporal: static}
+
+  power_supply:
+    description: "A source of power dedicated to a site: on-site generation, storage, or a contracted supply."
+    identity:
+      name_fields: [name]
+      blocking: {any_of: [[type]]}
+      discriminators: [type]
+      create_requires:
+        any_of:
+          - [prop: name, prop: type]
+    properties:
+      name:              {type: string, value_shape: point, temporal: static, required: true}
+      type:              {type: enum, values: [grid, gas_turbine, battery, diesel, nuclear_ppa, renewable_ppa, fuel_cell, other], value_shape: point, temporal: static, required: true}
+      capacity_mw:       {type: number, value_shape: point_with_range, temporal: valid_range, unit: MW, max_age: 180}
+      on_site:           {type: enum, values: ["yes", "no", unknown], value_shape: point, temporal: static}
+      operational_from:  {type: date, value_shape: point, temporal: valid_range}
+    edges:
+      supplies:          {to: data_center, evidence_policy: inferable, temporal: valid_range}   # canonical
+      provided_by:       {to: organisation, evidence_policy: required, temporal: valid_range}
+
+  financing:
+    description: "A financing event tied to a site or operator: loan, revolver, equity raise, lease."
+    identity:
+      name_fields: [name]
+      blocking: {any_of: [[type]]}
+      create_requires:
+        any_of:
+          - [prop: name, prop: type]
+    properties:
+      name:              {type: string, value_shape: point, temporal: static, required: true}
+      type:              {type: enum, values: [loan, revolver, equity, bond, lease, grant, other], value_shape: point, temporal: static, required: true}
+      amount:            {type: money, value_shape: point_with_range, temporal: static}
+      closed_at:         {type: date, value_shape: point, temporal: static}
+    edges:
+      borrower:          {to: organisation, evidence_policy: required, temporal: static}
+      lender:            {to: organisation, evidence_policy: required, temporal: static, multi: true}
+      funds:             {to: data_center, evidence_policy: required, temporal: static, multi: true}   # canonical
+
+# How a published site speaks of each place's government, and how a scope over
+# more than one of them is split into sections, in this order (D64, D66f).
+site:
+  section_by: region
+  section_label: Nation
+  places:
+    England:
+      appeals: the Planning Inspectorate
+      direction: A Secretary of State's screening direction
+      appeal: Appeal to the Planning Inspectorate
+      recovered_appeal: Appeal recovered by the Secretary of State
+      call_in: Called in by the Secretary of State
+      recalled: called in by the Secretary of State
+    Scotland:
+      appeals: the Scottish Government's appeals division
+      direction: A Scottish Ministers' direction
+    Wales:
+      appeals: Planning and Environment Decisions Wales
+      direction: A Welsh Ministers' direction
+      appeal: Appeal to Planning and Environment Decisions Wales
+      recovered_appeal: Appeal recovered by Welsh Ministers
+      call_in: Called in by Welsh Ministers
+      recalled: called in by Welsh Ministers
+    # a country no planning record follows: its sites are read from what their
+    # developers, the press and the aggregators publish (D66)
+    US:
+      appeals: state and county agencies
+      direction: A state agency's direction
+      records: >-
+        the developers' and operators' own statements, state and county records,
+        the press, and Epoch AI's Frontier Data Centers dataset
+
+# Which larger place each council lies in, as the councils' own pages name them,
+# so a site's region is derived from its quoted council, never typed (D59).
+places:
+  Scotland:
+    - Aberdeen City Council
+    - Aberdeenshire Council
+    - Angus Council
+    - Argyll and Bute Council
+    - Clackmannanshire Council
+    - Comhairle nan Eilean Siar
+    - Dumfries and Galloway Council
+    - Dundee City Council
+    - East Ayrshire Council
+    - East Dunbartonshire Council
+    - East Lothian Council
+    - East Renfrewshire Council
+    - The City of Edinburgh Council
+    - Falkirk Council
+    - Fife Council
+    - Glasgow City Council
+    - The Highland Council
+    - Inverclyde Council
+    - Midlothian Council
+    - Moray Council
+    - North Ayrshire Council
+    - North Lanarkshire Council
+    - Orkney Islands Council
+    - Perth and Kinross Council
+    - Renfrewshire Council
+    - Scottish Borders Council
+    - Shetland Islands Council
+    - South Ayrshire Council
+    - South Lanarkshire Council
+    - Stirling Council
+    - West Dunbartonshire Council
+    - West Lothian Council
+  # England's and Wales's planning authorities (D64): PlanIt's list of them
+  # (planit.org.uk/api/areas/json, read 2026-09-30) — districts, unitaries,
+  # London and metropolitan boroughs, counties and national parks, some since
+  # abolished — with a London borough also under the name its own pages use
+  # ("London Borough of Hillingdon").
+  England:
+    - Adur District Council
+    - Allerdale Borough Council
+    - Amber Valley Borough Council
+    - Arun District Council
+    - Ashfield District Council
+    - Ashford Borough Council
+    - Aylesbury Vale District Council
+    - Babergh District Council
+    - Barking and Dagenham London Borough Council
+    - Barnet London Borough Council
+    - Barnsley Metropolitan Borough Council
+    - Barrow in Furness Borough Council
+    - Basildon Borough Council
+    - Basingstoke and Deane Borough Council
+    - Bassetlaw District Council
+    - Bath and North East Somerset Council
+    - Bedford Borough Council
+    - Bexley London Borough Council
+    - Birmingham City Council
+    - Blaby District Council
+    - Blackburn with Darwen Borough Council
+    - Blackpool Council
+    - Bolsover District Council
+    - Bolton Metropolitan Borough Council
+    - Borough of Poole Council
+    - Boston Borough Council
+    - Bournemouth Borough Council
+    - "Bournemouth, Christchurch and Poole Council"
+    - Bracknell Forest Borough Council
+    - Braintree District Council
+    - Breckland District Council
+    - Brent London Borough Council
+    - Brentwood Borough Council
+    - "Brighton & Hove City Council"
+    - Bristol City Council
+    - Broadland District Council
+    - Bromley London Borough Council
+    - Bromsgrove District Council
+    - Broxbourne Borough Council
+    - Broxtowe Borough Council
+    - Buckinghamshire Council
+    - Burnley Borough Council
+    - Bury Metropolitan Borough Council
+    - Calderdale Metropolitan Borough Council
+    - Cambridge City Council
+    - Cambridgeshire County Council
+    - Camden London Borough Council
+    - Cannock Chase District Council
+    - Canterbury City Council
+    - Carlisle City Council
+    - Castle Point Borough Council
+    - Central Bedfordshire Council
+    - Charnwood Borough Council
+    - Chelmsford Borough Council
+    - Cheltenham Borough Council
+    - Cherwell District Council
+    - Cheshire East Council
+    - Cheshire West and Chester Council
+    - Chesterfield Borough Council
+    - Chichester District Council
+    - Chiltern District Council
+    - Chorley Borough Council
+    - Christchurch Borough Council
+    - City of Bradford Metropolitan District Council
+    - City of London
+    - City of Wakefield Metropolitan District Council
+    - Colchester Borough Council
+    - Copeland Borough Council
+    - Corby Borough Council
+    - Cornwall Council
+    - Cotswold District Council
+    - Council of the Isles of Scilly
+    - County Durham
+    - Coventry City Council
+    - Craven District Council
+    - Crawley Borough Council
+    - Croydon London Borough Council
+    - Cumberland Council
+    - Cumbria County Council
+    - Dacorum Borough Council
+    - Darlington Borough Council
+    - Dartford Borough Council
+    - Dartmoor National Park
+    - Daventry District Council
+    - Derby City Council
+    - Derbyshire County Council
+    - Derbyshire Dales District Council
+    - Devon County Council
+    - Doncaster Metropolitan Borough Council
+    - Dorset Council
+    - Dover District Council
+    - Dudley Metropolitan Borough Council
+    - Ealing London Borough Council
+    - East Cambridgeshire District Council
+    - East Devon District Council
+    - East Dorset District Council
+    - East Hampshire District Council
+    - East Hertfordshire District Council
+    - East Lindsey District Council
+    - East Northamptonshire District Council
+    - East Riding of Yorkshire Council
+    - East Staffordshire Borough Council
+    - East Suffolk District Council
+    - East Sussex County Council
+    - Eastbourne Borough Council
+    - Eastleigh Borough Council
+    - Eden District Council
+    - Elmbridge Borough Council
+    - Enfield London Borough Council
+    - Epping Forest District Council
+    - Epsom and Ewell Borough Council
+    - Erewash Borough Council
+    - Essex County Council
+    - Exeter City Council
+    - Exmoor National Park
+    - Fareham Borough Council
+    - Fenland District Council
+    - Folkestone and Hythe District Council
+    - Forest Heath District Council
+    - Forest of Dean District Council
+    - Fylde Borough Council
+    - Gateshead Metropolitan Borough Council
+    - Gedling Borough Council
+    - Gloucester City Council
+    - Gloucestershire County Council
+    - Gosport Borough Council
+    - Gravesham Borough Council
+    - Great Yarmouth Borough Council
+    - Greenwich London Borough Council
+    - Guildford Borough Council
+    - Hackney London Borough Council
+    - Halton Borough Council
+    - Hambleton District Council
+    - Hammersmith and Fulham London Borough Council
+    - Hampshire County Council
+    - Harborough District Council
+    - Haringey London Borough Council
+    - Harlow District Council
+    - Harrogate Borough Council
+    - Harrow London Borough Council
+    - Hart District Council
+    - Hartlepool Borough Council
+    - Hastings Borough Council
+    - Havant Borough Council
+    - Havering London Borough Council
+    - Herefordshire Council
+    - Hertfordshire County Council
+    - Hertsmere Borough Council
+    - High Peak Borough Council
+    - Hillingdon London Borough Council
+    - Hinckley and Bosworth Borough Council
+    - Horsham District Council
+    - Hounslow London Borough Council
+    - Huntingdonshire District Council
+    - Hyndburn Borough Council
+    - Ipswich Borough Council
+    - Isle of Wight Council
+    - Islington London Borough Council
+    - Kensington and Chelsea Royal Borough Council
+    - Kent County Council
+    - Kettering Borough Council
+    - King's Lynn and West Norfolk Borough Council
+    - Kingston upon Hull City Council
+    - Kirklees Council
+    - Knowsley Metropolitan Borough Council
+    - Lake District National Park
+    - Lambeth London Borough Council
+    - Lancashire County Council
+    - Lancaster City Council
+    - Leeds City Council
+    - Leicester City Council
+    - Leicestershire County Council
+    - Lewes District Council
+    - Lewisham London Borough Council
+    - Lichfield District Council
+    - Lincoln City Council
+    - Lincolnshire County Council
+    - Liverpool City Council
+    - London Borough of Barking and Dagenham
+    - London Borough of Barnet
+    - London Borough of Bexley
+    - London Borough of Brent
+    - London Borough of Bromley
+    - London Borough of Camden
+    - London Borough of Croydon
+    - London Borough of Ealing
+    - London Borough of Enfield
+    - London Borough of Greenwich
+    - London Borough of Hackney
+    - London Borough of Hammersmith and Fulham
+    - London Borough of Haringey
+    - London Borough of Harrow
+    - London Borough of Havering
+    - London Borough of Hillingdon
+    - London Borough of Hounslow
+    - London Borough of Islington
+    - London Borough of Lambeth
+    - London Borough of Lewisham
+    - London Borough of Merton
+    - London Borough of Newham
+    - London Borough of Redbridge
+    - London Borough of Richmond upon Thames
+    - London Borough of Southwark
+    - London Borough of Sutton
+    - London Borough of Tower Hamlets
+    - London Borough of Waltham Forest
+    - London Borough of Wandsworth
+    - Luton Borough Council
+    - Maidstone Borough Council
+    - Maldon District Council
+    - Malvern Hills District Council
+    - Manchester City Council
+    - Mansfield District Council
+    - Medway Council
+    - Melton Borough Council
+    - Mendip District Council
+    - Merton London Borough Council
+    - Mid Devon District Council
+    - Mid Suffolk District Council
+    - Mid Sussex District Council
+    - Middlesbrough Council
+    - Milton Keynes Council
+    - Mole Valley District Council
+    - New Forest District Council
+    - New Forest National Park
+    - Newark and Sherwood District Council
+    - Newcastle under Lyme Borough Council
+    - Newcastle upon Tyne City Council
+    - Newham London Borough Council
+    - Norfolk County Council
+    - North Devon Council
+    - North Dorset District Council
+    - North East Derbyshire District Council
+    - North East Lincolnshire Council
+    - North Hertfordshire District Council
+    - North Kesteven District Council
+    - North Lincolnshire Council
+    - North Norfolk District Council
+    - North Northamptonshire Council
+    - North Somerset District Council
+    - North Tyneside Metropolitan Borough Council
+    - North Warwickshire Borough Council
+    - North West Leicestershire District Council
+    - North York Moors National Park
+    - North Yorkshire Council
+    - Northampton Borough Council
+    - Northumberland County Council
+    - Northumberland National Park
+    - Norwich City Council
+    - Nottingham City Council
+    - Nottinghamshire County Council
+    - Nuneaton and Bedworth Borough Council
+    - Oadby and Wigston Borough Council
+    - Oldham Metropolitan Borough Council
+    - Oxford City Council
+    - Oxfordshire County Council
+    - Peak District National Park
+    - Pendle Borough Council
+    - Peterborough City Council
+    - Plymouth City Council
+    - Portsmouth City Council
+    - Preston City Council
+    - Purbeck District Council
+    - Reading Borough Council
+    - Redbridge London Borough Council
+    - Redcar and Cleveland Borough Council
+    - Redditch Borough Council
+    - Reigate and Banstead Borough Council
+    - Ribble Valley Borough Council
+    - Richmond upon Thames London Borough Council
+    - Richmondshire District Council
+    - Rochdale Metropolitan Borough Council
+    - Rochford District Council
+    - Rossendale Borough Council
+    - Rother District Council
+    - Rotherham Metropolitan Borough Council
+    - Royal Borough of Kensington and Chelsea
+    - Royal Borough of Kingston upon Thames
+    - Royal Borough of Windsor and Maidenhead
+    - Rugby Borough Council
+    - Runnymede Borough Council
+    - Rushcliffe Borough Council
+    - Rushmoor Borough Council
+    - Rutland County Council
+    - Ryedale District Council
+    - Salford City Council
+    - Sandwell Metropolitan Borough Council
+    - Scarborough Borough Council
+    - Sedgemoor District Council
+    - Sefton Council
+    - Selby District Council
+    - Sevenoaks District Council
+    - Sheffield City Council
+    - Shropshire Council
+    - Slough Borough Council
+    - Solihull Metropolitan Borough Council
+    - Somerset Council
+    - Somerset West and Taunton District Council
+    - South Bucks District Council
+    - South Cambridgeshire District Council
+    - South Derbyshire District Council
+    - South Downs National Park
+    - South Gloucestershire Council
+    - South Hams District Council
+    - South Holland District Council
+    - South Kesteven District Council
+    - South Lakeland District Council
+    - South Norfolk Council
+    - South Northamptonshire Council
+    - South Oxfordshire District Council
+    - South Ribble Borough Council
+    - South Somerset District Council
+    - South Staffordshire Council
+    - South Tyneside Metropolitan Borough Council
+    - Southampton City Council
+    - Southend on Sea Borough Council
+    - Southwark London Borough Council
+    - Spelthorne Borough Council
+    - St Albans District Council
+    - St Edmundsbury Borough Council
+    - St. Helens Metropolitan Borough Council
+    - Stafford Borough Council
+    - Staffordshire County Council
+    - Staffordshire Moorlands District Council
+    - Stevenage Borough Council
+    - Stockport Metropolitan Borough Council
+    - Stockton-on-Tees Borough Council
+    - Stoke on Trent City Council
+    - Stratford on Avon District Council
+    - Stroud District Council
+    - Suffolk Coastal District Council
+    - Suffolk County Council
+    - Sunderland City Council
+    - Surrey County Council
+    - Surrey Heath Borough Council
+    - Sutton London Borough Council
+    - Swale Borough Council
+    - Swindon Borough Council
+    - Tameside Metropolitan Borough Council
+    - Tamworth Borough Council
+    - Tandridge District Council
+    - Taunton Deane Borough Council
+    - Teignbridge District Council
+    - "Telford & Wrekin Council"
+    - Tendring District Council
+    - Test Valley Borough Council
+    - Tewkesbury Borough Council
+    - Thanet District Council
+    - The Broads Authority
+    - Three Rivers District Council
+    - Thurrock Council
+    - Tonbridge and Malling Borough Council
+    - Torbay Council
+    - Torridge District Council
+    - Tower Hamlets London Borough Council
+    - Trafford Metropolitan Borough Council
+    - Tunbridge Wells Borough Council
+    - Uttlesford District Council
+    - Vale of White Horse District Council
+    - Walsall Metropolitan Borough Council
+    - Waltham Forest London Borough Council
+    - Wandsworth London Borough Council
+    - Warrington Borough Council
+    - Warwick District Council
+    - Warwickshire County Council
+    - Watford Borough Council
+    - Waveney District Council
+    - Waverley Borough Council
+    - Wealden District Council
+    - Wellingborough Borough Council
+    - Welwyn Hatfield Borough Council
+    - West Berkshire Council
+    - West Devon Borough Council
+    - West Dorset District Council
+    - West Lancashire Borough Council
+    - West Lindsey District Council
+    - West Northamptonshire Council
+    - West Oxfordshire District Council
+    - West Somerset District Council
+    - West Suffolk District Council
+    - West Sussex County Council
+    - Westminster City Council
+    - Westmorland and Furness Council
+    - Weymouth and Portland Borough Council
+    - Wigan Metropolitan Borough Council
+    - Wiltshire Council
+    - Winchester City Council
+    - Windsor and Maidenhead Royal Borough Council
+    - Wirral Metropolitan Borough Council
+    - Woking Borough Council
+    - Wokingham Borough Council
+    - Wolverhampton City Council
+    - Worcester City Council
+    - Worcestershire County Council
+    - Worthing District Council
+    - Wychavon District Council
+    - Wycombe District Council
+    - Wyre Borough Council
+    - Wyre Forest District Council
+    - York City Council
+    - Yorkshire Dales National Park
+  Wales:
+    - Blaenau Gwent County Borough Council
+    - Brecon Beacons National Park
+    - Bridgend County Borough Council
+    - Caerphilly County Borough Council
+    - Cardiff Council
+    - Carmarthenshire County Council
+    - Ceredigion County Council
+    - City and County of Swansea
+    - Conwy County Borough Council
+    - Denbighshire County Council
+    - Flintshire County Council
+    - Gwynedd County Council
+    - Isle of Anglesey County Council
+    - Merthyr Tydfil County Borough Council
+    - Monmouthshire County Council
+    - "Neath & Port Talbot County Borough Council"
+    - Newport City Council
+    - Pembrokeshire Coast National Park
+    - Pembrokeshire County Council
+    - Powys County Council
+    - Rhondda Cynnon Taf County Borough Council
+    - Snowdonia National Park Authority
+    - Torfaen County Borough Council
+    - Vale of Glamorgan Council
+    - Wrexham County Borough Council
+
+# Postcode areas by nation, for a site known only by its address. TD15
+# (Berwick) is in England though the rest of TD is in Scotland, so a district
+# is listed before its area wins; CA and NE cross the border and are not listed.
+# Across the Welsh border, CH, HR, LD and SY cross it: only their districts wholly
+# in Wales are listed (D64).
+postcodes:
+  Scotland: [AB, DD, DG, EH, FK, G, HS, IV, KA, KW, KY, ML, PA, PH, ZE, TD1, TD2, TD3, TD4, TD5, TD6, TD7, TD8, TD9, TD10, TD11, TD12, TD13, TD14]
+  England: [TD15, AL, B, BA, BB, BD, BH, BL, BN, BR, BS, CB, CM, CO, CR, CT, CV, CW, DA, DE, DH, DL, DN, DT, DY, E, EC, EN, EX, FY, GL, GU, HA, HD, HG, HP, HU, HX, IG, IP, KT, L, LA, LE, LN, LS, LU, M, ME, MK, N, NG, NN, NR, NW, OL, OX, PE, PL, PO, PR, RG, RH, RM, S, SE, SG, SK, SL, SM, SN, SO, SP, SR, SS, ST, SW, TA, TF, TN, TQ, TR, TS, TW, UB, W, WA, WC, WD, WF, WN, WR, WS, WV, YO]
+  Wales: [CF, LL, NP, SA, CH5, CH6, CH7, CH8, LD1, LD2, LD3, LD4, LD5, LD6, SY15, SY16, SY17, SY18, SY19, SY20, SY21, SY22, SY23, SY24, SY25]
+
+resolution_notes: |
+  - A data_center wants (operator, country) or an external id before creation; without them the
+    engine warns in review rather than refusing. If you cannot meet it and the mention is vague, defer.
+  - Company-level commitments with no site (equipment deals, portfolio MW figures) are deferred, never entities.
+  - "Phase 2", "Building 3", "next cluster" are period-scoped claims on the campus, not new entities,
+    unless the source gives the phase its own name, permit, or queue id.
+  - Epoch, FracTracker, Data Center Watch are aggregators: store their values with source_type aggregator,
+    and prefer the primary document they cite when it can be fetched.
+  - capex and financing amounts carry their own currency and are never converted. A figure in another
+    currency is stored as-is; a USD comparison is a derived claim with method fx_convert and a dated rate.
+
+# Named questions over what we believe (D50b): read-only SQL over the
+# current-values table and its per-type view, v_data_center. `kg query run <name>`.
+queries:
+  - name: open_for_comment
+    description: planning applications still open for representations, soonest deadline first
+    sql: |
+      SELECT authority, permit_number AS reference, "for" AS site, name AS proposal, status,
+             MAX(COALESCE(comments_until, ''), COALESCE(neighbour_consultation_expires, ''),
+                 COALESCE(advert_expires, '')) AS comments_until,
+             objections, docket_url AS portal
+      FROM v_permit
+      WHERE MAX(COALESCE(comments_until, ''), COALESCE(neighbour_consultation_expires, ''),
+                COALESCE(advert_expires, '')) >= today()
+        AND (status IS NULL OR status NOT IN ('granted', 'denied', 'withdrawn', 'determined'))
+      ORDER BY comments_until
+  - name: decisions_due
+    description: applications awaiting a decision, with their committee date and statutory deadline
+    sql: |
+      SELECT authority, permit_number AS reference, "for" AS site, status, committee_at,
+             determination_deadline, objections, docket_url AS portal
+      FROM v_permit
+      WHERE status IN ('filed', 'validated', 'under_review', 'appealed', 'recalled')
+      ORDER BY COALESCE(committee_at, determination_deadline)
+  - name: recent_decisions
+    description: decided applications and appeals, newest first
+    sql: |
+      SELECT authority, permit_number AS reference, "for" AS site, permit_type, status,
+             decided_at, docket_url AS portal
+      FROM v_permit
+      WHERE decided_at IS NOT NULL ORDER BY decided_at DESC
+  - name: representatives
+    description: who represents each site — its ward's councillors, its constituency MSP, its region's MSPs and its MP, joined by GSS code, one row per seat held
+    sql: |
+      WITH site_seats AS (
+        SELECT name AS site, substr(value, length(value) - 9, 9) AS code
+        FROM current_values
+        WHERE type = 'data_center' AND kind = 'property' AND standing = 'current'
+          AND property IN ('council_ward', 'holyrood_constituency', 'holyrood_region',
+                           'westminster_constituency')),
+      held AS (
+        SELECT entity_id AS pid, value AS code FROM current_values
+        WHERE type = 'person' AND property = 'seat_code' AND standing = 'current'
+          AND value IN (SELECT code FROM site_seats)),
+      people AS MATERIALIZED (
+        SELECT id, name, party, ward, constituency, electoral_region FROM v_person
+        WHERE id IN (SELECT pid FROM held))
+      SELECT s.site, p.name, p.party,
+             CASE substr(h.code, 1, 3) WHEN 'S13' THEN 'councillor' WHEN 'S16' THEN 'constituency MSP'
+                  WHEN 'S17' THEN 'regional MSP' WHEN 'S14' THEN 'MP' WHEN 'E14' THEN 'MP'
+                  WHEN 'W07' THEN 'MP' ELSE 'representative' END AS role,
+             CASE substr(h.code, 1, 3) WHEN 'S13' THEN p.ward WHEN 'S17' THEN p.electoral_region
+                  ELSE p.constituency END AS seat, h.code AS seat_code
+      FROM site_seats s JOIN held h ON h.code = s.code JOIN people p ON p.id = h.pid
+      ORDER BY s.site, substr(h.code, 1, 3), seat, p.name
+  - name: committee_decisions
+    description: applications decided by a committee or Ministers, with the vote where one is held
+    sql: |
+      SELECT a.authority, a.permit_number AS reference, a."for" AS site, a.decision_level,
+             a.status, a.decided_at, v.date AS voted_on, v.result, v.for_motion,
+             v.for_amendment, v.motion
+      FROM v_permit a
+      LEFT JOIN current_values r ON r.entity_id = a.id AND r.kind = 'relation'
+           AND r.property = 'decided_in' AND r.standing = 'current'
+      LEFT JOIN v_vote v ON v.id = r.object_id
+      WHERE a.decision_level IS NOT NULL OR r.object_id IS NOT NULL
+      ORDER BY COALESCE(a.decided_at, a.committee_at) DESC
+  - name: unnamed_operator_sites
+    description: sites nobody is named as building, owning or running
+    sql: |
+      SELECT id, name, country, region, status FROM v_data_center
+      WHERE operator IS NULL AND developer IS NULL AND owner IS NULL
+      ORDER BY country, region, name
+  - name: power_by_region
+    description: sites and IT power by country, region and status
+    sql: |
+      SELECT country, region, status, COUNT(*) AS sites, SUM(it_power_mw) AS it_power_mw
+      FROM v_data_center GROUP BY country, region, status
+      ORDER BY country, region, status
+  - name: unverified_updates
+    description: newer values waiting for a second source, with the claims behind them
+    sql: |
+      SELECT name, property, value, since, claim_ids FROM current_values
+      WHERE type = 'data_center' AND standing = 'unverified_update'
+      ORDER BY name, property
+  - name: sites_of
+    description: one organisation's sites, by any role it holds
+    params: {org: ""}
+    sql: |
+      SELECT name, region, status, it_power_mw, operator, developer, owner FROM v_data_center
+      WHERE operator LIKE '%' || :org || '%' OR developer LIKE '%' || :org || '%'
+         OR owner LIKE '%' || :org || '%'
+      ORDER BY region, name
+
+fixtures:
+  - a: {name: "Alder Road data centre", country: GB, region: England}
+    b: {name: "Hollin Road Data Centre Campus, Alder", country: GB, region: England}
+    expect: no_match
+    why: one name's words inside the other's, with a word of its own ("Hollin") left over — a near miss, never a proposal (D67e; "Wexham Road … Slough" against "Slough Road")
+
+  - a: {name: "Rowan Business Park", aliases: "Rowan North", country: US, region: TX}
+    b: {name: "Rowan Campus", country: US, region: TX}
+    expect: propose
+    why: one of the site's names leaves only a qualifier over, whichever name comes first — a proposal (D67e)
+
+  - a: {name: "Rowan Campus", country: US, region: TX}
+    b: {name: "Rowan Campus North", country: US, region: TX}
+    expect: propose
+    why: the words left over are only a qualifier — still a proposal for a person (D67e)
+
+  - a: {name: "Serverfarm Clarksville", country: US, region: AR, operator: Serverfarm}
+    b: {name: "Cielo Clarksville", country: US, region: TN}
+    expect: no_match
+    why: region discriminator veto
+
+  - a: {name: "QTS Atlanta DC1", country: US, region: GA, locality: Atlanta, operator: QTS}
+    b: {name: "QTS Atlanta ATL2", country: US, region: GA, locality: Atlanta, operator: QTS}
+    expect: propose
+    why: same operator and locality, different name token — human decides
+
+  - a: {name: "Goodman HKG10 Tsuen Wan", country: HK, operator: Goodman}
+    b: {name: "Goodman HK3 Tsuen Wan", country: HK, operator: Goodman}
+    expect: propose
+    why: same operator and district, different name token (non-US site; the pack is global)
+
+  - a: {name: "Microsoft MNZ07 Wellington", country: NZ, operator: Microsoft}
+    b: {name: "STACK NVA05 Manassas", country: US, region: VA, operator: STACK}
+    expect: no_match
+    why: operator and country discriminators both veto
+
+  - a: {name: "Kilbrae AI Factory Data Center", country: US, region: IL, operator: Kilbrae Compute}
+    b: {name: "Kilbrae AI Factory", country: US, region: IL}
+    expect: match
+    layer: alias
+    why: filler tokens dropped by normalisation
+
+  - a: {name: "Serverfarm CTX2", country: US, region: TX, locality: Houston, operator: Serverfarm}
+    b: {name: "CTX2 Houston", country: US, region: TX}
+    expect: match
+    layer: alias
+    why: operator prefix stripped, remaining tokens equal
+
+  - a: {name: "Google Arcola", country: US, region: VA, locality: Arcola, operator: Google}
+    b: {name: "Google Bristow", country: US, region: VA, locality: Bristow, operator: Google}
+    expect: no_match
+    why: same owner and state, different town — a near miss with the locality separator, never a proposal (D53)
+
+  - a: {name: "Pecan Kent County", country: US, region: TX, county: Kent, operator: Pecan}
+    b: {name: "Pecan Leon County", country: US, region: TX, county: Leon, operator: Pecan}
+    expect: no_match
+    why: one developer's sites named by county — "county" is filler, and the county separator keeps them apart (D53)
+
+  - a: {name: "Pecan Kent County", country: US, region: TX, county: Kent, operator: Pecan}
+    b: {name: "Pecan Kent", country: US, region: TX, county: Kent, operator: Pecan}
+    expect: match
+    layer: alias
+    why: the same county site written with and without the word "county"
+
+  - a: {name: "Pecan Amarillo", country: US, region: TX, locality: Amarillo, operator: Pecan}
+    b: {name: "Pecan Amarillo"}
+    expect: match
+    layer: alias
+    why: a name made only of its operator and its town strips to nothing, and the same name is still the same name (D56; found recording a real run)

@@ -1,0 +1,462 @@
+{
+  "name": "politics_s2_member",
+  "description": "Politician pack through slices 0-2. A FICTIONAL member (Alex Morgan, MP for Eastbridge) — golden sessions carry invented quotes, which must not be attributed to real people. Exercises: an inherited type (person extends person_base), a party defection as two valid ranges, a whip suspension, a move from the Commons to the Lords with a peerage alias, an election majority per period, a ministerial post that has ended, a declared interest in GBP with a donor, one division event backing two members' votes, and a Hansard statement.",
+  "today": "2026-03-20",
+  "documents": {
+    "members_api": "Alex Morgan, Member of Parliament for Eastbridge, Labour. First elected 12 December 2019 with a majority of 4,211. Member ID 9001.",
+    "whip": "The Labour whip was suspended from Alex Morgan on 1 May 2023. Morgan now sits as an independent.",
+    "lords": "Alex Morgan was introduced to the House of Lords as Lord Morgan of Eastbridge on 10 January 2025.",
+    "minister": "Alex Morgan served as Parliamentary Under-Secretary of State for Energy from 15 September 2021 until 7 July 2022.",
+    "register": "Donation of £25,000 from Northwind Capital Ltd, received 3 March 2022, registered 20 March 2022.",
+    "division": "Division 412, Energy Infrastructure Bill second reading, 14 June 2022. Ayes: Alex Morgan. Noes: Priya Shah. The Ayes have it.",
+    "hansard": "Mr Morgan said: data centres must pay their way on the grid.",
+    "trade": "Eastbridge MP Alex Morgan is understood to be considering rejoining Labour, sources say."
+  },
+  "ops": [
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "ev_api",
+      "source": "https://members-api.parliament.test/members/9001",
+      "type": "official_record",
+      "locator": "member 9001",
+      "quote": "Alex Morgan, Member of Parliament for Eastbridge, Labour",
+      "document": "members_api",
+      "published_at": "2020-01-10"
+    },
+    {
+      "comment": "person extends person_base: `name` is inherited; an external id satisfies create_requires",
+      "tool": "write",
+      "op": "entity",
+      "as": "morgan",
+      "type": "person",
+      "from": "$ev_api",
+      "rejected_candidates": "none",
+      "fields": {
+        "name": "Alex Morgan",
+        "surname": "Morgan",
+        "given_name": "Alex",
+        "house": "commons",
+        "parliament_member_id": "9001"
+      }
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "entity": "$morgan",
+      "property": "party",
+      "value": "Labour",
+      "from": "$ev_api",
+      "valid_from": "2019-12-12",
+      "valid_to": "2023-04-30"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "entity": "$morgan",
+      "property": "constituency",
+      "value": "Eastbridge",
+      "from": "$ev_api",
+      "valid_from": "2019-12-12",
+      "valid_to": "2024-05-30"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "entity": "$morgan",
+      "property": "status",
+      "value": "sitting",
+      "from": "$ev_api",
+      "valid_from": "2019-12-12"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "ev_majority",
+      "source": "https://members-api.parliament.test/members/9001",
+      "type": "official_record",
+      "locator": "member 9001, elections",
+      "quote": "First elected 12 December 2019 with a majority of 4,211",
+      "document": "members_api",
+      "published_at": "2020-01-10"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "entity": "$morgan",
+      "property": "majority",
+      "value": "4,211",
+      "period": "2019-12-12",
+      "from": "$ev_majority"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "entity": "$morgan",
+      "property": "first_elected",
+      "value": "2019-12-12",
+      "from": "$ev_majority"
+    },
+    {
+      "comment": "the party itself is an organisation; membership is a valid-range relation",
+      "tool": "write",
+      "op": "entity",
+      "as": "labour",
+      "type": "organisation",
+      "from": "$ev_api",
+      "rejected_candidates": "none",
+      "fields": {
+        "name": "Labour Party",
+        "type": "political_party",
+        "country": "GB"
+      }
+    },
+    {
+      "tool": "write",
+      "op": "relation",
+      "subject": "$morgan",
+      "edge": "member_of",
+      "object": "$labour",
+      "from": "$ev_api",
+      "valid_from": "2019-12-12",
+      "valid_to": "2023-04-30"
+    },
+    {
+      "comment": "a whip suspension and a defection: new valid ranges, never edits",
+      "tool": "write",
+      "op": "event",
+      "as": "ev_whip",
+      "source": "https://labour.test/news/whip-2023",
+      "type": "press_release",
+      "locator": "para 1",
+      "quote": "The Labour whip was suspended from Alex Morgan on 1 May 2023",
+      "document": "whip",
+      "published_at": "2023-05-01"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "entity": "$morgan",
+      "property": "whip_status",
+      "value": "whip_suspended",
+      "from": "$ev_whip",
+      "valid_from": "2023-05-01"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "entity": "$morgan",
+      "property": "party",
+      "value": "Independent",
+      "from": "$ev_whip",
+      "valid_from": "2023-05-01"
+    },
+    {
+      "comment": "to the Lords: house changes, status changes, and the peerage becomes an alias",
+      "tool": "write",
+      "op": "event",
+      "as": "ev_lords",
+      "source": "https://lords.parliament.test/introductions/2025-01",
+      "type": "official_record",
+      "locator": "introductions, 10 January 2025",
+      "quote": "introduced to the House of Lords as Lord Morgan of Eastbridge on 10 January 2025",
+      "document": "lords",
+      "published_at": "2025-01-10"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "entity": "$morgan",
+      "property": "house",
+      "value": "lords",
+      "from": "$ev_lords",
+      "valid_from": "2025-01-10"
+    },
+    {
+      "comment": "a set of houses (D66): the Commons seat had ended by the day the Lords introduced them, which this quote says",
+      "tool": "write",
+      "op": "claim",
+      "entity": "$morgan",
+      "property": "house",
+      "value": "commons",
+      "from": "$ev_lords",
+      "ended_by": "2025-01-10"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "entity": "$morgan",
+      "property": "aliases",
+      "value": "Lord Morgan of Eastbridge",
+      "from": "$ev_lords"
+    },
+    {
+      "comment": "a ministerial post that has ended — not current, but true as of 2022",
+      "tool": "write",
+      "op": "event",
+      "as": "ev_minister",
+      "source": "https://gov.test/ministers/energy-pus",
+      "type": "official_record",
+      "locator": "past holders",
+      "quote": "served as Parliamentary Under-Secretary of State for Energy from 15 September 2021 until 7 July 2022",
+      "document": "minister",
+      "published_at": "2022-07-08"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "post",
+      "type": "position",
+      "from": "$ev_minister",
+      "rejected_candidates": "none",
+      "fields": {
+        "title": "Parliamentary Under-Secretary of State for Energy",
+        "body": "Department for Energy",
+        "rank": "parliamentary_under_secretary"
+      }
+    },
+    {
+      "tool": "write",
+      "op": "relation",
+      "subject": "$morgan",
+      "edge": "holds",
+      "object": "$post",
+      "from": "$ev_minister",
+      "valid_from": "2021-09-15",
+      "valid_to": "2022-07-07"
+    },
+    {
+      "comment": "a declared interest in GBP; written from the PERSON side via the `declared` alias",
+      "tool": "write",
+      "op": "event",
+      "as": "ev_register",
+      "source": "https://register.parliament.test/9001/2022-03",
+      "type": "official_record",
+      "locator": "entry 3",
+      "quote": "Donation of £25,000 from Northwind Capital Ltd, received 3 March 2022",
+      "document": "register",
+      "published_at": "2022-03-20"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "interest",
+      "type": "interest",
+      "from": "$ev_register",
+      "rejected_candidates": "none",
+      "fields": {
+        "summary": "Donation from Northwind Capital Ltd",
+        "category": "donation",
+        "value": "£25,000",
+        "registered_at": "2022-03-20",
+        "received_at": "2022-03-03",
+        "donor_name": "Northwind Capital Ltd"
+      },
+      "edges": {
+        "declared_by": "$morgan"
+      },
+      "comment": "a declared interest in GBP, created with its declared_by edge"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "northwind",
+      "type": "organisation",
+      "from": "$ev_register",
+      "rejected_candidates": "none",
+      "fields": {
+        "name": "Northwind Capital Ltd",
+        "type": "company",
+        "country": "GB"
+      }
+    },
+    {
+      "comment": "donor is evidence_policy: inferable — resolved from donor_name, so derived",
+      "tool": "write",
+      "op": "relation",
+      "subject": "$interest",
+      "edge": "donor",
+      "object": "$northwind",
+      "from": "$ev_register",
+      "kind": "derived",
+      "method": "donor_from_donor_name"
+    },
+    {
+      "comment": "ONE division event backs both members' votes (D25a)",
+      "tool": "write",
+      "op": "event",
+      "as": "ev_division",
+      "source": "https://votes.parliament.test/division/412",
+      "type": "official_record",
+      "locator": "division 412",
+      "quote": "Ayes: Alex Morgan. Noes: Priya Shah",
+      "document": "division",
+      "published_at": "2022-06-14"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "vote",
+      "type": "vote",
+      "from": "$ev_division",
+      "rejected_candidates": "none",
+      "fields": {
+        "title": "Energy Infrastructure Bill: second reading",
+        "date": "2022-06-14",
+        "house": "commons",
+        "result": "passed",
+        "division_id": "412"
+      }
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "shah",
+      "type": "person",
+      "from": "$ev_division",
+      "rejected_candidates": "none",
+      "fields": {
+        "name": "Priya Shah",
+        "surname": "Shah",
+        "given_name": "Priya",
+        "house": "commons",
+        "parliament_member_id": "9002"
+      }
+    },
+    {
+      "tool": "write",
+      "op": "relation",
+      "subject": "$morgan",
+      "edge": "cast",
+      "object": "$vote",
+      "from": "$ev_division",
+      "attributes": {
+        "decision": "aye"
+      },
+      "on": "2022-06-14"
+    },
+    {
+      "tool": "write",
+      "op": "relation",
+      "subject": "$shah",
+      "edge": "cast",
+      "object": "$vote",
+      "from": "$ev_division",
+      "attributes": {
+        "decision": "no"
+      },
+      "on": "2022-06-14"
+    },
+    {
+      "comment": "a Hansard statement, named by its quote",
+      "tool": "write",
+      "op": "event",
+      "as": "ev_hansard",
+      "source": "https://hansard.parliament.test/2022-06-14/c412",
+      "type": "primary_filing",
+      "locator": "col 412",
+      "quote": "data centres must pay their way on the grid",
+      "document": "hansard",
+      "published_at": "2022-06-14"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "statement",
+      "type": "statement",
+      "from": "$ev_hansard",
+      "rejected_candidates": "none",
+      "fields": {
+        "date": "2022-06-14",
+        "venue": "commons",
+        "quote": "data centres must pay their way on the grid",
+        "hansard_id": "2022-06-14.412"
+      }
+    },
+    {
+      "tool": "write",
+      "op": "relation",
+      "subject": "$morgan",
+      "edge": "made",
+      "object": "$statement",
+      "from": "$ev_hansard",
+      "on": "2022-06-14"
+    },
+    {
+      "comment": "an unsourced rumour of rejoining Labour: never current",
+      "tool": "write",
+      "op": "event",
+      "as": "ev_rumour",
+      "source": "https://politicstrade.test/eastbridge",
+      "type": "reporting",
+      "locator": "para 3",
+      "quote": "considering rejoining Labour, sources say",
+      "document": "trade",
+      "published_at": "2026-02-01"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "entity": "$morgan",
+      "property": "party",
+      "value": "Labour",
+      "kind": "rumoured",
+      "from": "$ev_rumour",
+      "valid_from": "2026-02-01"
+    },
+    {
+      "comment": "a vote decision outside the pack's enum is refused",
+      "tool": "write",
+      "op": "relation",
+      "subject": "$morgan",
+      "edge": "cast",
+      "object": "$vote",
+      "from": "$ev_division",
+      "attributes": {
+        "decision": "maybe"
+      },
+      "expect_error": "not allowed",
+      "on": "2022-06-14"
+    },
+    {
+      "tool": "review",
+      "op": "merge",
+      "all": true
+    }
+  ],
+  "read": [
+    {
+      "tool": "read",
+      "op": "get",
+      "entity": "$morgan"
+    },
+    {
+      "comment": "who was he in mid-2022?",
+      "tool": "read",
+      "op": "get",
+      "entity": "$morgan",
+      "as_of": "2022-06-01"
+    },
+    {
+      "tool": "read",
+      "op": "get",
+      "entity": "$interest"
+    },
+    {
+      "tool": "read",
+      "op": "get",
+      "entity": "$vote"
+    },
+    {
+      "tool": "read",
+      "op": "get",
+      "entity": "$northwind"
+    },
+    {
+      "tool": "read",
+      "op": "history",
+      "entity": "$morgan",
+      "property": "party"
+    }
+  ]
+}

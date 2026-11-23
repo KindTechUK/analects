@@ -1,0 +1,610 @@
+{
+  "name": "politics_real_members",
+  "description": "Real MPs from captured UK Parliament API responses (tests/golden/sources/). Every quote is verbatim from the captured JSON, so the quote check runs against Parliament's own data (D29). Natalie Elphicke: a real defection (Conservative to Labour, 8 May 2024) and a membership that ended at the 2024 dissolution; one real division she voted in after crossing the floor. David Cameron: Commons 2001-2016, Lords from 2023 as Lord Cameron of Chipping Norton, two government posts that have both ended. Slice 3: compiled truth restating only what the captured sources say, a deferred item for what they do not say, an open question, a watchlist of both members, and their briefs — including the timeline of the defection.",
+  "today": "2026-09-18",
+  "documents": {
+    "elphicke": {
+      "file": "sources/members-api/4795.json"
+    },
+    "elphicke_bio": {
+      "file": "sources/members-api/4795-biography.json"
+    },
+    "elphicke_votes": {
+      "file": "sources/commonsvotes-api/4795-membervoting.json"
+    },
+    "cameron": {
+      "file": "sources/members-api/1467.json"
+    },
+    "cameron_bio": {
+      "file": "sources/members-api/1467-biography.json"
+    }
+  },
+  "ops": [
+    {
+      "comment": "---------------------------------------------- Natalie Elphicke",
+      "tool": "write",
+      "op": "event",
+      "as": "e_member",
+      "source": "https://members-api.parliament.uk/api/Members/4795",
+      "type": "official_record",
+      "locator": "$.value (id, names)",
+      "quote": "\"id\":4795,\"nameListAs\":\"Elphicke, Mrs Natalie\",\"nameDisplayAs\":\"Mrs Natalie Elphicke\"",
+      "document": "elphicke",
+      "published_at": "2026-09-18"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "elphicke",
+      "type": "person",
+      "from": "$e_member",
+      "rejected_candidates": "none",
+      "fields": {
+        "name": "Natalie Elphicke",
+        "surname": "Elphicke",
+        "given_name": "Natalie",
+        "parliament_member_id": "4795"
+      }
+    },
+    {
+      "comment": "the defection: two closed ranges straight from partyAffiliations",
+      "tool": "write",
+      "op": "event",
+      "as": "e_con",
+      "source": "https://members-api.parliament.uk/api/Members/4795/Biography",
+      "type": "official_record",
+      "locator": "$.value.partyAffiliations[Conservative]",
+      "quote": "\"name\":\"Conservative\",\"id\":4,\"startDate\":\"2019-12-12T00:00:00\",\"endDate\":\"2024-05-08T00:00:00\"",
+      "document": "elphicke_bio",
+      "published_at": "2026-09-18"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "entity": "$elphicke",
+      "property": "party",
+      "value": "Conservative",
+      "from": "$e_con",
+      "valid_from": "2019-12-12",
+      "valid_to": "2024-05-08"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "e_lab",
+      "source": "https://members-api.parliament.uk/api/Members/4795/Biography",
+      "type": "official_record",
+      "locator": "$.value.partyAffiliations[Labour]",
+      "quote": "\"name\":\"Labour\",\"id\":15,\"startDate\":\"2024-05-08T00:00:00\",\"endDate\":\"2024-05-30T00:00:00\"",
+      "document": "elphicke_bio",
+      "published_at": "2026-09-18"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "entity": "$elphicke",
+      "property": "party",
+      "value": "Labour",
+      "from": "$e_lab",
+      "valid_from": "2024-05-08",
+      "valid_to": "2024-05-30"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "e_house",
+      "source": "https://members-api.parliament.uk/api/Members/4795/Biography",
+      "type": "official_record",
+      "locator": "$.value.houseMemberships[Commons]",
+      "quote": "\"name\":\"Commons\",\"id\":1,\"startDate\":\"2019-12-12T00:00:00\",\"endDate\":\"2024-05-30T00:00:00\"",
+      "document": "elphicke_bio",
+      "published_at": "2026-09-18"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "entity": "$elphicke",
+      "property": "house",
+      "value": "commons",
+      "from": "$e_house",
+      "valid_from": "2019-12-12",
+      "valid_to": "2024-05-30"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "e_seat",
+      "source": "https://members-api.parliament.uk/api/Members/4795/Biography",
+      "type": "official_record",
+      "locator": "$.value.representations[Dover]",
+      "quote": "\"name\":\"Dover\",\"id\":3450,\"startDate\":\"2019-12-12T00:00:00\",\"endDate\":\"2024-05-30T00:00:00\"",
+      "document": "elphicke_bio",
+      "published_at": "2026-09-18"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "entity": "$elphicke",
+      "property": "constituency",
+      "value": "Dover",
+      "from": "$e_seat",
+      "valid_from": "2019-12-12",
+      "valid_to": "2024-05-30"
+    },
+    {
+      "comment": "Parliament's own record contradicts itself: an end date AND 'Current Member'",
+      "tool": "write",
+      "op": "event",
+      "as": "e_active",
+      "source": "https://members-api.parliament.uk/api/Members/4795",
+      "type": "official_record",
+      "locator": "$.value.latestHouseMembership.membershipStatus",
+      "quote": "\"statusIsActive\":true,\"statusDescription\":\"Current Member\"",
+      "document": "elphicke",
+      "published_at": "2026-09-18"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "entity": "$elphicke",
+      "property": "status",
+      "value": "sitting",
+      "from": "$e_active",
+      "valid_from": "2019-12-12"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "e_ended",
+      "source": "https://members-api.parliament.uk/api/Members/4795",
+      "type": "official_record",
+      "locator": "$.value.latestHouseMembership (end)",
+      "quote": "\"membershipEndDate\":\"2024-05-30T00:00:00\",\"membershipEndReason\":\"Dissolution\"",
+      "document": "elphicke",
+      "published_at": "2026-09-18"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "entity": "$elphicke",
+      "property": "status",
+      "value": "former",
+      "from": "$e_ended",
+      "valid_from": "2024-05-30"
+    },
+    {
+      "comment": "a real division she voted in after crossing the floor",
+      "tool": "write",
+      "op": "event",
+      "as": "e_vote",
+      "source": "https://commonsvotes-api.parliament.uk/data/divisions.json/membervoting?queryParameters.memberId=4795&queryParameters.take=2",
+      "type": "official_record",
+      "locator": "[0]",
+      "quote": "{\"MemberId\":4795,\"MemberVotedAye\":true,\"MemberVotedNo\":false,\"MemberWasTeller\":false,\"PublishedDivision\":{\"DivisionId\":1820",
+      "document": "elphicke_votes",
+      "published_at": "2026-09-18"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "e_division",
+      "source": "https://commonsvotes-api.parliament.uk/data/divisions.json/membervoting?queryParameters.memberId=4795&queryParameters.take=2",
+      "type": "official_record",
+      "locator": "[0].PublishedDivision",
+      "quote": "\"Title\":\"High Speed Rail (Crewe - Manchester) Bill: Instruction (No. 3)\"",
+      "document": "elphicke_votes",
+      "published_at": "2026-09-18"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "division",
+      "type": "vote",
+      "from": "$e_division",
+      "rejected_candidates": "none",
+      "fields": {
+        "title": "High Speed Rail (Crewe - Manchester) Bill: Instruction (No. 3)",
+        "date": "2024-05-21",
+        "house": "commons",
+        "division_id": "1820"
+      }
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "e_counts",
+      "source": "https://commonsvotes-api.parliament.uk/data/divisions.json/membervoting?queryParameters.memberId=4795&queryParameters.take=2",
+      "type": "official_record",
+      "locator": "[0].PublishedDivision (counts)",
+      "quote": "\"AyeCount\":323,\"NoCount\":7",
+      "document": "elphicke_votes",
+      "published_at": "2026-09-18"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "as": "c_ayes",
+      "entity": "$division",
+      "property": "ayes",
+      "value": "323",
+      "from": "$e_counts"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "as": "c_noes",
+      "entity": "$division",
+      "property": "noes",
+      "value": "7",
+      "from": "$e_counts"
+    },
+    {
+      "tool": "write",
+      "op": "relation",
+      "subject": "$elphicke",
+      "edge": "cast",
+      "object": "$division",
+      "from": "$e_vote",
+      "attributes": {
+        "decision": "aye"
+      },
+      "on": "2024-05-21"
+    },
+    {
+      "comment": "---------------------------------------------- David Cameron",
+      "tool": "write",
+      "op": "event",
+      "as": "c_member",
+      "source": "https://members-api.parliament.uk/api/Members/1467",
+      "type": "official_record",
+      "locator": "$.value (id, names)",
+      "quote": "\"id\":1467,\"nameListAs\":\"Cameron of Chipping Norton, L.\",\"nameDisplayAs\":\"Lord Cameron of Chipping Norton\"",
+      "document": "cameron",
+      "published_at": "2026-09-18"
+    },
+    {
+      "comment": "his Commons name comes from Parliament's own Commons-membership record",
+      "tool": "write",
+      "op": "event",
+      "as": "c_commons",
+      "source": "https://members-api.parliament.uk/api/Members/1467/Biography",
+      "type": "official_record",
+      "locator": "$.value.houseMemberships[Commons]",
+      "quote": "\"name\":\"Commons\",\"id\":1,\"startDate\":\"2001-06-07T00:00:00\",\"endDate\":\"2016-09-12T00:00:00\",\"additionalInfo\":\"Mr David Cameron\"",
+      "document": "cameron_bio",
+      "published_at": "2026-09-18"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "cameron",
+      "type": "person",
+      "from": "$c_commons",
+      "rejected_candidates": "none",
+      "fields": {
+        "name": "David Cameron",
+        "surname": "Cameron",
+        "given_name": "David"
+      }
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "entity": "$cameron",
+      "property": "parliament_member_id",
+      "value": "1467",
+      "from": "$c_member"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "entity": "$cameron",
+      "property": "aliases",
+      "value": "Lord Cameron of Chipping Norton",
+      "from": "$c_member"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "entity": "$cameron",
+      "property": "house",
+      "value": "commons",
+      "from": "$c_commons",
+      "valid_from": "2001-06-07",
+      "valid_to": "2016-09-12"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "c_lords",
+      "source": "https://members-api.parliament.uk/api/Members/1467/Biography",
+      "type": "official_record",
+      "locator": "$.value.houseMemberships[Lords]",
+      "quote": "\"name\":\"Lords\",\"id\":2,\"startDate\":\"2023-11-17T00:00:00\",\"endDate\":null,\"additionalInfo\":\"Lord Cameron of Chipping Norton\"",
+      "document": "cameron_bio",
+      "published_at": "2026-09-18"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "entity": "$cameron",
+      "property": "house",
+      "value": "lords",
+      "from": "$c_lords",
+      "valid_from": "2023-11-17"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "entity": "$cameron",
+      "property": "status",
+      "value": "sitting",
+      "from": "$c_lords",
+      "valid_from": "2023-11-17"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "c_party",
+      "source": "https://members-api.parliament.uk/api/Members/1467/Biography",
+      "type": "official_record",
+      "locator": "$.value.partyAffiliations[Conservative]",
+      "quote": "\"name\":\"Conservative\",\"id\":4,\"startDate\":\"2001-06-07T00:00:00\",\"endDate\":null",
+      "document": "cameron_bio",
+      "published_at": "2026-09-18"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "entity": "$cameron",
+      "property": "party",
+      "value": "Conservative",
+      "from": "$c_party",
+      "valid_from": "2001-06-07"
+    },
+    {
+      "comment": "two consecutive Witney terms: the same value in adjacent periods",
+      "tool": "write",
+      "op": "event",
+      "as": "c_witney1",
+      "source": "https://members-api.parliament.uk/api/Members/1467/Biography",
+      "type": "official_record",
+      "locator": "$.value.representations[Witney, 2001]",
+      "quote": "\"name\":\"Witney\",\"id\":3206,\"startDate\":\"2001-06-07T00:00:00\",\"endDate\":\"2010-05-06T00:00:00\"",
+      "document": "cameron_bio",
+      "published_at": "2026-09-18"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "entity": "$cameron",
+      "property": "constituency",
+      "value": "Witney",
+      "from": "$c_witney1",
+      "valid_from": "2001-06-07",
+      "valid_to": "2010-05-06"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "c_witney2",
+      "source": "https://members-api.parliament.uk/api/Members/1467/Biography",
+      "type": "official_record",
+      "locator": "$.value.representations[Witney, 2010]",
+      "quote": "\"name\":\"Witney\",\"id\":3859,\"startDate\":\"2010-05-06T00:00:00\",\"endDate\":\"2016-09-12T00:00:00\"",
+      "document": "cameron_bio",
+      "published_at": "2026-09-18"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "entity": "$cameron",
+      "property": "constituency",
+      "value": "Witney",
+      "from": "$c_witney2",
+      "valid_from": "2010-05-06",
+      "valid_to": "2016-09-12"
+    },
+    {
+      "comment": "two government posts, both ended",
+      "tool": "write",
+      "op": "event",
+      "as": "c_pm",
+      "source": "https://members-api.parliament.uk/api/Members/1467/Biography",
+      "type": "official_record",
+      "locator": "$.value.governmentPosts[Prime Minister]",
+      "quote": "\"name\":\"Prime Minister, First Lord of the Treasury and Minister for the Civil Service\",\"id\":661,\"startDate\":\"2010-05-11T00:00:00\",\"endDate\":\"2016-07-13T00:00:00\"",
+      "document": "cameron_bio",
+      "published_at": "2026-09-18"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "pm",
+      "type": "position",
+      "from": "$c_pm",
+      "rejected_candidates": "none",
+      "fields": {
+        "title": "Prime Minister, First Lord of the Treasury and Minister for the Civil Service",
+        "body": "Cabinet Office",
+        "rank": "cabinet"
+      }
+    },
+    {
+      "tool": "write",
+      "op": "relation",
+      "subject": "$cameron",
+      "edge": "holds",
+      "object": "$pm",
+      "from": "$c_pm",
+      "valid_from": "2010-05-11",
+      "valid_to": "2016-07-13"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "c_fs",
+      "source": "https://members-api.parliament.uk/api/Members/1467/Biography",
+      "type": "official_record",
+      "locator": "$.value.governmentPosts[Foreign Secretary]",
+      "quote": "\"name\":\"Foreign Secretary\",\"id\":1245,\"startDate\":\"2023-11-13T00:00:00\",\"endDate\":\"2024-07-05T00:00:00\"",
+      "document": "cameron_bio",
+      "published_at": "2026-09-18"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "fs",
+      "type": "position",
+      "from": "$c_fs",
+      "rejected_candidates": "none",
+      "fields": {
+        "title": "Foreign Secretary",
+        "body": "Foreign, Commonwealth and Development Office",
+        "rank": "cabinet"
+      }
+    },
+    {
+      "tool": "write",
+      "op": "relation",
+      "subject": "$cameron",
+      "edge": "holds",
+      "object": "$fs",
+      "from": "$c_fs",
+      "valid_from": "2023-11-13",
+      "valid_to": "2024-07-05"
+    },
+    {
+      "comment": "a fact that is NOT in the source is refused, whoever it is about",
+      "tool": "write",
+      "op": "event",
+      "source": "https://members-api.parliament.uk/api/Members/1467/Biography",
+      "type": "official_record",
+      "locator": "$.value.governmentPosts",
+      "quote": "\"name\":\"Chancellor of the Exchequer\"",
+      "document": "cameron_bio",
+      "expect_error": "hard rule 6"
+    },
+    {
+      "tool": "review",
+      "op": "merge",
+      "all": true
+    }
+  ],
+  "read": [
+    {
+      "tool": "read",
+      "op": "get",
+      "entity": "$elphicke"
+    },
+    {
+      "comment": "the week she crossed the floor",
+      "tool": "read",
+      "op": "get",
+      "entity": "$elphicke",
+      "as_of": "2024-05-20"
+    },
+    {
+      "tool": "read",
+      "op": "get",
+      "entity": "$elphicke",
+      "as_of": "2023-01-01"
+    },
+    {
+      "tool": "read",
+      "op": "history",
+      "entity": "$elphicke",
+      "property": "party"
+    },
+    {
+      "tool": "read",
+      "op": "get",
+      "entity": "$division"
+    },
+    {
+      "tool": "read",
+      "op": "get",
+      "entity": "$cameron"
+    },
+    {
+      "comment": "as Prime Minister",
+      "tool": "read",
+      "op": "get",
+      "entity": "$cameron",
+      "as_of": "2015-01-01"
+    },
+    {
+      "comment": "as Foreign Secretary, in the Lords",
+      "tool": "read",
+      "op": "get",
+      "entity": "$cameron",
+      "as_of": "2024-03-01"
+    }
+  ],
+  "then": [
+    {
+      "comment": "compiled truth: inference, and here restating only what Parliament's data says",
+      "tool": "write",
+      "op": "truth",
+      "entity": "$elphicke",
+      "text": "Conservative MP for Dover from December 2019. Crossed the floor to Labour on 8 May 2024. Her membership ended at the dissolution on 30 May 2024, although Parliament's record still describes her as a current member."
+    },
+    {
+      "comment": "what the sources do NOT say is deferred, not guessed",
+      "tool": "write",
+      "op": "defer",
+      "entity": "$elphicke",
+      "reason": "unsourced",
+      "text": "Her stated reasons for crossing the floor are not in Parliament's data"
+    },
+    {
+      "tool": "write",
+      "op": "ask",
+      "entity": "$cameron",
+      "text": "What end reason does Parliament record for his Commons membership in September 2016?"
+    },
+    {
+      "tool": "write",
+      "op": "watch_add",
+      "name": "mps",
+      "ids": [
+        "$elphicke",
+        "$cameron"
+      ],
+      "props": [
+        "party",
+        "house",
+        "status"
+      ]
+    },
+    {
+      "tool": "review",
+      "op": "merge",
+      "all": true
+    }
+  ],
+  "read_after": [
+    {
+      "tool": "read",
+      "op": "brief",
+      "entity": "$elphicke"
+    },
+    {
+      "tool": "read",
+      "op": "brief",
+      "entity": "$elphicke",
+      "full": true
+    },
+    {
+      "tool": "read",
+      "op": "brief",
+      "entity": "$cameron",
+      "full": true
+    },
+    {
+      "tool": "read",
+      "op": "set_brief",
+      "set": "mps"
+    }
+  ]
+}

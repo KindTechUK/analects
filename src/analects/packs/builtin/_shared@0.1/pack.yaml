@@ -1,0 +1,135 @@
+# _shared@0.1 — types every pack imports.
+#
+# PACK FORMAT v0.1
+#
+# The engine is domain-agnostic. It enforces six HARD RULES and nothing else:
+#   1. every claim cites an event; every event has source + locator + quote
+#   2. append-only: corrections are new claims or retractions, never edits
+#   3. every write is staged into a changeset before it is merged
+#   4. a fuzzy match, an entity merge and a split always await human confirmation
+#   5. an entity is only created after `kg find` has run for it in this changeset
+#   6. a quote that is not present in the supplied source text is refused
+#
+# EVERYTHING BELOW IS AN OPTIONAL PACK HINT. A hint improves results; its absence
+# never blocks a write. Hints warn in `kg review`, they do not refuse.
+#
+# Property keys:
+#   type          string | number | integer | date | enum | money | entity_ref
+#   value_shape   point | range | point_with_range
+#   temporal      static | valid_range | period | event
+#                 static = timeless (a name); valid_range = holds over an
+#                 interval (a party); period = about one period (a majority at an
+#                 election); event = happened ON a date (a vote cast): never
+#                 current or expired, shown in the timeline, written with --on
+#   max_age       days after the SOURCE PUBLICATION DATE before `kg brief` calls
+#                 the value stale; omit = never. Staleness is a flag for
+#                 re-checking, never a reduction in confidence (D6e).
+#   unit          normalised on write; raw text kept on the claim as raw_value.
+#                 `money` values carry their own currency and are NEVER converted.
+#   multi         true = the property holds a SET of values. Sets are never
+#                 contested; membership is removed with an evidenced --retract.
+#   required      warned-on at creation only (hint, not a gate)
+#
+# Edge keys:
+#   to              target entity type
+#   evidence_policy required | inferable   (inferable = may be a `derived` claim)
+#   temporal        static | valid_range | event   (as for properties)
+#   inverse_of      <type>.<edge> — this name is an ALIAS; the relationship is
+#                   stored once, in the canonical direction. The loader rejects a
+#                   mirrored pair that does not declare it.
+#   attributes      extra fields carried on the relation claim (e.g. decision)
+#   multi           true = set semantics, as for properties
+#
+# Entity keys:
+#   identity.external_ids    exact-match ids (resolver layer 1)
+#   identity.name_fields     normalised-name match (resolver layer 2)
+#   identity.blocking        candidate narrowing for fuzzy match (layer 3);
+#                            any value the entity has EVER held counts
+#   identity.discriminators  hard vetoes: if both sides hold a value for one of
+#                            these and they differ, the result is no_match
+#   identity.create_requires any_of: [...] — warned-on at creation
+#   status_machine           property + allowed transitions; FORWARD skips are
+#                            allowed, BACKWARD steps and exits from a terminal
+#                            state are flagged in the brief's Verify section
+#   stale_rules              selects and configures BUILT-IN rules only:
+#                            max_age (always on), projection_passed, status_dwell
+#   normalisation.filler     tokens dropped when normalising names (layer 2)
+#   normalisation.strip_fields  fields whose values are removed from names before
+#                            comparing (an operator prefix, a place suffix)
+#
+# Claim kinds (engine-level, not pack-level):
+#   stated (default) | projection | derived | rumoured
+#
+# See docs/reference/design.md for the design and docs/decisions/ for the reasoning behind it.
+
+pack: _shared
+version: 0.1
+license: CC-BY-4.0
+
+source_types:            # the enum used by the confidence model; weights live in kg.yaml
+  - primary_filing        # SEC, Companies House, permits, dockets, Hansard, Parliament APIs
+  - official_record       # gov.uk, EIA, ISO queue exports, Register of Interests
+  - management_statement  # earnings calls, executive interviews, company blog
+  - press_release
+  - satellite_or_sensor
+  - reporting             # journalism, trade press
+  - aggregator            # Epoch, FracTracker, TheyWorkForYou, Wikidata
+  - llm_inference         # derivation an agent can show its working for
+
+entities:
+  organisation:
+    description: A company, party, public body, committee, or utility. Shared across packs so a data center operator and a politician's declared interest resolve to the same node.
+    identity:
+      external_ids: [wikidata_qid, companies_house_id, lei, sec_cik, eia_utility_id, parliament_committee_id]
+      name_fields: [name, aliases]
+      blocking: {any_of: [[type], [country]]}
+      discriminators: [companies_house_id, sec_cik, parliament_committee_id, country]
+      create_requires:
+        any_of:
+          - [external_id]
+          - [prop: name, prop: type]
+    normalisation:
+      filler: [inc, llc, ltd, limited, plc, corp, corporation, holdings, group, the]
+    properties:
+      name:            {type: string, value_shape: point, temporal: static, required: true}
+      aliases:         {type: string, value_shape: point, temporal: static, multi: true}
+      type:            {type: enum, values: [company, political_party, public_body, committee, utility, nonprofit, other], value_shape: point, temporal: static, required: true}
+      country:         {type: string, value_shape: point, temporal: static, description: "ISO-3166 alpha-2"}
+      headquarters:    {type: string, value_shape: point, temporal: valid_range}
+      ticker:          {type: string, value_shape: point, temporal: valid_range}
+      registered_office: {type: string, value_shape: point, temporal: valid_range, description: "The address on the company register. NOT an identity signal and never a discriminator: a serviced-office or formation-agent address is shared by thousands of unrelated companies (D37b)."}
+      company_status:  {type: string, value_shape: point, temporal: valid_range, description: "As the register words it: Active, Liquidation, Dissolved."}
+      incorporated_at: {type: date, value_shape: point, temporal: static}
+      jurisdiction:    {type: string, value_shape: point, temporal: static, description: "Where the register says the company is registered: scotland, england-wales, northern-ireland."}
+      sic_codes:       {type: string, value_shape: point, temporal: valid_range, multi: true, description: "The register's nature-of-business codes, as it gives them (63110)."}
+      individual_controllers: {type: integer, value_shape: point, temporal: valid_range, description: "How many individuals the register lists as having significant control. Counted, never named: the register's page names them (D61)."}
+      individual_control: {type: string, value_shape: point, temporal: valid_range, multi: true, description: "What control an individual has, in the register's words, with no name, birth date or address (D61)."}
+      active_directors: {type: integer, value_shape: point, temporal: valid_range, description: "Individual directors in office on the register. Counted, never named (D61)."}
+    edges:
+      # the one canonical edge between organisations (D9): who controls whom, as
+      # the register records it. It replaced an unused `subsidiary_of`, a legal
+      # status the register does not state (D61)
+      controlled_by:   {to: organisation, evidence_policy: required, temporal: valid_range, multi: true, description: "A person with significant control that is a company, from the register (D61): dated, and saying what control.", attributes: {shares: ["25-50", "50-75", "75-100"], votes: ["25-50", "50-75", "75-100"], appoints_directors: ["yes"], significant_influence: ["yes"], as: [firm, trust]}}
+      controls:        {inverse_of: organisation.controlled_by}
+
+  person_base:
+    description: Minimal person type other packs extend. Not created directly.
+    abstract: true
+    identity:
+      external_ids: [wikidata_qid]
+      name_fields: [name, aliases]
+    properties:
+      name:            {type: string, value_shape: point, temporal: static, required: true}
+      aliases:         {type: string, value_shape: point, temporal: static, multi: true}
+      dob:             {type: date, value_shape: point, temporal: static}
+
+fixtures:
+  - a: {name: "Kilbrae Compute Systems Inc", type: company}
+    b: {name: "Kilbrae Compute Systems", type: company}
+    expect: match
+    layer: alias
+    why: legal-suffix filler token dropped by normalisation
+  - a: {name: "Vantage Data Centers", type: company, country: US}
+    b: {name: "Vantage Towers", type: company, country: DE}
+    expect: no_match
+    why: country discriminator vetoes despite shared first token

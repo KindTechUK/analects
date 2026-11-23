@@ -1,0 +1,97 @@
+merged: 4 claims, 1 entities, 1 events
+sweep: checked operators
+  new channel(s): operators
+  what the run used: disclosed for 1 model(s)
+sweep: checked scottish-press
+  new channel(s): scottish-press
+  what the run used: disclosed for 1 model(s)
+usage recorded on invented-firth in <cs_id>
+  claude-example-app (unknown): 14 web searches, 9 page fetches
+usage recorded on invented-firth in <cs_id>
+  claude-opus-4-8 (measured): 300 requests, 900 input, 60.0M cached input, 900k cache write, 150k output
+refused: usage_add — token counts with known: unknown — say how they are known (measured, reported or estimated)
+refused: usage_add — usage carries counts only; unknown key(s) transcript. Known: provider, model, known, basis, requests, tokens, tools, active_seconds, started_at, ended_at, note, part
+
+footprint invented-firth:
+footprint of invented-firth — estimated, from what each run disclosed (D60)
+  runs: 4, 3 with token counts, 1 not known
+  tokens: 61k fresh input, 64.9M read from a cache, 1.1M written to a cache, 171k output
+
+  energy        1.1 kWh–9.3 kWh (central 4.3 kWh)
+    of which output (EcoLogits floor)  625 Wh–1.2 kWh (central 932 Wh)
+    of which input (analects' own term)     441 Wh–8.0 kWh (central 3.4 kWh)
+    of which research (3 run(s))  208 Wh–987 Wh (central 551 Wh)
+    of which tooling (1 session(s), mostly building the tool, not this data)  858 Wh–8.3 kWh (central 3.8 kWh)
+  CO2e          429 g–3.6 kg (central 1.7 kg)
+  water         3.6 L–37 L (central 16 L)
+  not known: a chat app run over the scope by analyst/mcp (claude-example-app, 23 tool calls)
+  if the 1 run(s) not known were like the median disclosed one: about 276 Wh more (an extrapolation, not a count)
+
+  runs
+    2026-09-29  sweep: operators  by analyst/cli-run
+      claude-opus-5-5 (estimated): 80 input, 4.0M cached input, 150k cache write, 12k output
+    2026-09-29  sweep: scottish-press  by analyst/gemini-run
+      gemini-2.5-pro (measured): 60k input, 900k cached input, 9000 output
+    2026-09-29  a chat app run over the scope  by analyst/mcp
+      claude-example-app (unknown): no counts
+    2026-09-29  the session that ran these and built the tool  by analyst/mcp  [tooling]
+      claude-opus-4-8 (measured): 900 input, 60.0M cached input, 900k cache write, 150k output
+
+  claude-opus-5-5 is counted as claude-opus-4-8 for the floor: EcoLogits 0.11.1 lists no Opus 5. Its model list on main (21 September 2026) sizes claude-opus-5 exactly as it sizes claude-opus-4-8: 670 billion parameters, 67 to 200 billion active.
+
+  method 2026-09-29: EcoLogits 0.11.1 on output; input at 200–400 Wh per million fresh tokens, a cached token at 1%–25% of that (sources: analects footprint --json)
+  not counted: the input tokens' share in EcoLogits' floor: it counts output only; reasoning a tool's log does not keep; the small model some tools run over each page they fetch; this machine's own computing: reading pages and running analects; training the models; embodied hardware for the input term (EcoLogits' floor includes its share)
+
+footprint invented-firth --zone GBR:
+footprint of invented-firth — estimated, from what each run disclosed (D60); every run counted on the GBR grid
+  runs: 4, 3 with token counts, 1 not known
+  tokens: 61k fresh input, 64.9M read from a cache, 1.1M written to a cache, 171k output
+
+  energy        1.1 kWh–9.3 kWh (central 4.3 kWh)
+    of which output (EcoLogits floor)  625 Wh–1.2 kWh (central 932 Wh)
+    of which input (analects' own term)     441 Wh–8.0 kWh (central 3.4 kWh)
+    of which research (3 run(s))  208 Wh–987 Wh (central 551 Wh)
+    of which tooling (1 session(s), mostly building the tool, not this data)  858 Wh–8.3 kWh (central 3.8 kWh)
+  CO2e          251 g–2.0 kg (central 965 g)
+  water         2.7 L–30 L (central 13 L)
+  not known: a chat app run over the scope by analyst/mcp (claude-example-app, 23 tool calls)
+  if the 1 run(s) not known were like the median disclosed one: about 276 Wh more (an extrapolation, not a count)
+
+  runs
+    2026-09-29  sweep: operators  by analyst/cli-run
+      claude-opus-5-5 (estimated): 80 input, 4.0M cached input, 150k cache write, 12k output
+    2026-09-29  sweep: scottish-press  by analyst/gemini-run
+      gemini-2.5-pro (measured): 60k input, 900k cached input, 9000 output
+    2026-09-29  a chat app run over the scope  by analyst/mcp
+      claude-example-app (unknown): no counts
+    2026-09-29  the session that ran these and built the tool  by analyst/mcp  [tooling]
+      claude-opus-4-8 (measured): 900 input, 60.0M cached input, 900k cache write, 150k output
+
+  claude-opus-5-5 is counted as claude-opus-4-8 for the floor: EcoLogits 0.11.1 lists no Opus 5. Its model list on main (21 September 2026) sizes claude-opus-5 exactly as it sizes claude-opus-4-8: 670 billion parameters, 67 to 200 billion active.
+
+  method 2026-09-29: EcoLogits 0.11.1 on output; input at 200–400 Wh per million fresh tokens, a cached token at 1%–25% of that (sources: analects footprint --json)
+  not counted: the input tokens' share in EcoLogits' floor: it counts output only; reasoning a tool's log does not keep; the small model some tools run over each page they fetch; this machine's own computing: reading pages and running analects; training the models; embodied hardware for the input term (EcoLogits' floor includes its share)
+
+sweep plan invented-firth:
+scope invented-firth  [data_center]
+  members: where country=GB and region=Scotland
+  criteria: invented Scottish data centres, for the footprint golden
+
+1 member(s)
+  Invented Firth Data Centre  (attention 4)
+
+coverage: no source states how many there should be (`analects coverage add` when one does)
+
+made with 4 run(s), 3 with token counts: est. 1.1 kWh–9.3 kWh (central 4.3 kWh) (`analects footprint invented-firth`, D60)
+
+channels
+  operators  [register, discovery]  last 2026-09-29, 0d ago by analyst/cli-run
+      the operators' own site pages
+  scottish-press  [press, discovery]  last 2026-09-29, 0d ago by analyst/gemini-run
+      Scottish papers, searched by town
+
+gaps: expect.required_when 1, expect.requires_edge 1  (`analects gaps --scope invented-firth`)
+
+members needing attention: Invented Firth Data Centre (4)
+
+next: 0 channel(s) due, 0 open candidate(s)

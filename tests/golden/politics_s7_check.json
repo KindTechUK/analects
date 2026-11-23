@@ -1,0 +1,54 @@
+{
+  "comment": "Slice 7 on the politician pack, against a captured Parliament response. A document does not have to be prose: the mentions quote the API's own bytes, verbatim. Natalie Elphicke's party is already on record from the importer, so the same fact read again from the same document changes nothing; her defection date disagrees with nothing because we hold both ranges; and a party the record does not mention is refused for the quote it does not have. Real people only through captured real sources (D29).",
+  "today": "2026-09-21",
+  "write_policy": "confirm",
+  "ops": [
+    {"op": "import", "name": "parliament-member",
+     "path": "sources/members-api/4795.json", "published_at": "2026-09-18",
+     "comment": "the member on record, merged, so the check has something to check"}
+  ],
+  "read": [
+    {"op": "check", "as": "triage",
+     "file": "sources/members-api/4795-biography.json",
+     "source": "https://members-api.parliament.uk/api/Members/4795/Biography",
+     "type": "official_record", "published_at": "2026-09-18",
+     "mentions": [
+       {"entity_text": "Mrs Natalie Elphicke", "type": "person", "property": "party",
+        "value": "Labour", "valid_from": "2024-05-08", "valid_to": "2024-05-30",
+        "locator": "value.partyAffiliations[0]",
+        "quote": "\"name\":\"Labour\",\"id\":15,\"startDate\":\"2024-05-08T00:00:00\"",
+        "note": "already on record from this same document -> unchanged"},
+
+       {"entity_text": "Mrs Natalie Elphicke", "type": "person",
+        "property": "constituency", "value": "Dover",
+        "valid_from": "2019-12-12", "valid_to": "2024-05-30",
+        "locator": "value.representations[0]",
+        "quote": "\"name\":\"Dover\",\"id\":3450",
+        "note": "same"},
+
+       {"entity_text": "Mrs Natalie Elphicke", "type": "person",
+        "property": "first_elected", "value": "2019-12-12",
+        "locator": "value.houseMemberships[0]",
+        "quote": "\"startDate\":\"2019-12-12T00:00:00\"",
+        "note": "we hold nothing for first_elected -> missing"},
+
+       {"entity_text": "Mrs Natalie Elphicke", "type": "person", "property": "party",
+        "value": "Reform UK", "valid_from": "2024-06-01",
+        "locator": "value.partyAffiliations[2]",
+        "quote": "\"name\":\"Reform UK\"",
+        "note": "the record does not say this -> refused on the quote"},
+
+       {"entity_text": "Natalie Elphicke MP", "type": "person", "property": "house",
+        "value": "commons", "locator": "value.houseMemberships[0]",
+        "quote": "\"name\":\"Commons\",\"id\":1",
+        "note": "a name the resolver will not decide alone"}
+     ]}
+  ],
+  "then": [
+    {"op": "staged_check", "from_check": "triage"}
+  ],
+  "read_after": [
+    {"op": "review"},
+    {"op": "get", "entity": "Mrs Natalie Elphicke", "as_of": "2024-05-20"}
+  ]
+}

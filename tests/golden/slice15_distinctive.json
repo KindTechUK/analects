@@ -1,0 +1,97 @@
+{
+  "comment": "Slice 15: a quote has to point at a passage. Hard rule 6 asks whether the words are in the document, which is necessary and, on its own, weak — 'the' is in every document ever written, so a claim quoting it passes a check that proved nothing. That hole has been in the backlog since slice 12 and got more dangerous when slice 12 made fetched pages citable: the Mortenson page this session reads carries eighteen hundred characters of menu, and a bare word from it could have come from anywhere. The rule is measured, not invented: below 25 characters a quote must appear no more than twice. Chosen against the corpus, where the shortest quote is 18 characters, every imported quote is at least 101, and not one of the 428 quotes this repo holds is both short and repeated (D42).",
+  "today": "2026-09-22",
+  "write_policy": "auto",
+  "documents": {
+    "cited": {
+      "file": "sources/mortenson/abilene-data-center-development.txt"
+    }
+  },
+  "ops": [
+    {
+      "tool": "write",
+      "op": "import",
+      "name": "epoch-data-centers",
+      "path": "sources/epoch",
+      "published_at": "2026-09-21",
+      "comment": "the aggregator rows, so there is a site to attach evidence to"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "document": "cited",
+      "source": "https://www.mortenson.com/projects/abilene-data-center-development",
+      "type": "management_statement",
+      "locator": "Project Overview",
+      "quote": "Abilene",
+      "expect_error": "does not say where the value came from",
+      "comment": "THE SLICE. The site is called Abilene and the word is certainly on the builder's page — eleven times, in the nav, the breadcrumb, the title and the body. Hard rule 6 passes it: the words ARE in the document. And it is not evidence of anything, because the same check would have passed against any page about Abilene. Refused, with the count, because the count is the argument"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "document": "cited",
+      "source": "https://www.mortenson.com/projects/abilene-data-center-development",
+      "type": "management_statement",
+      "locator": "Project Overview",
+      "quote": "1 GW",
+      "expect_error": "appears 5 times",
+      "comment": "and the one that matters more. Slice 12 kept this page because it sets a trap: it says '1 GW' of a SUBSTATION, on a site whose IT power is 421 MW. Quoting the bare figure is exactly how a reader files the wrong number — and there are five of them to choose from"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "good",
+      "document": "cited",
+      "source": "https://www.mortenson.com/projects/abilene-data-center-development",
+      "type": "management_statement",
+      "locator": "Project Overview",
+      "quote": "in coordination with AEP",
+      "comment": "twenty-four characters — under the threshold — and accepted, because it appears exactly once. Short is not the problem; short AND everywhere is. A terse quote that pinpoints a passage is good evidence, and the rule is careful not to punish it"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "entity": "OpenAI Stargate Abilene",
+      "property": "locality",
+      "value": "Abilene",
+      "from_event": "$good",
+      "comment": "and it carries a claim like any other"
+    },
+    {
+      "tool": "review",
+      "op": "merge",
+      "all": true,
+      "comment": "and land it, so the corroboration actually counts"
+    }
+  ],
+  "read": [
+    {
+      "op": "audit",
+      "comment": "the archive, asked both questions now: can it still produce the words, and do those words point anywhere. Everything here passes — which is the measurement the thresholds were chosen from, run as part of the session rather than asserted in prose"
+    }
+  ],
+  "then": [
+    {
+      "tool": "write",
+      "op": "event",
+      "document": "cited",
+      "source": "https://www.mortenson.com/projects/abilene-data-center-development",
+      "type": "management_statement",
+      "locator": "Key Takeaways",
+      "quote": "a 12.5-acre, 1 GW, 345 kV greenfield substation",
+      "comment": "and the honest way to cite the same figure: the source's own sentence, forty-seven characters, which says out loud that the gigawatt is a substation. It appears three times on the page and is accepted anyway — length buys repetition, because a full sentence is the source talking and the locator says which one"
+    }
+  ],
+  "read_after": [
+    {
+      "op": "get",
+      "entity": "OpenAI Stargate Abilene",
+      "comment": "the site. `locality` is two sources deep and no longer unverified, carried by a twenty-four-character quote that the rule let through because it appears once. What the rule bought is not on this page — it is the claims that are NOT here, because the quote that would have carried them was refused"
+    },
+    {
+      "op": "audit",
+      "comment": "61 events, one more than before: the forty-seven-character quote landed, repeated three times on the page and accepted anyway. That is the whole shape of the rule in two numbers — two refusals above, one acceptance here, and nothing in the archive that fails either question"
+    }
+  ]
+}

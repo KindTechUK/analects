@@ -1,0 +1,59 @@
+warning: https://sec.gov/edgar/crusoe-10k already had 1 different capture; this reading is kept alongside them. A page that changed is worth knowing about — `analects audit` lists sources that differ between readings.
+refused: relation — data_center.operator points at organisation, but <en_id> is a permit
+merged: 29 claims, 7 entities, 5 events
+
+Abilene  [data_center]  <en_id>
+  name     Abilene  (0.90, 1 source)
+  country  US  (0.90, 1 source)
+  region   TX  (0.90, 1 source)
+  status   construction  (0.90, 1 source)
+  relations:
+    operator    Crusoe Energy Systems
+                ! unverified: Lancium (0.45, 1 source)
+    tenant      Oracle, OpenAI
+    has_permit  Air permit 2026-114
+
+Crusoe Energy Systems  [organisation]  <en_id>
+  name     Crusoe Energy Systems  (0.90, 1 source)
+  type     company  (0.90, 1 source)
+  country  US  (0.90, 1 source)
+  relations:
+    ← data_center.operator  Abilene, Midland
+
+Air permit 2026-114  [permit]  <en_id>
+  title        Air permit 2026-114  (0.85, 1 source)
+  authority    TCEQ  (0.85, 1 source)
+  permit_type  air  (0.85, 1 source)
+  docket_url   https://tceq.test/dockets/2026-114  (0.85, 1 source)
+  relations:
+    for  Abilene
+
+--- later that week ---
+merged: 1 claims, 1 events
+
+Abilene  [data_center]  <en_id>
+  name     Abilene  (0.90, 1 source)
+  country  US  (0.90, 1 source)
+  region   TX  (0.90, 1 source)
+  status   construction  (0.90, 1 source)
+  relations:
+    operator    Oracle
+                ~ contested: Crusoe Energy Systems (0.90, 1 source)
+                ~ contested: Lancium (0.45, 1 source)
+    tenant      Oracle, OpenAI
+    has_permit  Air permit 2026-114
+
+Abilene  [data_center]  <en_id>
+  name     Abilene  (0.90, 1 source)
+  country  US  (0.90, 1 source)
+  region   TX  (0.90, 1 source)
+  relations:
+    has_permit  Air permit 2026-114
+
+history operator:
+2026-02-20  Lancium
+    datacentertrade.test (reporting, w=0.45) para 1: “Lancium runs day-to-day operations at Abilene”
+2026-01-10  Crusoe Energy Systems
+    sec.gov (primary_filing, w=0.9) p.12: “Crusoe Energy Systems operates the Abilene campus”
+2026-01-01  Oracle  valid 2026-01-01–…
+    sec.gov (primary_filing, w=0.9) item 8.01: “Oracle assumed operations of the Abilene campus with effect…”

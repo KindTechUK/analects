@@ -1,0 +1,47 @@
+# A GitHub release publishes the package to PyPI (D70). PyPI trusts this
+# workflow by name (trusted publishing), so no token is stored anywhere: the
+# publish job proves who it is with a short-lived OIDC token.
+#
+# To release: set `version` in pyproject.toml, merge to main, then publish a
+# GitHub release whose tag is `v<version>` (e.g. v0.2.0).
+name: release
+on:
+  release:
+    types: [published]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+      - name: The tag names the version being released
+        run: |
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "tag $GITHUB_REF_NAME does not match pyproject version $version (expected v$version)"
+            exit 1
+          fi
+      - run: uv sync --extra footprint --extra serve
+      - run: uv run analects schema test
+      - run: uv run pytest -q
+      - run: uv run python scripts/release_check.py
+      - run: uv build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write   # trusted publishing: the only credential PyPI accepts here
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: astral-sh/setup-uv@v6
+      - run: uv publish --trusted-publishing always dist/*

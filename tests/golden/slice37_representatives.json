@@ -1,0 +1,148 @@
+{
+ "comment": "Slice 37: how their representatives voted (D62). An INVENTED Scottish site with a point, and its application to an invented council. The Scottish Parliament's open data, replayed from invented responses, names the MSPs with their parties and seats and records each member's vote on an invented moratorium motion, whose amendment replaced its words before the final division; MapIt places the site in its ward, constituency and region; Democracy Club names the councillors elected for the ward; and a transcription of the committee's minute, checked against the minute, records who voted for the motion to refuse and who for the amendment to grant. Photographs, birth dates, a losing candidate, and the officers, agent and objector the minute names are decoys the graph must not hold.",
+ "today": "2026-09-29",
+ "write_policy": "auto",
+ "fetch": "record",
+ "pages": {
+  "https://data.parliament.scot/api/members": "sources/holyrood/members.json",
+  "https://data.parliament.scot/api/memberparties": "sources/holyrood/memberparties.json",
+  "https://data.parliament.scot/api/parties": "sources/holyrood/parties.json",
+  "https://data.parliament.scot/api/constituencies": "sources/holyrood/constituencies.json",
+  "https://data.parliament.scot/api/regions": "sources/holyrood/regions.json",
+  "https://data.parliament.scot/api/MemberElectionConstituencyStatuses": "sources/holyrood/MemberElectionConstituencyStatuses.json",
+  "https://data.parliament.scot/api/MemberElectionregionStatuses": "sources/holyrood/MemberElectionregionStatuses.json",
+  "https://data.parliament.scot/api/votesmotion?year=2026": "sources/holyrood/votesmotion-2026.json",
+  "https://data.parliament.scot/api/motionsquestionsanswersmotions": "sources/holyrood/motionsquestionsanswersmotions.json",
+  "https://data.parliament.scot/api/motionsquestionsanswersquestions?year=2026": "sources/holyrood/motionsquestionsanswersquestions-2026.json",
+  "https://mapit.mysociety.org/point/4326/-3.5,56.1": "sources/mapit/point-firth.json",
+  "https://candidates.democracyclub.org.uk/api/next/ballots/?election_id=local.firth.2022-05-05&page_size=100": "sources/democracy-club/ballots-firth-2022.json",
+  "https://candidates.democracyclub.org.uk/api/next/ballots/?is_by_election=1&election_type=local&election_date_range_after=2022-05-06&filter_by_region=UKM&page_size=100": "sources/democracy-club/by-elections.json",
+  "https://firth.example/minutes/planning-2026-03-04.pdf": "sources/minutes/firth-planning-2026-03-04.txt"
+ },
+ "documents": {
+  "firth": "The Invented Firth data centre is proposed at Firthmouth, 56.1,-3.5. Planning authority: Firth Council. Application 26/0001/PPP: planning permission in principle for a data centre campus."
+ },
+ "ops": [
+  {
+   "tool": "write",
+   "op": "event",
+   "as": "e",
+   "source": "https://firth.example/site",
+   "type": "official_record",
+   "locator": "summary",
+   "document": "firth",
+   "quote": "The Invented Firth data centre is proposed at Firthmouth, 56.1,-3.5",
+   "published_at": "2026-01-10"
+  },
+  {
+   "tool": "write",
+   "op": "entity",
+   "as": "site",
+   "type": "data_center",
+   "from": "$e",
+   "fields": {
+    "name": "Invented Firth data centre",
+    "country": "GB",
+    "region": "Scotland",
+    "planning_authority": "Firth Council",
+    "coordinates": "56.1,-3.5"
+   },
+   "rejected_candidates": "none"
+  },
+  {
+   "tool": "write",
+   "op": "entity",
+   "as": "permit",
+   "type": "permit",
+   "from": "$e",
+   "fields": {
+    "permit_number": "26/0001/PPP",
+    "permit_type": "ppp",
+    "authority": "Firth Council",
+    "title": "planning permission in principle for a data centre campus"
+   },
+   "edges": {
+    "for": "$site"
+   },
+   "rejected_candidates": "none"
+  },
+  {
+   "tool": "review",
+   "op": "merge",
+   "all": true,
+   "confirm": [
+    "entity"
+   ],
+   "by": "user",
+   "why": "the invented site and its application"
+  },
+  {
+   "tool": "write",
+   "op": "scope_add",
+   "name": "firth-sites",
+   "type": "data_center",
+   "where": [
+    "country=GB",
+    "region=Scotland"
+   ],
+   "criteria": "invented Scottish sites, for the representatives golden"
+  },
+  {
+   "tool": "write",
+   "op": "import",
+   "name": "holyrood",
+   "path": "sources/holyrood/firth.yaml",
+   "comment": "the Parliament's own data: MSPs, their votes on the motion listed, and what mentions data centres",
+   "published_at": "2026-09-29"
+  },
+  {
+   "tool": "write",
+   "op": "import",
+   "name": "areas",
+   "path": "sources/mapit/firth.yaml",
+   "comment": "the site's ward, constituency and region, from its point",
+   "published_at": "2026-09-29"
+  },
+  {
+   "tool": "write",
+   "op": "import",
+   "name": "councillors",
+   "path": "sources/democracy-club/firth.yaml",
+   "comment": "who was elected for the site's council, by ward",
+   "published_at": "2026-09-29"
+  },
+  {
+   "tool": "write",
+   "op": "import",
+   "name": "committee-votes",
+   "path": "sources/minutes/firth-votes.yaml",
+   "comment": "a transcription of the minute, checked against it; the minute itself is never kept",
+   "published_at": "2026-09-29"
+  }
+ ],
+ "read": [
+  {
+   "op": "query_run",
+   "name": "representatives",
+   "comment": "joined by GSS code: MapIt says 'Firth and the Glens', the Parliament 'Firth and Glens'"
+  },
+  {
+   "op": "query_run",
+   "name": "committee_decisions"
+  },
+  {
+   "op": "query_run",
+   "name": "division_votes",
+   "comment": "the amendment replaced the moratorium before the final division: each division keeps its own words"
+  },
+  {
+   "op": "get",
+   "entity": "Invented Firth data centre"
+  },
+  {
+   "op": "get",
+   "entity": "Jean Sutherland",
+   "comment": "elected, and named for what she did in office"
+  }
+ ]
+}

@@ -1,0 +1,148 @@
+import epoch-data-centers: created 7  updated 52
+
+Colossus 2  [data_center]  <en_id>
+  name              Colossus 2  (0.40, 1 source)  [unverified]
+  country           US  (0.40, 1 source)  [unverified]
+  region            TN  (0.40, 1 source)  [unverified]
+  locality          Memphis  (0.40, 1 source)  [unverified]
+  address           5420 Tulane Rd, Memphis, TN 38109  (0.40, 1 source)  [unverified]
+  status            operational  (0.40, 1 source)  [derived]  [unverified]
+                    > expected: operational (0.40, 1 source)
+  it_power_mw       946 MW  (0.40, 1 source)  [unverified]
+                    > expected: 1,531 MW (0.40, 1 source)
+  grid_capacity_mw  1,276 MW  (0.40, 1 source)  [unverified]
+                    > expected: 2,065 MW (0.40, 1 source)
+  compute_h100e     1,111,673 H100-eq  (0.40, 1 source)  [unverified]
+                    > expected: 1,824,154 H100-eq (0.40, 1 source)
+  capex             USD 35,836,372,000  (0.40, 1 source)  [unverified]
+                    > expected: USD 57,997,342,000 (0.40, 1 source)
+  buildings         2  (0.40, 1 source)  [unverified]
+                    > expected: 3 (0.40, 1 source)
+  relations:
+    owner   SpaceXAI
+    tenant  Anthropic, Cursor, SpaceXAI
+  verify: name, country, address, region, locality, buildings, status, it_power_mw, grid_capacity_mw, compute_h100e, capex
+
+history it_power_mw:
+2027-02-25  1,531 MW  [projection]  valid 2027-02-25–…
+    epoch.ai (aggregator, w=0.4) data_center_timelines.csv row 8: “Colossus 2,2027-02-25,"Building 3 is estimated to be comple…”
+2026-06-15  946 MW  valid 2026-06-15–2027-02-25
+    epoch.ai (aggregator, w=0.4) data_center_timelines.csv row 7: “Colossus 2,2026-06-15,"The site is estimated to have at lea…”
+2026-04-06  490 MW  valid 2026-04-06–2026-06-15
+    epoch.ai (aggregator, w=0.4) data_center_timelines.csv row 6: “Colossus 2,2026-04-06,"The first array of dry cooling air-c…”
+2026-01-13  239 MW  valid 2026-01-13–2026-04-06
+    epoch.ai (aggregator, w=0.4) data_center_timelines.csv row 5: “Colossus 2,2026-01-13,"Since October, an array of dry cooli…”
+2025-10-19  239 MW  valid 2025-10-19–2026-01-13
+    epoch.ai (aggregator, w=0.4) data_center_timelines.csv row 4: “Colossus 2,2025-10-19,"Battery facility looks complete (tho…”
+
+Colossus 2  [data_center]  <en_id>
+  name              Colossus 2  (0.40, 1 source)  [unverified]
+  country           US  (0.40, 1 source)  [unverified]
+  region            TN  (0.40, 1 source)  [unverified]
+  locality          Memphis  (0.40, 1 source)  [unverified]
+  address           5420 Tulane Rd, Memphis, TN 38109  (0.40, 1 source)  [unverified]
+  status            operational  (0.40, 1 source)  [derived]  [unverified]
+  it_power_mw       239 MW  (0.40, 1 source)  [unverified]
+  grid_capacity_mw  323 MW  (0.40, 1 source)  [unverified]
+  compute_h100e     277,918 H100-eq  (0.40, 1 source)  [unverified]
+  capex             USD 9,053,798,000  (0.40, 1 source)  [unverified]
+  buildings         1  (0.40, 1 source)  [unverified]
+  verify: name, country, address, region, locality, it_power_mw, grid_capacity_mw, compute_h100e, buildings, capex, status
+
+Amazon Ridgeland  [data_center]  <en_id>
+  name              Amazon Ridgeland  (0.40, 1 source)  [unverified]
+  country           US  (0.40, 1 source)  [unverified]
+  address           1626 County Line Road Ridgeland, Mississippi  (0.40, 1 source)  [unverified]
+  status            operational  (0.40, 1 source)  [derived]  [unverified]
+                    > expected: operational (0.40, 1 source)
+  it_power_mw       228 MW  (0.40, 1 source)  [unverified]
+                    > expected: 284 MW (0.40, 1 source)
+                    > expected: 840 MW (0.40, 1 source)
+  grid_capacity_mw  273 MW  (0.40, 1 source)  [unverified]
+                    > expected: 341 MW (0.40, 1 source)
+                    > expected: 1,008 MW (0.40, 1 source)
+  compute_h100e     171,299 H100-eq  (0.40, 1 source)  [unverified]
+                    > expected: 214,250 H100-eq (0.40, 1 source)
+                    > expected: 788,277 H100-eq (0.40, 1 source)
+  capex             USD 8,637,096,000  (0.40, 1 source)  [unverified]
+                    > expected: USD 10,758,488,000 (0.40, 1 source)
+                    > expected: USD 31,820,880,000 (0.40, 1 source)
+  buildings         4  (0.40, 1 source)  [unverified]
+                    > expected: 5 (0.40, 1 source)
+                    > expected: 14 (0.40, 1 source)
+  relations:
+    owner      Amazon
+    tenant     —
+               ? rumoured: Anthropic (0.20, 1 source)
+    served_by  Entergy
+  verify: name, country, address, buildings, status, it_power_mw, grid_capacity_mw, compute_h100e, capex
+
+OpenAI Stargate Abilene  [data_center]  <en_id>
+  name              OpenAI Stargate Abilene  (0.40, 1 source)  [unverified]
+  country           US  (0.40, 1 source)  [unverified]
+  region            TX  (0.40, 1 source)  [unverified]
+  locality          Abilene  (0.40, 1 source)  [unverified]
+  address           5502 Spinks Rd, Abilene, TX 79601  (0.40, 1 source)  [unverified]
+  status            operational  (0.40, 1 source)  [derived]  [unverified]
+                    > expected: operational (0.40, 1 source)
+  it_power_mw       421 MW  (0.40, 1 source)  [unverified]
+                    > expected: 843 MW (0.40, 1 source)
+  grid_capacity_mw  590 MW  (0.40, 1 source)  [unverified]
+                    > expected: 1,180 MW (0.40, 1 source)
+  compute_h100e     509,348 H100-eq  (0.40, 1 source)  [unverified]
+                    > expected: 1,018,696 H100-eq (0.40, 1 source)
+  capex             USD 15,948,322,000  (0.40, 1 source)  [unverified]
+                    > expected: USD 31,934,526,000 (0.40, 1 source)
+  buildings         4  (0.40, 1 source)  [unverified]
+                    > expected: 8 (0.40, 1 source)
+  relations:
+    owner      Oracle
+    tenant     OpenAI
+    developer  Mortenson
+    served_by  American Electric Power
+  verify: name, country, address, region, locality, buildings, status, it_power_mw, grid_capacity_mw, compute_h100e, capex
+
+Huawei Horinger  [data_center]  <en_id>
+  name              Huawei Horinger  (0.40, 1 source)  [unverified]
+  country           CN  (0.40, 1 source)  [unverified]
+  address           Huawei, Horinger, China  (0.40, 1 source)  [unverified]
+  status            operational  (0.40, 1 source)  [derived]  [unverified]
+  it_power_mw       241.8 MW  (0.40, 1 source)  [unverified]
+  grid_capacity_mw  278 MW  (0.40, 1 source)  [unverified]
+  compute_h100e     117,231 H100-eq  (0.40, 1 source)  [unverified]
+  capex             USD 9,159,867,600  (0.40, 1 source)  [unverified]
+  buildings         4  (0.40, 1 source)  [unverified]
+  relations:
+    owner  Huawei
+  verify: name, country, address, buildings, status, it_power_mw, grid_capacity_mw, compute_h100e, capex
+
+brief --deferred:
+<df_id>  (ambiguous_entity)  'Google DeepMind' (organisation) may already be 'Google' (<en_id>, propose on fuzzy). If they are the same, add the other name as an alias of the entity we hold; if not, create it with --rejected-candidates. Then import again.
+
+dupes --type data_center:
+no likely duplicates.
+
+--- later that week ---
+import epoch-data-centers: unchanged 59
+import epoch-data-centers: unchanged 59
+
+Colossus 1  [data_center]  <en_id>
+  name              Colossus 1  (0.40, 1 source)  [unverified]
+  country           US  (0.40, 1 source)  [unverified]
+  region            TN  (0.40, 1 source)  [unverified]
+  locality          Memphis  (0.40, 1 source)  [unverified]
+  address           3231 Riverport Rd, Memphis, TN 38109  (0.40, 1 source)  [unverified]
+  status            operational  (0.40, 1 source)  [derived]  [unverified]
+  it_power_mw       340 MW  (0.40, 1 source)  [unverified]
+  grid_capacity_mw  425 MW  (0.40, 1 source)  [unverified]
+  compute_h100e     275,796 H100-eq  (0.40, 1 source)  [unverified]
+  capex             USD 12,879,880,000  (0.40, 1 source)  [unverified]
+  buildings         1  (0.40, 1 source)  [unverified]
+  relations:
+    owner      SpaceXAI
+    tenant     Anthropic
+    served_by  MLGW
+  verify: name, country, address, region, locality, buildings, status, it_power_mw, grid_capacity_mw, compute_h100e, capex
+
+brief --deferred:
+<df_id>  (ambiguous_entity)  'Google DeepMind' (organisation) may already be 'Google' (<en_id>, propose on fuzzy). If they are the same, add the other name as an alias of the entity we hold; if not, create it with --rejected-candidates. Then import again.

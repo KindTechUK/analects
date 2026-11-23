@@ -1,0 +1,21 @@
+{
+ "from": 0,
+ "records": [
+  {
+   "uid": "P25/V2462/FUL",
+   "area_name": "Vale of White Horse",
+   "location_y": 51.620439,
+   "location_x": -1.256992,
+   "url": "https://valeofwhitehorse.planning-register.co.uk/Planning/Display?applicationNumber=P25%2FV2462%2FFUL",
+   "link": "https://www.planit.org.uk/planapplic/WhiteHorse/P25/V2462/FUL/",
+   "other_fields": {
+    "agent_name": "Mr Decoy Agentperson",
+    "applicant_name": "Decoy Applicantperson",
+    "agent_address": "2 Decoy Road"
+   }
+  }
+ ],
+ "secs_taken": 0.02,
+ "to": 0,
+ "total": 1
+}

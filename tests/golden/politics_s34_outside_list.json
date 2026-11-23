@@ -1,0 +1,181 @@
+{
+ "comment": "Slice 34 on the politician pack: an INVENTED local paper's list of the Harbour Party's MPs, checked against the scope (D59). Two names resolve to members on their own, and one only when the recorder names the member (the list adds 'MP'). One is a name no page but the paper's gives (unsourced), and one stays open for the next run. The plan counts how much of the list is held. Invented people only (D29b).",
+ "today": "2026-07-10",
+ "write_policy": "auto",
+ "fetch": "record",
+ "documents": {
+  "party": "The Harbour Party has three Members of Parliament: Ada Quill, MP for Quayside; Ben Rook; and Cara Moss.",
+  "report": "# Harbour Party MPs\n\nBen Rook sits for Fenmouth: \"Ben Rook, the Harbour Party MP for Fenmouth\" (Fenmouth News, https://fenmouth-news.example/rook-office).\nThe party's own MP pages would not load: https://harbour.example/mps.\nCara Moss chairs a select committee (https://parliament.example/committees/moss).\n\n## WHERE I LOOKED\n- Fenmouth News: found.\n- harbour.example: timed out."
+ },
+ "ops": [
+  {
+   "tool": "write",
+   "op": "event",
+   "as": "e",
+   "source": "https://harbour.example/our-mps",
+   "type": "management_statement",
+   "locator": "para. 1",
+   "document": "party",
+   "quote": "The Harbour Party has three Members of Parliament: Ada Quill, MP for Quayside; Ben Rook; and Cara Moss.",
+   "published_at": "2026-03-02"
+  },
+  {
+   "tool": "write",
+   "op": "entity",
+   "as": "party",
+   "type": "organisation",
+   "from": "$e",
+   "fields": {
+    "name": "Harbour Party",
+    "type": "political_party"
+   },
+   "rejected_candidates": "none"
+  },
+  {
+   "tool": "write",
+   "op": "entity",
+   "as": "ada",
+   "type": "person",
+   "from": "$e",
+   "fields": {
+    "name": "Ada Quill",
+    "given_name": "Ada",
+    "surname": "Quill",
+    "parliament_member_id": "990001",
+    "constituency": "Quayside",
+    "status": "sitting"
+   },
+   "edges": {
+    "member_of": "$party"
+   },
+   "rejected_candidates": "none"
+  },
+  {
+   "tool": "write",
+   "op": "entity",
+   "as": "ben",
+   "type": "person",
+   "from": "$e",
+   "fields": {
+    "name": "Ben Rook",
+    "given_name": "Ben",
+    "surname": "Rook",
+    "parliament_member_id": "990002",
+    "status": "sitting"
+   },
+   "edges": {
+    "member_of": "$party"
+   },
+   "rejected_candidates": "none"
+  },
+  {
+   "tool": "write",
+   "op": "entity",
+   "as": "cara",
+   "type": "person",
+   "from": "$e",
+   "fields": {
+    "name": "Cara Moss",
+    "given_name": "Cara",
+    "surname": "Moss",
+    "parliament_member_id": "990003",
+    "status": "sitting"
+   },
+   "edges": {
+    "member_of": "$party"
+   },
+   "rejected_candidates": "none"
+  },
+  {
+   "tool": "review",
+   "op": "merge",
+   "all": true,
+   "confirm": [
+    "entity"
+   ],
+   "by": "user",
+   "why": "invented fixture people"
+  },
+  {
+   "tool": "write",
+   "op": "scope_add",
+   "name": "harbour-mps",
+   "type": "person",
+   "anchor": "$party",
+   "anchor_edges": [
+    "member_of"
+   ],
+   "criteria": "sitting MPs who currently take the Harbour Party whip"
+  },
+  {
+   "tool": "write",
+   "op": "channels_from_pack",
+   "scope": "harbour-mps"
+  },
+  {
+   "tool": "write",
+   "op": "sweep_record",
+   "scope": "harbour-mps",
+   "results": {
+    "new_channels": [
+     {
+      "name": "gazette-mp-list",
+      "kind": "list",
+      "how": "the Invented Harbour Gazette's list of the party's MPs"
+     }
+    ],
+    "checked": [
+     {
+      "channel": "gazette-mp-list",
+      "note": "the whole list, names only"
+     }
+    ],
+    "candidates": [
+     {
+      "name": "Ada Quill MP",
+      "channel": "gazette-mp-list",
+      "member": "Ada Quill"
+     },
+     {
+      "name": "Ben Rook",
+      "channel": "gazette-mp-list"
+     },
+     {
+      "name": "Cara Moss",
+      "channel": "gazette-mp-list"
+     },
+     {
+      "name": "Eli Invented",
+      "channel": "gazette-mp-list",
+      "note": "listed as a former MP"
+     },
+     {
+      "name": "Dana Invented",
+      "channel": "gazette-mp-list"
+     }
+    ]
+   }
+  }
+ ],
+ "then": [
+  {
+   "tool": "write",
+   "op": "candidate_resolve",
+   "candidate": "Eli Invented",
+   "disposition": "unsourced",
+   "why": "no page but the paper's names Eli Invented as a Harbour MP"
+  }
+ ],
+ "read": [
+  {
+   "op": "sweep_plan",
+   "set": "harbour-mps"
+  }
+ ],
+ "read_after": [
+  {
+   "op": "sweep_plan",
+   "set": "harbour-mps"
+  }
+ ]
+}

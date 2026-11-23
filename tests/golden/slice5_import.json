@@ -1,0 +1,86 @@
+{
+  "comment": "Slice 5. Seven real sites out of Epoch's AI Data Centers dataset (CC-BY), captured in tests/golden/sources/epoch. The point of this session is the loop, not the numbers: import, read what came back, answer what it could not answer itself, import again. The second import must change nothing at all. Slice 9 settled the Colossus 1 / Colossus 2 question at the resolver (D36b), so the only call left for a person here is Google against Google DeepMind, which is a real one.",
+  "today": "2026-09-21",
+  "ops": [
+    {
+      "tool": "write",
+      "op": "import",
+      "name": "epoch-data-centers",
+      "path": "sources/epoch",
+      "published_at": "2026-09-21",
+      "comment": "published_at is pinned: it is what makes a 2027 row a forecast rather than a fact"
+    }
+  ],
+  "read": [
+    {
+      "op": "get",
+      "entity": "Colossus 2",
+      "comment": "the current view: latest observation of each figure, the 2027 row as an expectation"
+    },
+    {
+      "op": "history",
+      "entity": "Colossus 2",
+      "property": "it_power_mw",
+      "comment": "the buildout, one dated observation per row, each ending where the next begins"
+    },
+    {
+      "op": "get",
+      "entity": "Colossus 2",
+      "as_of": "2025-12-01",
+      "comment": "and the same site as it stood a year ago"
+    },
+    {
+      "op": "get",
+      "entity": "Amazon Ridgeland",
+      "comment": "Epoch tags Anthropic #speculative here, so it reads as a rumour, not an owner"
+    },
+    {
+      "op": "get",
+      "entity": "OpenAI Stargate Abilene"
+    },
+    {
+      "op": "get",
+      "entity": "Huawei Horinger",
+      "comment": "non-US: the country maps, the address does not parse to a state, and nothing is invented"
+    },
+    {
+      "op": "deferred",
+      "comment": "the call the importer refused to make on its own"
+    },
+    {
+      "op": "dupes",
+      "type": "data_center"
+    }
+  ],
+  "then": [
+    {
+      "tool": "write",
+      "op": "import",
+      "name": "epoch-data-centers",
+      "path": "sources/epoch",
+      "published_at": "2026-09-21",
+      "comment": "the same file again: every record unchanged, no second copy of anything, and the two open questions not asked twice"
+    },
+    {
+      "tool": "write",
+      "op": "import",
+      "name": "epoch-data-centers",
+      "path": "sources/epoch",
+      "published_at": "2026-09-21",
+      "accept_new": [
+        "Colossus 1"
+      ],
+      "comment": "--new once answered the Colossus question; a bare number in a name now settles it, so this is here to prove the flag changes nothing when there is nothing left to accept"
+    }
+  ],
+  "read_after": [
+    {
+      "op": "get",
+      "entity": "Colossus 1"
+    },
+    {
+      "op": "deferred",
+      "comment": "one question answered, one still open"
+    }
+  ]
+}

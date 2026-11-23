@@ -1,0 +1,85 @@
+{
+  "comment": "Slice 24 on the politician pack. One real MP imported from the Members API — a captured official record — and an invented party with two invented MPs. The maintainer scopes the party's sitting MPs, takes the pack's channels (the Parliament importers), keeps a whips' notebook as a local-only channel, and shares the scope. A researcher's agent claims the members register, is refused a second claim on it, and sends its sweep: one name the graph knows, one it does not. A second maintainer's merged constituency lands upstream before the maintainer writes a compiled truth without having pulled it. After the pull, the plan and the brief show who looked where, what is being swept now, and what the truth's writer had not seen; the real MP is untouched by all of it (D47l-p). Real people only through real sources; the party and its MPs are invented (D29b).",
+  "today": "2026-09-24",
+  "write_policy": "auto",
+  "documents": {
+    "party": "The Harbour Party has two Members of Parliament: Ada Quill and Ben Rook.",
+    "local": "SALTMARSH — Ada Quill, who has represented Saltmarsh since 2024, held a surgery on Friday."
+  },
+  "ops": [
+    {"tool": "write", "op": "import", "name": "parliament-member",
+     "path": "sources/members-api/4030.json", "published_at": "2026-09-21"},
+    {"tool": "write", "op": "event", "as": "e", "source": "https://harbour.example/our-mps",
+     "type": "management_statement", "locator": "para. 1", "document": "party",
+     "quote": "The Harbour Party has two Members of Parliament: Ada Quill and Ben Rook."},
+    {"tool": "write", "op": "entity", "as": "party", "type": "organisation", "from": "$e",
+     "fields": {"name": "Harbour Party", "type": "political_party"},
+     "rejected_candidates": "none"},
+    {"tool": "write", "op": "entity", "as": "ada", "type": "person", "from": "$e",
+     "fields": {"name": "Ada Quill", "given_name": "Ada", "surname": "Quill",
+                "parliament_member_id": "990001"},
+     "edges": {"member_of": "$party"}, "rejected_candidates": "none"},
+    {"tool": "review", "op": "merge", "all": true, "confirm": ["entity"], "by": "user",
+     "why": "invented fixture party and MP"},
+    {
+      "op": "contributors",
+      "people": {"analyst": "maintainer", "bea": "maintainer", "rhea": "researcher"},
+      "agents": {"analyst/mcp": ["*"], "rhea/whips": ["harbour-mps"]}
+    },
+    {"tool": "write", "op": "scope_add", "name": "harbour-mps", "type": "person",
+     "anchor": "$party", "anchor_edges": ["member_of"],
+     "criteria": "sitting MPs who currently take the Harbour Party whip"},
+    {"tool": "write", "op": "channels_from_pack", "scope": "harbour-mps"},
+    {"tool": "write", "op": "channel_add", "scope": "harbour-mps", "name": "whips-notebook",
+     "channel_kind": "list", "local_only": true,
+     "note": "what the whips' office tells us off the record"},
+    {"tool": "write", "op": "scope_share", "scope": "harbour-mps"},
+    {"op": "publish"},
+    {"op": "snapshot", "name": "start"},
+    {
+      "op": "contribute", "person": "rhea", "as": "rhea/whips",
+      "comment": "the researcher's agent claims the members register, is refused a second claim, and sends its sweep",
+      "calls": [
+        {"tool": "write", "op": "sweep_claim", "scope": "harbour-mps", "channel": "members-api",
+         "researcher": "whips"},
+        {"tool": "write", "op": "sweep_claim", "scope": "harbour-mps", "channel": "members-api",
+         "researcher": "press", "expect_error": "being swept by rhea/whips"},
+        {"tool": "write", "op": "sweep_record", "scope": "harbour-mps",
+         "results": {
+           "researcher": "whips",
+           "checked": [{"channel": "members-api", "note": "party filter, current members"}],
+           "candidates": [
+             {"name": "Ada Quill", "channel": "members-api", "member": "Ada Quill"},
+             {"name": "Ben Rook", "channel": "members-api",
+              "note": "listed under the party, no member record fetched yet"}]
+         }}
+      ]
+    },
+    {
+      "op": "contribute", "person": "bea", "from": "start", "merge_own": true,
+      "comment": "a second maintainer's merged claim lands upstream",
+      "ops": [
+        {"op": "event", "as": "$le", "source": "https://saltmarsh-news.example/surgery",
+         "type": "reporting", "locator": "para. 1", "document": "local",
+         "quote": "Ada Quill, who has represented Saltmarsh since 2024, held a surgery on Friday.",
+         "published_at": "2026-09-20"},
+        {"op": "claim", "entity": "$ada", "property": "constituency", "value": "Saltmarsh",
+         "from": "$le"}
+      ]
+    },
+    {"tool": "write", "op": "truth", "as": "tr", "entity": "$ada",
+     "text": "Ada Quill is one of the Harbour Party's two MPs. Her seat is not yet recorded here.",
+     "comment": "written before pulling bea's claim"},
+    {"tool": "review", "op": "merge", "ids": ["$tr"], "by": "user",
+     "why": "user: my own reading"},
+    {"tool": "write", "op": "sweep_claim", "scope": "harbour-mps", "channel": "hansard"},
+    {"op": "pull"}
+  ],
+  "read": [
+    {"op": "sweep_plan", "set": "harbour-mps"},
+    {"op": "brief", "entity": "$ada",
+     "comment": "current by the clock; not by the log"},
+    {"op": "log"},
+    {"op": "get", "entity": "Karl Turner", "comment": "the real MP, untouched"}
+  ]
+}

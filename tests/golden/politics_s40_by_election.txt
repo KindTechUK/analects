@@ -1,0 +1,51 @@
+merged: 10 claims, 2 entities, 1 events
+import councillors: created 6
+  by-elections: Firth Council: 1 since 2022 (Glenside 2025-06-12) (a by-election does not say whose seat it filled: compare the council's own list of councillors for those wards)
+import councillors: unchanged 6  updated 1
+  2 page(s) read recently, not read again
+  by-elections: Firth Council: 1 since 2022 (Glenside 2025-06-12) (a by-election does not say whose seat it filled: compare the council's own list of councillors for those wards)
+
+Hamish Doig  [person]  <en_id>
+  name                      Hamish Doig  (0.40, 1 source)  [unverified]
+  party                     Invented National Party  (0.40, 1 source)  [unverified]
+  democracy_club_person_id  80004  (0.40, 1 source)  [unverified]
+  verify: name, democracy_club_person_id, party
+
+history status:
+2026-10-01  sitting  [ended by 2025-06-12]  valid …–2025-06-12
+    democracy.firth.example (official_record, w=0.85) councillors by ward: Glenside: “Ward 2 - Glenside: Councillor Fiona Anne Brodie (Invented P…”
+2022-05-05  sitting  valid 2022-05-05–…
+    candidates.democracyclub.org.uk (aggregator, w=0.4) local.firth.glenside.2022-05-05 person 80004: “local.firth.glenside.2022-05-05 | Firth local election, 202…”
+
+Kirsty Lamb  [person]  <en_id>
+  name                      Kirsty Lamb  (0.40, 1 source)  [unverified]
+  house                     council
+  party                     Invented Green Party  (0.40, 1 source)  [unverified]
+  council                   Firth Council  (0.40, 1 source)  [unverified]
+  ward                      Glenside  (0.40, 1 source)  [unverified]
+  seat_code                 S13009992
+  democracy_club_person_id  80006  (0.40, 1 source)  [unverified]
+  status                    sitting  (0.40, 1 source)  [unverified]
+  verify: name, democracy_club_person_id, council, ward, party, status
+
+Fiona Brodie  [person]  <en_id>
+  name                      Fiona Brodie  (0.40, 1 source)  [unverified]
+  house                     council
+  party                     Invented Green Party  (0.40, 1 source)  [unverified]
+  council                   Firth Council  (0.40, 1 source)  [unverified]
+  ward                      Glenside  (0.40, 1 source)  [unverified]
+  seat_code                 S13009992
+  democracy_club_person_id  80005  (0.40, 1 source)  [unverified]
+  status                    sitting  (0.40, 1 source)  [unverified]
+  verify: name, democracy_club_person_id, council, ward, party, status
+
+Morag Reid  [person]  <en_id>
+  name                      Morag Reid  (0.40, 1 source)  [unverified]
+  house                     council
+  party                     Invented Unionist Party  (0.40, 1 source)  [unverified]
+  council                   Firth Council  (0.40, 1 source)  [unverified]
+  ward                      Firthmouth and Kinloch  (0.40, 1 source)  [unverified]
+  seat_code                 S13009991
+  democracy_club_person_id  80003  (0.40, 1 source)  [unverified]
+  status                    sitting  (0.40, 1 source)  [unverified]
+  verify: name, democracy_club_person_id, council, ward, party, status

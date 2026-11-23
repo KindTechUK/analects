@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "analects": {
+      "type": "stdio",
+      "command": "./.venv/bin/analects",
+      "args": ["mcp"],
+      "env": {
+        "ANALECTS_PACKS": "${CLAUDE_PROJECT_DIR:-.}/src/analects/packs/builtin",
+        "ANALECTS_DB": "${CLAUDE_PROJECT_DIR:-.}/graph.db"
+      }
+    }
+  }
+}

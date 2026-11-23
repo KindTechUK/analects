@@ -1,0 +1,41 @@
+merged: 12 claims, 1 entities, 7 events
+
+STACK Manassas  [data_center]  <en_id>
+  name         STACK Manassas  (0.90, 1 source)
+  country      US  (0.90, 1 source)
+  region       VA  (0.90, 1 source)
+  locality     Manassas  (0.90, 1 source)
+  status       construction  (0.90, 1 source)
+               ! unverified update: operational (0.45, 1 source) — ai-datacenter-news.test
+               ? rumoured: paused (0.22, 1 source)
+  it_power_mw  96 MW  (0.90, 1 source)
+               ! unverified update: 100 MW (0.45, 1 source) — datacentertrade.test
+  epoch_id     ep_401  (0.90, 1 source)
+  verify: it_power_mw, status
+  contested: it_power_mw, status
+
+--- later that week ---
+merged: 1 claims, 1 events
+
+STACK Manassas  [data_center]  <en_id>
+  name         STACK Manassas  (0.90, 1 source)
+  country      US  (0.90, 1 source)
+  region       VA  (0.90, 1 source)
+  locality     Manassas  (0.90, 1 source)
+  status       operational  (0.92, 2 sources)
+               ? rumoured: paused (0.22, 1 source)
+  it_power_mw  96 MW  (0.90, 1 source)
+               ! unverified update: 100 MW (0.45, 1 source) — datacentertrade.test
+  epoch_id     ep_401  (0.90, 1 source)
+  verify: it_power_mw
+  contested: it_power_mw
+
+history status:
+2026-03-04  operational  valid 2026-03-04–…
+    dominionenergy.test (official_record, w=0.85) notice: “commercial load energisation completed at the Manassas camp…”
+2026-03-02  paused  [rumoured]  valid 2026-03-02–…
+    insider.test (reporting, w=0.225) para 2: “a second phase at Manassas has been shelved”
+2026-03-01  operational  valid 2026-03-01–…
+    ai-datacenter-news.test (reporting, w=0.45) para 1: “STACK Manassas is now fully operational”
+2026-01-15  construction  valid 2026-01-15–…
+    sec.gov (primary_filing, w=0.9) p.42, sentence 2: “Construction remains under way”

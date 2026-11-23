@@ -1,0 +1,19 @@
+{
+ "from": 0,
+ "records": [
+  {
+   "uid": "25/04239/PPP",
+   "area_name": "Edinburgh",
+   "location_y": 55.932402,
+   "location_x": -3.308468,
+   "url": "https://citydev-portal.edinburgh.gov.uk/idoxpa-web/applicationDetails.do?activeTab=summary&keyVal=T16TBMEWJO800",
+   "link": "https://www.planit.org.uk/planapplic/Edinburgh/25/04239/PPP/",
+   "other_fields": {
+    "agent_company": "Invented Planning Ltd (never read)",
+    "agent_name": "Dr Invented Agent (never read)"
+   }
+  }
+ ],
+ "to": 0,
+ "total": 1
+}

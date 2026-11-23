@@ -1,0 +1,51 @@
+import parliament-member: created 14  updated 9
+merged: 6 claims, 1 entities, 1 events
+bundle export:
+<bd_id>  <cs_id>  analyst/mcp  “import parliament-member”  (121 rows, 121 reviews)
+<bd_id>  <cs_id>  analyst/party  (8 rows, 8 reviews, 1 reading(s) not shared)
+rebuilt from 2 bundle(s): 1 reading(s) held, 1 not shared
+
+Karl Turner  [person]  <en_id>
+  name                  Karl Turner  (0.85, 1 source)
+  aliases               Turner, Karl
+  given_name            Karl  (0.85, 1 source)
+  surname               Turner  (0.85, 1 source)
+  house                 commons
+  party                 Independent  (0.85, 1 source)
+  constituency          Kingston upon Hull East  (0.85, 1 source)
+  status                sitting  (0.85, 1 source)
+  parliament_member_id  4030  (0.85, 1 source)
+  relations:
+    member_of  Panel of Chairs
+
+changeset list:
+<cs_id>  closed  analyst/mcp (assisted)  “import parliament-member”  staged 0, merged 121, rejected 0
+<cs_id>  closed  analyst/party (assisted)  staged 0, merged 8, rejected 0
+
+audit:
+2 sources, 24 events
+  every quote is still present in a capture we hold, and every one of them points at a passage (23 checked)
+
+  NOT HELD HERE — 1 quote was checked against a reading the dataset did not share:
+    https://harbour.example/our-mp  (1)
+    Not a failure: the source may not be redistributed. To re-check, fetch the page or pass it with --text-file; a matching reading fills the capture in (D47d).
+
+trace --property constituency:
+Ada Quill  [person]  <en_id>
+created from:
+    https://harbour.example/our-mp
+      management_statement · para. 1 · quote checked, capture d281eee45f (not shared)
+      “The Harbour Party has one Member of Parliament: Ada Quill, elected for Saltmarsh in 2024.”
+    staged 2026-09-23T12:00:00 by analyst/party (assisted) in <cs_id>
+    merged 2026-09-23T12:00:00 by analyst/mcp (user) via mcp: the write policy let it through — “invented fixture person”
+
+constituency
+  Saltmarsh  <cl_id>
+      https://harbour.example/our-mp
+        management_statement · para. 1 · quote checked, capture d281eee45f (not shared)
+        “The Harbour Party has one Member of Parliament: Ada Quill, elected for Saltmarsh in 2024.”
+      staged 2026-09-23T12:00:00 by analyst/party (assisted) in <cs_id>
+      merged 2026-09-23T12:00:00 by analyst/mcp (user) via mcp: the write policy let it through — “invented fixture person”
+
+1 claim(s); 0 whose quote does not contain the value; 0 decided before decisions were recorded.
+Names and roles are declared by whoever ran the command, not verified (D44, D47b).

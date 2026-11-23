@@ -1,0 +1,101 @@
+{
+  "comment": "Slice 24: coordination. The maintainer scopes one developer's US campuses, takes the pack's channels, adds a partner's list as a local-only channel, and shares the scope: the file carries the definition and every channel but that one. A researcher's agent claims a channel before sweeping it — a second claim on it is refused, naming the holder — records what it found, and the sweep travels in its signed bundle; the same agent sweeping a scope it is not listed for fails CI. A second maintainer's merged claim lands upstream BEFORE the first maintainer writes a compiled truth without having pulled it: the clock says the truth is current, the log says its writer had not seen that claim. After the pull, the plan shows who last looked where, which channel is being swept now, and the candidate nobody need rediscover; the local-only channel is still only the maintainer's (D47l-p). Invented names (D29b).",
+  "today": "2026-09-24",
+  "write_policy": "auto",
+  "documents": {
+    "news": "Kilbrae Compute develops the Alder campus in Loma County, Texas, and the Cedar campus in Alberta.",
+    "press": "LOMA COUNTY — The Alder campus will reach 240 MW, the county was told on Tuesday."
+  },
+  "ops": [
+    {"tool": "write", "op": "event", "as": "e", "source": "https://kilbrae.example/news",
+     "type": "press_release", "locator": "para. 1", "document": "news",
+     "quote": "Kilbrae Compute develops the Alder campus in Loma County, Texas, and the Cedar campus in Alberta.",
+     "published_at": "2026-06-09"},
+    {"tool": "write", "op": "entity", "as": "org", "type": "organisation", "from": "$e",
+     "fields": {"name": "Kilbrae Compute", "type": "company"}, "rejected_candidates": "none"},
+    {"tool": "write", "op": "entity", "as": "alder", "type": "data_center", "from": "$e",
+     "fields": {"name": "Alder Campus", "country": "US", "region": "TX",
+                "county": "Loma County", "status": "announced"},
+     "edges": {"developer": "$org"}, "rejected_candidates": "none"},
+    {"tool": "write", "op": "entity", "as": "cedar", "type": "data_center", "from": "$e",
+     "fields": {"name": "Cedar Campus", "country": "CA", "region": "AB", "status": "announced"},
+     "edges": {"developer": "$org"}, "rejected_candidates": "$alder"},
+    {"tool": "review", "op": "merge", "all": true, "by": "user", "why": "invented fixture sites"},
+    {
+      "op": "contributors",
+      "people": {"analyst": "maintainer", "bea": "maintainer", "ada": "researcher"},
+      "agents": {"analyst/mcp": ["*"], "ada/press": ["kilbrae-us"]}
+    },
+    {"tool": "write", "op": "scope_add", "name": "kilbrae-us", "type": "data_center",
+     "anchor": "$org", "anchor_edges": ["developer", "operator"], "where": ["country=US"],
+     "criteria": "US campuses Kilbrae Compute develops or operates"},
+    {"tool": "write", "op": "channels_from_pack", "scope": "kilbrae-us"},
+    {"tool": "write", "op": "channel_add", "scope": "kilbrae-us", "name": "partner-list",
+     "channel_kind": "list", "local_only": true,
+     "note": "a partner's pipeline list, shared with us in confidence"},
+    {"tool": "write", "op": "scope_add", "name": "kilbrae-ca", "type": "data_center",
+     "anchor": "$org", "anchor_edges": ["developer", "operator"], "where": ["country=CA"],
+     "criteria": "Canadian campuses Kilbrae Compute develops or operates"},
+    {"tool": "write", "op": "channel_add", "scope": "kilbrae-ca", "name": "newsroom",
+     "channel_kind": "newsroom", "how": "https://kilbrae.example/news"},
+    {"tool": "write", "op": "scope_share", "scope": "kilbrae-us",
+     "comment": "the partner's list stays in this graph; everything else goes in the file"},
+    {"tool": "write", "op": "scope_share", "scope": "kilbrae-ca"},
+    {"op": "publish", "comment": "the sites and both scopes, signed by the maintainer"},
+    {"op": "snapshot", "name": "start"},
+    {
+      "op": "contribute", "person": "ada", "as": "ada/press",
+      "comment": "the researcher's agent claims a channel, is refused a second claim on it, sweeps it, and sends the sweep",
+      "calls": [
+        {"tool": "write", "op": "sweep_claim", "scope": "kilbrae-us", "channel": "tax-abatements",
+         "researcher": "press"},
+        {"tool": "write", "op": "sweep_claim", "scope": "kilbrae-us", "channel": "tax-abatements",
+         "researcher": "county", "expect_error": "being swept by ada/press"},
+        {"tool": "write", "op": "sweep_record", "scope": "kilbrae-us",
+         "results": {
+           "researcher": "press",
+           "checked": [{"channel": "tax-abatements", "note": "Loma and Ash County agendas, June to September"}],
+           "candidates": [{"name": "Juniper Ridge", "channel": "tax-abatements",
+                           "url": "https://loma-county.gov/commissioners/2026-09-15",
+                           "fields": {"country": "US", "region": "TX", "county": "Loma County"},
+                           "note": "an abatement for a 'Project Juniper' data center, applicant not named"}]
+         }}
+      ]
+    },
+    {
+      "op": "contribute", "person": "ada", "as": "ada/press",
+      "comment": "the same agent sweeps the Canadian scope, which it is not listed for",
+      "calls": [
+        {"tool": "write", "op": "sweep_record", "scope": "kilbrae-ca",
+         "results": {"researcher": "press", "checked": [{"channel": "newsroom"}]}}
+      ]
+    },
+    {
+      "op": "contribute", "person": "bea", "from": "start", "merge_own": true,
+      "comment": "a second maintainer's claim, merged in her graph, lands upstream",
+      "ops": [
+        {"op": "event", "as": "$pe", "source": "https://loma-press.example/abatement",
+         "type": "reporting", "locator": "para. 1", "document": "press",
+         "quote": "The Alder campus will reach 240 MW, the county was told on Tuesday.",
+         "published_at": "2026-09-22"},
+        {"op": "claim", "entity": "$alder", "property": "it_power_mw", "value": "240",
+         "from": "$pe", "kind": "projection"}
+      ]
+    },
+    {"tool": "write", "op": "truth", "as": "tr", "entity": "$alder",
+     "text": "Alder is Kilbrae Compute's Texas campus in Loma County, announced in June. Nothing yet says how large it will be.",
+     "comment": "written in the maintainer's graph, which has not pulled bea's claim"},
+    {"tool": "review", "op": "merge", "ids": ["$tr"], "by": "user",
+     "why": "user: my own reading of the site"},
+    {"tool": "write", "op": "sweep_claim", "scope": "kilbrae-us", "channel": "newsroom",
+     "comment": "the maintainer's own agent is on the newsroom now"},
+    {"op": "pull"}
+  ],
+  "read": [
+    {"op": "sweep_plan", "set": "kilbrae-us",
+     "comment": "who last looked where, what is being swept now, the candidate nobody need rediscover; the partner list is still local"},
+    {"op": "brief", "entity": "$alder",
+     "comment": "no claim merged since the truth by the clock — but its writer had not seen bea's"},
+    {"op": "log", "comment": "who contributed what"}
+  ]
+}

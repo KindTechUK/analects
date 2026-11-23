@@ -1,0 +1,130 @@
+{
+  "comment": "Slice 21 on the politician pack: two researcher agents under one analyst. The whips agent reads a page that claims the Harbour Party has suspended Ben Rook's whip; the elections agent reads the returning officer's declaration of Ada Quill's majority. Each stages as itself. The analyst merges the elections agent's work by name and rejects the whips agent's — the page is a spoof, not the party's own site — as one piece, with the reason. Invented people only (D29b).",
+  "today": "2026-09-23",
+  "write_policy": "confirm",
+  "documents": {
+    "party": "The Harbour Party has two Members of Parliament: Ada Quill and Ben Rook.",
+    "spoof": "BREAKING: The Harbour Party has suspended the whip from Ben Rook with immediate effect.",
+    "declaration": "Saltmarsh, 5 July 2024. I, the Acting Returning Officer, declare that Ada Quill is duly elected, with a majority of 4,210."
+  },
+  "ops": [
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "e",
+      "source": "https://harbour.example/our-mps",
+      "type": "management_statement",
+      "locator": "para. 1",
+      "document": "party",
+      "quote": "The Harbour Party has two Members of Parliament: Ada Quill and Ben Rook."
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "ada",
+      "type": "person",
+      "from": "$e",
+      "fields": {"name": "Ada Quill", "given_name": "Ada", "surname": "Quill",
+                 "house": "commons", "parliament_member_id": "990001"},
+      "rejected_candidates": "none"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "ben",
+      "type": "person",
+      "from": "$e",
+      "fields": {"name": "Ben Rook", "given_name": "Ben", "surname": "Rook",
+                 "house": "commons", "parliament_member_id": "990002"},
+      "rejected_candidates": "none"
+    },
+    {
+      "tool": "review",
+      "op": "merge",
+      "all": true,
+      "confirm": ["entity"],
+      "by": "user",
+      "why": "invented fixture people"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "spoofed",
+      "who": "analyst/whips",
+      "source": "https://harbour-party-news.example/rook",
+      "type": "reporting",
+      "locator": "headline",
+      "document": "spoof",
+      "quote": "The Harbour Party has suspended the whip from Ben Rook with immediate effect."
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "who": "analyst/whips",
+      "entity": "$ben",
+      "property": "whip_status",
+      "value": "whip_suspended",
+      "from": "$spoofed",
+      "comment": "the page looks like news and is not the party's"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "declared",
+      "who": "analyst/elections",
+      "source": "https://saltmarsh.example/declaration",
+      "type": "official_record",
+      "locator": "declaration",
+      "document": "declaration",
+      "quote": "declare that Ada Quill is duly elected, with a majority of 4,210"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "who": "analyst/elections",
+      "entity": "$ada",
+      "property": "majority",
+      "value": "4210",
+      "from": "$declared",
+      "period": "2024-07-04"
+    },
+    {
+      "tool": "review",
+      "op": "list",
+      "staged_by": "/elections",
+      "comment": "one agent's work on its own"
+    },
+    {
+      "tool": "review",
+      "op": "merge",
+      "staged_by": "analyst/elections",
+      "by": "user",
+      "why": "user: the declaration is the returning officer's own"
+    },
+    {
+      "tool": "review",
+      "op": "reject",
+      "staged_by": "analyst/whips",
+      "by": "user",
+      "why": "a spoof site, not the party's; nothing else reports a suspension"
+    }
+  ],
+  "read": [
+    {
+      "op": "changesets",
+      "comment": "three owners: the setup, and one changeset per agent, both closed now that each has been decided"
+    },
+    {
+      "op": "trace",
+      "entity": "$ben",
+      "property": "whip_status",
+      "comment": "the suspension that did not land: who staged it, who dropped it, and why"
+    },
+    {
+      "op": "trace",
+      "entity": "$ada",
+      "property": "majority",
+      "comment": "the majority that did"
+    }
+  ]
+}

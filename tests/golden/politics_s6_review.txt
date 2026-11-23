@@ -1,0 +1,86 @@
+import parliament-member: created 8  updated 4
+
+review:
+<cs_id>  analyst/mcp (assisted)  “import parliament-member”  (8 entities, 40 claims, 12 events)  — 48 waiting
+  Building Societies Act 1986 (Amendment) Bill  [new organisation]
+    ? <en_id>  new organisation (3 fields): name=Building Societies Act 1986 (Amendment) Bill, type=committee, parliament_committee_id=703
+        ← your policy confirms every entity
+  Housing, Communities and Local Government Committee  [new organisation]
+    ? <en_id>  new organisation (3 fields): name=Housing, Communities and Local Government Committee, type=committee, parliament_committee_id=17
+        ← your policy confirms every entity
+  Mrs Natalie Elphicke  [new person]
+    ? <en_id>  new person (9 fields, 1 relation): name=Mrs Natalie Elphicke, parliament_member_id=4795, surname=Elphicke, given_name=Natalie +5 more
+        ← your policy confirms every entity
+      5 event(s) from members-api.parliament.uk  — every quote checked
+    ? 13 claim(s) that describe it, waiting with it: constituency, house, member_of, party, status
+  Pet Abduction Bill  [new organisation]
+    ? <en_id>  new organisation (3 fields): name=Pet Abduction Bill, type=committee, parliament_committee_id=699
+        ← your policy confirms every entity
+  Public Order Bill  [new organisation]
+    ? <en_id>  new organisation (3 fields): name=Public Order Bill, type=committee, parliament_committee_id=594
+        ← your policy confirms every entity
+  Seafarers' Wages Bill [HL]  [new organisation]
+    ? <en_id>  new organisation (3 fields): name=Seafarers' Wages Bill [HL], type=committee, parliament_committee_id=638
+        ← your policy confirms every entity
+  Standing Orders Committee (Commons)  [new organisation]
+    ? <en_id>  new organisation (3 fields): name=Standing Orders Committee (Commons), type=committee, parliament_committee_id=475
+        ← your policy confirms every entity
+  Supported Housing (Regulatory Oversight) Bill  [new organisation]
+    ? <en_id>  new organisation (3 fields): name=Supported Housing (Regulatory Oversight) Bill, type=committee, parliament_committee_id=637
+        ← your policy confirms every entity
+  (not tied to one entity)
+      <ev_id>  event  members-api.parliament.uk biography.committeeMemberships[0] “{ "house": 1, "name": "Standing Orders Committee (Commons)"…”
+      <ev_id>  event  members-api.parliament.uk biography.committeeMemberships[1] “{ "house": 1, "name": "Public Order Bill", "id": 594, "star…”
+      <ev_id>  event  members-api.parliament.uk biography.committeeMemberships[2] “{ "house": 1, "name": "Housing, Communities and Local Gover…”
+      <ev_id>  event  members-api.parliament.uk biography.committeeMemberships[3] “{ "house": 1, "name": "Supported Housing (Regulatory Oversi…”
+      <ev_id>  event  members-api.parliament.uk biography.committeeMemberships[4] “{ "house": 1, "name": "Seafarers' Wages Bill [HL]", "id": 6…”
+      <ev_id>  event  members-api.parliament.uk biography.committeeMemberships[5] “{ "house": 1, "name": "Pet Abduction Bill", "id": 699, "sta…”
+      <ev_id>  event  members-api.parliament.uk biography.committeeMemberships[6] “{ "house": 1, "name": "Building Societies Act 1986 (Amendme…”
+
+48 row(s) wait for you. `analects merge --all` applies everything that does not, `analects merge <id>` lands one you have looked at, `analects reject <id> --why "..."` drops it.
+
+--- later that week ---
+merged: 12 events, 48 held for review
+merged: 40 claims, 8 entities
+
+review --diff:
+<cs_id>  analyst/mcp (assisted)  “import parliament-member”  (8 entities, 40 claims, 12 events)
+  Building Societies Act 1986 (Amendment) Bill  [new organisation]
+      <en_id>  entity  organisation
+  Housing, Communities and Local Government Committee  [new organisation]
+      <en_id>  entity  organisation
+  Mrs Natalie Elphicke  [new person]
+      <en_id>  entity  person
+      5 event(s) from members-api.parliament.uk
+      13 claim(s) across 5 properties: constituency, house, member_of, party, status
+  Pet Abduction Bill  [new organisation]
+      <en_id>  entity  organisation
+  Public Order Bill  [new organisation]
+      <en_id>  entity  organisation
+  Seafarers' Wages Bill [HL]  [new organisation]
+      <en_id>  entity  organisation
+  Standing Orders Committee (Commons)  [new organisation]
+      <en_id>  entity  organisation
+  Supported Housing (Regulatory Oversight) Bill  [new organisation]
+      <en_id>  entity  organisation
+  (not tied to one entity)
+      <ev_id>  event  members-api.parliament.uk biography.committeeMemberships[0] “{ "house": 1, "name": "Standing Orders Committee (Commons)"…”
+      <ev_id>  event  members-api.parliament.uk biography.committeeMemberships[1] “{ "house": 1, "name": "Public Order Bill", "id": 594, "star…”
+      <ev_id>  event  members-api.parliament.uk biography.committeeMemberships[2] “{ "house": 1, "name": "Housing, Communities and Local Gover…”
+      <ev_id>  event  members-api.parliament.uk biography.committeeMemberships[3] “{ "house": 1, "name": "Supported Housing (Regulatory Oversi…”
+      <ev_id>  event  members-api.parliament.uk biography.committeeMemberships[4] “{ "house": 1, "name": "Seafarers' Wages Bill [HL]", "id": 6…”
+      <ev_id>  event  members-api.parliament.uk biography.committeeMemberships[5] “{ "house": 1, "name": "Pet Abduction Bill", "id": 699, "sta…”
+      <ev_id>  event  members-api.parliament.uk biography.committeeMemberships[6] “{ "house": 1, "name": "Building Societies Act 1986 (Amendme…”
+
+Mrs Natalie Elphicke  [person]  <en_id>
+  name                  Mrs Natalie Elphicke  (0.85, 1 source)
+  aliases               Elphicke, Mrs Natalie
+  given_name            Natalie  (0.85, 1 source)
+  surname               Elphicke  (0.85, 1 source)
+  house                 commons
+  party                 Labour  (0.85, 1 source)
+  constituency          Dover  (0.85, 1 source)
+  status                sitting  (0.85, 1 source)
+  parliament_member_id  4795  (0.85, 1 source)
+  relations:
+    member_of  Standing Orders Committee (Commons)

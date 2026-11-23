@@ -1,0 +1,165 @@
+{
+  "comment": "Slice 40 on the data-centre pack: the data products complete (D66). An INVENTED Scottish site with a point and no council named by any source: MapIt's answer, replayed, places it in a ward, a Scottish Parliament constituency and region, and a UK Parliament constituency, and derives its council from the point, citing the point claim. An invented US site, which no planning record follows, keeps every reading of its status and power, so a site page can show each one dated.",
+  "today": "2026-10-01",
+  "write_policy": "auto",
+  "fetch": "record",
+  "pages": {
+    "https://mapit.mysociety.org/point/4326/-3.5,56.1": "sources/mapit/point-firth.json"
+  },
+  "documents": {
+    "kinloch": "The Invented Kinloch data centre is proposed near Firthmouth, at 56.1,-3.5.",
+    "mesa": "Invented Mesa campus, Invented County, Texas. Construction began in March 2025, and by June 2025 the campus ran at 200 MW. It has been operational since January 2026, and now runs at 300 MW."
+  },
+  "ops": [
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "e",
+      "source": "https://kinloch.example/site",
+      "type": "management_statement",
+      "locator": "para. 1",
+      "document": "kinloch",
+      "quote": "The Invented Kinloch data centre is proposed near Firthmouth, at 56.1,-3.5",
+      "published_at": "2026-08-01"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "site",
+      "type": "data_center",
+      "from": "$e",
+      "fields": {
+        "name": "Invented Kinloch data centre",
+        "country": "GB",
+        "region": "Scotland",
+        "coordinates": "56.1,-3.5",
+        "status": "announced"
+      },
+      "rejected_candidates": "none"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "m1",
+      "source": "https://mesa.example/news",
+      "type": "management_statement",
+      "locator": "para. 1",
+      "document": "mesa",
+      "quote": "Invented Mesa campus, Invented County, Texas. Construction began in March 2025, and by June 2025 the campus ran at 200 MW.",
+      "published_at": "2026-02-01"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "mesa",
+      "type": "data_center",
+      "from": "$m1",
+      "fields": {
+        "name": "Invented Mesa campus",
+        "country": "US",
+        "region": "TX",
+        "county": "Invented County"
+      },
+      "rejected_candidates": "none"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "entity": "$mesa",
+      "property": "status",
+      "value": "construction",
+      "from": "$m1",
+      "valid_from": "2025-03-01"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "entity": "$mesa",
+      "property": "it_power_mw",
+      "value": "200",
+      "from": "$m1",
+      "valid_from": "2025-06-01"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "m2",
+      "source": "https://mesa.example/news",
+      "type": "management_statement",
+      "locator": "para. 2",
+      "document": "mesa",
+      "quote": "It has been operational since January 2026, and now runs at 300 MW.",
+      "published_at": "2026-02-01"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "entity": "$mesa",
+      "property": "status",
+      "value": "operational",
+      "from": "$m2",
+      "valid_from": "2026-01-01"
+    },
+    {
+      "tool": "write",
+      "op": "claim",
+      "entity": "$mesa",
+      "property": "it_power_mw",
+      "value": "300",
+      "from": "$m2",
+      "valid_from": "2026-01-01"
+    },
+    {
+      "tool": "review",
+      "op": "merge",
+      "all": true,
+      "confirm": [
+        "entity"
+      ],
+      "by": "user",
+      "why": "two invented sites"
+    },
+    {
+      "tool": "write",
+      "op": "scope_add",
+      "name": "firth-sites",
+      "type": "data_center",
+      "where": [
+        "country=GB",
+        "region=Scotland"
+      ],
+      "criteria": "invented Scottish sites"
+    },
+    {
+      "tool": "write",
+      "op": "import",
+      "name": "areas",
+      "path": "sources/mapit/firth.yaml",
+      "comment": "its seats and its council, from its point",
+      "published_at": "2026-10-01"
+    }
+  ],
+  "read": [
+    {
+      "op": "get",
+      "entity": "Invented Kinloch data centre",
+      "comment": "a council derived from the point where no source names one, and its UK Parliament constituency"
+    },
+    {
+      "op": "history",
+      "entity": "Invented Kinloch data centre",
+      "property": "planning_authority"
+    },
+    {
+      "op": "history",
+      "entity": "Invented Mesa campus",
+      "property": "it_power_mw",
+      "comment": "every reading kept: a US site's page shows each, dated"
+    },
+    {
+      "op": "history",
+      "entity": "Invented Mesa campus",
+      "property": "status"
+    }
+  ]
+}

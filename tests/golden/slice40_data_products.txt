@@ -1,0 +1,33 @@
+merged: 13 claims, 2 entities, 3 events
+import areas: updated 1
+  Invented Kinloch data centre: Firthmouth and Kinloch (S13009991), Firthmouth (S16009991), Firth and the Glens (S17009991), Firth and Glen (S14009991); no member held for Firthmouth and Kinloch (S13009991), Firthmouth (S16009991), Firth and the Glens (S17009991), Firth and Glen (S14009991)
+
+Invented Kinloch data centre  [data_center]  <en_id>
+  name                      Invented Kinloch data centre  (0.65, 1 source)
+  country                   GB  (0.65, 1 source)
+  region                    Scotland  (0.65, 1 source)
+  planning_authority        Firth Council  (0.26, 1 source)  [derived]  [unverified]
+  coordinates               56.1,-3.5  (0.65, 1 source)
+  council_ward              Firthmouth and Kinloch (S13009991)  (0.26, 1 source)  [derived]  [unverified]
+  holyrood_constituency     Firthmouth (S16009991)  (0.26, 1 source)  [derived]  [unverified]
+  holyrood_region           Firth and the Glens (S17009991)  (0.26, 1 source)  [derived]  [unverified]
+  westminster_constituency  Firth and Glen (S14009991)  (0.26, 1 source)  [derived]  [unverified]
+  status                    announced  (0.65, 1 source)
+  verify: council_ward, planning_authority, holyrood_constituency, holyrood_region, westminster_constituency
+
+history planning_authority:
+2026-10-01  Firth Council  [derived]
+    mapit.mysociety.org (aggregator, w=0.4) point 56.1,-3.5: “Ward (UTW): Firthmouth and Kinloch, S13009991 Council (UTA)…”
+    method: area_containing_point
+
+history it_power_mw:
+2026-01-01  300 MW  valid 2026-01-01–…
+    mesa.example (management_statement, w=0.65) para. 2: “It has been operational since January 2026, and now runs at…”
+2025-06-01  200 MW  valid 2025-06-01–…
+    mesa.example (management_statement, w=0.65) para. 1: “Invented Mesa campus, Invented County, Texas. Construction …”
+
+history status:
+2026-01-01  operational  valid 2026-01-01–…
+    mesa.example (management_statement, w=0.65) para. 2: “It has been operational since January 2026, and now runs at…”
+2025-03-01  construction  valid 2025-03-01–…
+    mesa.example (management_statement, w=0.65) para. 1: “Invented Mesa campus, Invented County, Texas. Construction …”

@@ -1,0 +1,92 @@
+merged: 21 claims, 4 entities, 1 events
+channels from the pack: members-api, register-of-interests, divisions, hansard, whip-and-by-elections
+sweep: checked gazette-mp-list
+  candidate Ada Quill MP: matched — <en_id>
+  candidate Ben Rook: matched — <en_id>
+  candidate Cara Moss: matched — <en_id>
+  candidate Eli Invented: open
+  candidate Dana Invented: open
+  new channel(s): gazette-mp-list
+
+sweep plan harbour-mps:
+scope harbour-mps  [person]
+  members: any current member_of edge to Harbour Party
+  criteria: sitting MPs who currently take the Harbour Party whip
+
+3 member(s)
+  Ada Quill  (attention 5)
+  Ben Rook  (attention 5)
+  Cara Moss  (attention 5)
+
+coverage: no source states how many there should be (`analects coverage add` when one does)
+
+found against each channel's names (D59)
+  gazette-mp-list: 5 name(s) — 3 matched, 2 open (3 of 5 in scope held: 60%)
+
+channels
+  divisions  [importer, evidence, every 7d]  never checked  DUE
+      kg import parliament-votes for divisions since the last sweep
+  gazette-mp-list  [list, discovery]  last 2026-07-10, 0d ago by analyst/mcp
+      the Invented Harbour Gazette's list of the party's MPs
+  hansard  [importer, evidence, every 14d]  never checked  DUE
+      kg import hansard for each member's spoken contributions since the last sweep
+  members-api  [importer, evidence, every 30d]  never checked  DUE
+      kg import parliament-member for each member of Harbour Party: party, constituency, posts
+  register-of-interests  [importer, evidence, every 14d]  never checked  DUE
+      kg import parliament-interests for each member — published fortnightly
+  whip-and-by-elections  [press, discovery, every 7d]  never checked  DUE
+      news of by-elections, defections, suspensions and whip changes affecting Harbour Party
+
+open candidates
+  <cd_id>  Eli Invented  via gazette-mp-list
+  <cd_id>  Dana Invented  via gazette-mp-list
+
+gaps: expect.required 3, expect.required_when 3  (`analects gaps --scope harbour-mps`)
+
+members needing attention: Ada Quill (5), Ben Rook (5), Cara Moss (5)
+
+next: 5 channel(s) due (divisions, hansard, members-api, register-of-interests, whip-and-by-elections), 2 open candidate(s)
+
+--- later that week ---
+candidate Eli Invented: unsourced — no page but the paper's names Eli Invented as a Harbour MP
+
+sweep plan harbour-mps:
+scope harbour-mps  [person]
+  members: any current member_of edge to Harbour Party
+  criteria: sitting MPs who currently take the Harbour Party whip
+
+3 member(s)
+  Ada Quill  (attention 5)
+  Ben Rook  (attention 5)
+  Cara Moss  (attention 5)
+
+coverage: no source states how many there should be (`analects coverage add` when one does)
+
+found against each channel's names (D59)
+  gazette-mp-list: 5 name(s) — 3 matched, 1 unsourced, 1 open (3 of 5 in scope held: 60%)
+
+channels
+  divisions  [importer, evidence, every 7d]  never checked  DUE
+      kg import parliament-votes for divisions since the last sweep
+  gazette-mp-list  [list, discovery]  last 2026-07-10, 0d ago by analyst/mcp
+      the Invented Harbour Gazette's list of the party's MPs
+  hansard  [importer, evidence, every 14d]  never checked  DUE
+      kg import hansard for each member's spoken contributions since the last sweep
+  members-api  [importer, evidence, every 30d]  never checked  DUE
+      kg import parliament-member for each member of Harbour Party: party, constituency, posts
+  register-of-interests  [importer, evidence, every 14d]  never checked  DUE
+      kg import parliament-interests for each member — published fortnightly
+  whip-and-by-elections  [press, discovery, every 7d]  never checked  DUE
+      news of by-elections, defections, suspensions and whip changes affecting Harbour Party
+
+open candidates
+  <cd_id>  Dana Invented  via gazette-mp-list
+
+decided, not members
+  Eli Invented  unsourced: no page but the paper's names Eli Invented as a Harbour MP  (agent via mcp)
+
+gaps: expect.required 3, expect.required_when 3  (`analects gaps --scope harbour-mps`)
+
+members needing attention: Ada Quill (5), Ben Rook (5), Cara Moss (5)
+
+next: 5 channel(s) due (divisions, hansard, members-api, register-of-interests, whip-and-by-elections), 1 open candidate(s)

@@ -1,0 +1,129 @@
+{
+ "comment": "Slice 32: Scottish planning from the councils' own portals and the DPEA (D57). Two real application chains, replayed from captures reduced to the rows the importer reads: Apatura's Larbert application to Falkirk (7,105 objections, its deadlines as the portal gave them), and the South Gyle application Edinburgh refused, with the DPEA appeal that follows it. The two sites are made first, by research, from sources that place them; the importer only attaches their applications. Each tab is its own cited source, and the council is the one the page names; the comments tab is only its counts, and the invented people planted in the captures (a resident who objected, an agent, a case officer, a reporter) never reach the graph. On 1 July 2026 Larbert is still open for representations: the query, the research prompt and the public site all say so, with the days left.",
+ "today": "2026-07-01",
+ "write_policy": "auto",
+ "fetch": "record",
+ "pages": {
+  "https://www.dpea.scotland.gov.uk/CaseDetails.aspx?ID=128582": "sources/scotland/dpea-128582.html",
+  "https://edevelopment.falkirk.gov.uk/online/applicationDetails.do?keyVal=TFY4B9HC05J00&activeTab=summary": "sources/scotland/falkirk-larbert-summary.html",
+  "https://edevelopment.falkirk.gov.uk/online/applicationDetails.do?keyVal=TFY4B9HC05J00&activeTab=dates": "sources/scotland/falkirk-larbert-dates.html",
+  "https://edevelopment.falkirk.gov.uk/online/applicationDetails.do?keyVal=TFY4B9HC05J00&activeTab=neighbourComments": "sources/scotland/falkirk-larbert-comments.html",
+  "https://edevelopment.falkirk.gov.uk/online/applicationDetails.do?keyVal=TFY4B9HC05J00&activeTab=details": "sources/scotland/falkirk-larbert-details.html",
+  "https://citydev-portal.edinburgh.gov.uk/idoxpa-web/applicationDetails.do?keyVal=T16TBMEWJO800&activeTab=summary": "sources/scotland/edinburgh-gyle-summary.html",
+  "https://citydev-portal.edinburgh.gov.uk/idoxpa-web/applicationDetails.do?keyVal=T16TBMEWJO800&activeTab=dates": "sources/scotland/edinburgh-gyle-dates.html",
+  "https://citydev-portal.edinburgh.gov.uk/idoxpa-web/applicationDetails.do?keyVal=T16TBMEWJO800&activeTab=neighbourComments": "sources/scotland/edinburgh-gyle-comments.html",
+  "https://citydev-portal.edinburgh.gov.uk/idoxpa-web/applicationDetails.do?keyVal=T16TBMEWJO800&activeTab=details": "sources/scotland/edinburgh-gyle-details.html",
+  "https://www.planit.org.uk/api/applics/json?id_match=P%2F26%2F0237%2FFUL&auth=Falkirk": "sources/scotland/falkirk-larbert-planit.json",
+  "https://www.planit.org.uk/api/applics/json?id_match=25%2F04239%2FPPP&auth=Edinburgh": "sources/scotland/edinburgh-gyle-planit.json",
+  "https://edevelopment.falkirk.gov.uk/online/applicationDetails.do?keyVal=TFY4B9HC05J00&activeTab=documents": "sources/scotland/falkirk-larbert-documents.html"
+ },
+ "ops": [
+  {
+   "tool": "write",
+   "op": "event",
+   "as": "l",
+   "source": "https://edevelopment.falkirk.gov.uk/online/applicationDetails.do?keyVal=TFY4B9HC05J00&activeTab=map",
+   "type": "official_record",
+   "locator": "Address",
+   "document": "larbert",
+   "quote": "Land To The North East Of Glenbervie Nursery Stirling Road Larbert",
+   "published_at": "2026-06-01"
+  },
+  {
+   "tool": "write",
+   "op": "entity",
+   "type": "data_center",
+   "from": "$l",
+   "fields": {
+    "name": "Larbert data centre",
+    "country": "GB",
+    "region": "Scotland",
+    "locality": "Larbert"
+   },
+   "rejected_candidates": "none",
+   "comment": "research makes the site, from a source that places it; the importer only attaches applications"
+  },
+  {
+   "tool": "write",
+   "op": "event",
+   "as": "g",
+   "source": "https://citydev-portal.edinburgh.gov.uk/idoxpa-web/applicationDetails.do?keyVal=T16TBMEWJO800&activeTab=map",
+   "type": "official_record",
+   "locator": "Address",
+   "document": "gyle",
+   "quote": "1 Redheughs Avenue, Edinburgh",
+   "published_at": "2026-06-01"
+  },
+  {
+   "tool": "write",
+   "op": "entity",
+   "type": "data_center",
+   "from": "$g",
+   "fields": {
+    "name": "South Gyle data centre",
+    "country": "GB",
+    "region": "Scotland",
+    "locality": "Edinburgh"
+   },
+   "rejected_candidates": "none"
+  },
+  {
+   "tool": "review",
+   "op": "merge",
+   "all": true,
+   "confirm": [
+    "entity"
+   ],
+   "by": "user",
+   "why": "the two sites"
+  },
+  {
+   "tool": "write",
+   "op": "import",
+   "name": "scottish-planning",
+   "path": "sources/scotland/applications.yaml",
+   "published_at": "2026-07-01"
+  },
+  {
+   "tool": "write",
+   "op": "scope_add",
+   "name": "scotland-data-centres",
+   "type": "data_center",
+   "where": [
+    "country=GB",
+    "region=Scotland"
+   ],
+   "criteria": "Proposed and operating data centres in Scotland, at any planning stage"
+  },
+  {
+   "tool": "write",
+   "op": "channels_from_pack",
+   "scope": "scotland-data-centres",
+   "comment": "the Scottish channels; the US ones (county press, tax abatements, TDLR, ERCOT) are skipped and say why"
+  }
+ ],
+ "read": [
+  {
+   "op": "query_run",
+   "name": "open_for_comment",
+   "comment": "what a resident can still object to, soonest first"
+  },
+  {
+   "op": "query_run",
+   "name": "decisions_due"
+  },
+  {
+   "op": "brief",
+   "entity": "Larbert data centre"
+  },
+  {
+   "op": "sweep_brief",
+   "set": "scotland-data-centres",
+   "comment": "the research prompt opens WHAT TO FIND with what is open for comment"
+  }
+ ],
+ "documents": {
+  "larbert": "Address: Land To The North East Of Glenbervie Nursery Stirling Road Larbert",
+  "gyle": "Address: 1 Redheughs Avenue, Edinburgh"
+ }
+}

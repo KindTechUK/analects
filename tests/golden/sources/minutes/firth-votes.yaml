@@ -1,0 +1,27 @@
+# A transcription of the invented minute: every word below must be in it, and
+# every name one councillor of Firth Council the graph holds.
+- minute: https://firth.example/minutes/planning-2026-03-04.pdf
+  council: Firth Council
+  committee: Planning Committee
+  date: "2026-03-04"
+  item: "5"
+  application: 26/0001/PPP
+  quote: >-
+    Motion: To refuse planning permission in principle for the reasons that the
+    development would conflict with the local development plan. - Moved by
+    Councillor Sutherland, seconded by Councillor Lamb. Amendment: To grant planning
+    permission in principle subject to the conditions set out in the report. - Moved
+    by Councillor Doig, seconded by Councillor C Reid. On a division, there voted for
+    the motion 3 (Councillors Sutherland, M Reid and Lamb) and for the amendment 2
+    (Councillors Doig and C Reid).
+  motion: >-
+    To refuse planning permission in principle for the reasons that the development
+    would conflict with the local development plan.
+  amendment: >-
+    To grant planning permission in principle subject to the conditions set out in
+    the report.
+  for_motion: [Sutherland, M Reid, Lamb]
+  for_amendment: [Doig, C Reid]
+  counts: {motion: 3, amendment: 2}
+  outcome: motion_carried
+  full_names: {M Reid: Morag Reid, C Reid: Callum Reid}

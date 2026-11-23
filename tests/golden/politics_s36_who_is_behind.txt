@@ -1,0 +1,32 @@
+warning: declared_by is an event with no --on date; it will be dated by its source, which may be later than it happened
+merged: 14 claims, 3 entities, 1 events
+import companies-house-api: updated 6  created 1
+  behind INVENTED HARBOUR TRADING LTD: INVENTED HARBOUR GROUP LTD
+
+Ada Quill  →  INVENTED HARBOUR GROUP LTD
+
+  3 hops
+    Ada Quill  [person]
+      ──▶ declared   (0.85, 1 source) ← weakest link
+    Donation of £5,000 from Invented Harbour Trading Ltd  [interest]
+      ──▶ donor   (0.85, 1 source)
+    Invented Harbour Trading Ltd  [organisation]
+      ──▶ controlled_by  shares=75-100, significant_influence=yes   (0.85, 1 source)
+    INVENTED HARBOUR GROUP LTD  [organisation]
+    the chain holds only as well as `declared` does: 0.85 from 1 source
+
+INVENTED HARBOUR GROUP LTD  [organisation]  <en_id>
+  name                    INVENTED HARBOUR GROUP LTD  (0.85, 1 source)
+  type                    company  (0.85, 1 source)
+  country                 GB  (0.85, 1 source)
+  registered_office       2 Invented Quay, Harbourtown, ZZ9 9ZZ  (0.85, 1 source)
+  company_status          active  (0.85, 1 source)
+  incorporated_at         2019-05-01  (0.85, 1 source)
+  jurisdiction            scotland  (0.85, 1 source)
+  sic_codes               70100
+  individual_controllers  1  (0.85, 1 source)
+  individual_control      owns 75% or more of the shares; holds 75% or more of the voting rights
+  active_directors        1  (0.85, 1 source)
+  companies_house_id      SC700501  (0.85, 1 source)
+  relations:
+    controls  Invented Harbour Trading Ltd (shares=75-100, significant_influence=yes)

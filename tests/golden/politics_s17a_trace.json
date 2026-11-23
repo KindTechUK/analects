@@ -1,0 +1,23 @@
+{
+  "comment": "Slice 17a on the politician pack: the decision trail on real data. Karl Turner's member record is imported staged, so the write policy holds him for a person; a person confirms him and says why; then his Register of Interests import merges itself. The trace shows the three ways a row can land — confirmed by a named person, released with the entity they confirmed, merged by an import — each with the source and exact words behind it. Real people only through captured real sources (D29b).",
+  "today": "2026-09-22",
+  "write_policy": "confirm",
+  "ops": [
+    {"op": "import", "name": "parliament-member",
+     "path": "sources/members-api/4030.json", "published_at": "2026-09-21",
+     "merge": false,
+     "comment": "staged: the person is a new entity and waits"},
+    {"tool": "review", "op": "merge", "all": true, "confirm": ["entity"], "by": "user",
+     "why": "read the member record against the Members API page",
+     "comment": "a person accepts the new entity in bulk, and the log keeps who and why"},
+    {"op": "import", "name": "parliament-interests",
+     "path": "sources/interests-api/4030-interests.json", "published_at": "2026-09-21",
+     "comment": "an import merges itself (D33e); every row it lands is logged as an import"}
+  ],
+  "read": [
+    {"op": "trace", "entity": "Karl Turner", "property": "name",
+     "comment": "one property, landed by a person's bulk confirmation"},
+    {"op": "trace", "entity": "Karl Turner", "property": "party",
+     "comment": "the party change as history, each row with the decision that let it in"}
+  ]
+}

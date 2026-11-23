@@ -1,0 +1,26 @@
+{
+  "comment": "Slice 6 on the politician pack. A real member imported with --stage, so the write policy has something to hold: the person is a new entity and waits, and every claim describing her waits with her. `merge --confirm entity` is a person saying they have read the review. Then the same changeset is read back as a diff — what this session actually changed. Real people only through captured real sources (D29).",
+  "today": "2026-09-21",
+  "write_policy": "confirm",
+  "ops": [
+    {"op": "import", "name": "parliament-member",
+     "path": "sources/members-api/4795.json", "published_at": "2026-09-18",
+     "merge": false,
+     "comment": "staged, not merged: this session is about review, not import"}
+  ],
+  "read": [
+    {"op": "review",
+     "comment": "one person and one decision, not twelve claims to wade through"}
+  ],
+  "then": [
+    {"tool": "review", "op": "merge", "all": true,
+     "comment": "the events land on their own; the person does not"},
+    {"tool": "review", "op": "merge", "all": true, "confirm": ["entity"],
+     "comment": "\"I have read these\" — she lands, and her claims come with her"}
+  ],
+  "read_after": [
+    {"op": "review", "diff": true,
+     "comment": "what this session changed, after the fact"},
+    {"op": "get", "entity": "Mrs Natalie Elphicke", "as_of": "2024-05-20"}
+  ]
+}

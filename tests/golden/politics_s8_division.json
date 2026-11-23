@@ -1,0 +1,30 @@
+{
+  "comment": "Slice 8, the other half of D25: a division imported per topic instead of per person. Division 2417 of 2026-09-04 is a real 'Motion to sit in private', decided 1 to 79. The per-division endpoint names every member who voted — id, name, party, seat — so unlike the per-member endpoint it may create them, and each member's line is its own record citing its own words. NoVoteRecorded is left out on purpose: the House recording no vote is the absence of a record, not a decision the member made.",
+  "today": "2026-09-21",
+  "ops": [
+    {"tool": "write", "op": "import", "name": "parliament-votes",
+     "path": "sources/commonsvotes-api/division-2417.json",
+     "published_at": "2026-09-21",
+     "comment": "84 records: the division itself, one aye, 78 noes and four tellers"}
+  ],
+  "read": [
+    {"op": "get", "entity": "Motion to sit in private",
+     "comment": "the division, and the 1-79 split it was decided by"},
+    {"op": "get", "entity": "Ruth Jones",
+     "comment": "the single aye. Party and seat are dated to the day of the division, because that is what a division list is a record of"},
+    {"op": "get", "entity": "Katrina Murray",
+     "comment": "a teller. The pack's decision enum has `teller` precisely because a teller is not an aye"},
+    {"op": "dupes", "type": "person",
+     "comment": "84 real MPs at once, including two Smiths and two Joneses: the surname block plus the given-name discriminator has to hold"}
+  ],
+  "then": [
+    {"tool": "write", "op": "import", "name": "parliament-votes",
+     "path": "sources/commonsvotes-api/division-2417.json",
+     "published_at": "2026-09-21",
+     "comment": "again: division_id and parliament_member_id are external ids, so every record resolves to what we already hold"}
+  ],
+  "read_after": [
+    {"op": "history", "entity": "Motion to sit in private", "property": "result",
+     "comment": "derived, with the method and the two claims it was computed from"}
+  ]
+}

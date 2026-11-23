@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Invented: an invented council's ModernGov list of councillors by ward. The
+     decoy fields are what a real list also carries and kg must never read. -->
+<councillorsbyward>
+  <wards>
+    <ward>
+      <wardtitle>Ward 1 - Firthmouth and Kinloch</wardtitle>
+      <councillors>
+        <councillorcount> 3</councillorcount>
+        <councillor>
+          <councillorid>1</councillorid>
+          <fullusername>Councillor Jean Sutherland</fullusername>
+          <photosmallurl>https://decoy.example/photo.jpg</photosmallurl>
+          <politicalpartytitle>Invented Party</politicalpartytitle>
+          <workaddress><line1>Firth Council</line1><phone>decoy 0100 000 0001</phone>
+            <email>decoy@firth.example</email></workaddress>
+          <homeaddress><line1>Decoy home address</line1><postcode>FX1 1DC</postcode></homeaddress>
+          <termsofoffice><termofoffice><startdate>06/05/2022</startdate>
+            <enddate>unspecified</enddate></termofoffice></termsofoffice>
+        </councillor>
+        <councillor>
+          <councillorid>2</councillorid>
+          <fullusername>Cllr Callum Reid</fullusername>
+          <politicalpartytitle>Invented Party</politicalpartytitle>
+          <surgerydetails><line1>Decoy surgery at my home</line1></surgerydetails>
+        </councillor>
+        <councillor>
+          <councillorid>3</councillorid>
+          <fullusername>Bailie Morag Reid-Fraser</fullusername>
+          <politicalpartytitle>Invented Labour Party</politicalpartytitle>
+        </councillor>
+      </councillors>
+    </ward>
+    <ward>
+      <wardtitle>Ward 2 - Glenside</wardtitle>
+      <councillors>
+        <councillorcount> 2</councillorcount>
+        <councillor>
+          <councillorid>5</councillorid>
+          <fullusername>Councillor Fiona Anne Brodie</fullusername>
+          <politicalpartytitle>Invented Party</politicalpartytitle>
+          <homeaddress><line1>Decoy home address</line1></homeaddress>
+        </councillor>
+        <councillor>
+          <councillorid>6</councillorid>
+          <fullusername>Councillor Kirsty Lamb</fullusername>
+          <politicalpartytitle>Invented Green Party</politicalpartytitle>
+          <termsofoffice><termofoffice><startdate>13/06/2025</startdate>
+            <enddate>unspecified</enddate></termofoffice></termsofoffice>
+        </councillor>
+      </councillors>
+    </ward>
+  </wards>
+</councillorsbyward>

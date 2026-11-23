@@ -1,0 +1,52 @@
+merged: 19 claims, 3 entities, 10 events
+refused: entity — hard rule 5: the resolver found 1 existing person this may be — <en_id> 'David Cameron' (match, external_id: same parliament_member_id). Use the existing entity, or if this really is a different one, name it in --rejected-candidates.
+
+find 'Charlie Elphicke' [person]: match
+  match     alias       1.00  <en_id>  Charlie Elphicke  — same name once normalised: 'Charlie Elphicke'
+  near_miss fuzzy       0.81  <en_id>  Natalie Elphicke  — name similarity 0.81; agrees on constituency
+  this is it: write to <en_id>
+
+find 'Lord Cameron of Chipping Norton' [person]: match
+  match     alias       1.00  <en_id>  David Cameron  — same name once normalised: 'Lord Cameron of Chipping Norton'
+  this is it: write to <en_id>
+
+find '1467' [person]: match
+  match     external_id 1.00  <en_id>  David Cameron  — same parliament_member_id
+  this is it: write to <en_id>
+
+dupes --type person:
+no likely duplicates.
+
+Charlie Elphicke  [person]  <en_id>
+  name                  Charlie Elphicke  (0.85, 1 source)
+  given_name            Charlie  (0.85, 1 source)
+  surname               Elphicke  (0.85, 1 source)
+  party                 Independent  (0.85, 1 source)
+  constituency          Dover  (0.85, 1 source)
+  parliament_member_id  3971  (0.85, 1 source)
+
+brief --full:
+Charlie Elphicke  [person]  <en_id>  · parliament_member_id 3971
+truth: (none yet — `analects truth <entity> --set "..."`)
+gaps:
+  - house: missing, and every person needs one
+
+--- current values ---
+Charlie Elphicke  [person]  <en_id>
+  name                  Charlie Elphicke  (0.85, 1 source)
+  given_name            Charlie  (0.85, 1 source)
+  surname               Elphicke  (0.85, 1 source)
+  parliament_member_id  3971  (0.85, 1 source)
+  ! required property not stored: house
+
+--- timeline ---
+2010-05-06  constituency → Dover
+2010-05-06  party → Conservative
+2017-11-03  party → Independent
+2017-11-03  party: Conservative ended
+2018-12-12  party → Conservative
+2018-12-12  party: Independent ended
+2019-07-22  party → Independent
+2019-07-22  party: Conservative ended
+2019-11-06  constituency: Dover ended
+2019-11-06  party: Independent ended

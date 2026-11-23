@@ -1,0 +1,132 @@
+# What `analects footprint` multiplies a run's tokens by (D60).
+#
+# Every figure here cites where it comes from, as every value in a graph does.
+# None is a measurement: no provider publishes per-token energy, and the
+# published figures below are estimates from public numbers and price ratios.
+# The ranges are wide because the evidence is thin, and the page says so.
+#
+# Two methods, always shown apart:
+#   ecologits-output  EcoLogits (mlco2/ecologits) on output tokens: the floor.
+#                     It does not count input tokens yet (its issue #183).
+#   input-tokens      analects' own term for input: fresh, read from a cache, and
+#                     written to one, below. It retires when EcoLogits counts
+#                     input itself.
+
+version: "2026-09-29"
+ecologits: "0.11.1"
+
+# Watt-hours per million tokens of server energy; the data-centre overhead
+# (PUE) is applied after, as EcoLogits applies it.
+input:
+  fresh:
+    low: 200
+    central: 390
+    high: 400
+    sources: [couch-medium, couch-maximum, epoch-100k]
+    derivation: >-
+      Couch splits Epoch AI's energy figures for long inputs into input and
+      output by Anthropic's 5:1 output-to-input price: about 200 Wh per
+      million input tokens at 10,000 tokens of input, about 390 at 100,000.
+      The high end gives Epoch's whole 40 Wh for 100,000 input tokens to the
+      input: 400.
+  cached:
+    share_of_fresh:
+      low: 0.01
+      central: 0.10
+      high: 0.25
+    sources: [hausfather-cache, couch-cached]
+    derivation: >-
+      A token read from a cache is not processed again. Hausfather takes the
+      price providers charge for it, about a tenth of fresh input, as its
+      energy, with 1% and 25% as bounds.
+  cache_write:
+    share_of_fresh:
+      low: 1.25
+      central: 1.25
+      high: 1.25
+    sources: [couch-cache-write]
+    derivation: >-
+      Writing input to a cache is processing it, and a little more: Couch
+      takes Anthropic's 25% price premium on cache writes as its energy.
+
+# EcoLogits 0.11.1's own figures for where a provider's requests run, used for
+# both methods so they are counted alike: the data centre's overhead (PUE),
+# its cooling water (WUE, L/kWh), and the grid it draws on (kg CO2e and L of
+# water per kWh generated).
+providers:
+  anthropic: {ecologits: anthropic, zone: USA, pue: [1.09, 1.14], wue: [0.13, 0.999]}
+  google: {ecologits: google_genai, zone: USA, pue: [1.09, 1.09], wue: [0.999, 0.999]}
+  openai: {ecologits: openai, zone: USA, pue: [1.20, 1.20], wue: [0.569, 0.569]}
+  mistral: {ecologits: mistralai, zone: SWE, pue: [1.16, 1.16], wue: [0.09, 0.09]}
+  cohere: {ecologits: cohere, zone: USA, pue: [1.09, 1.09], wue: [0.999, 0.999]}
+# a provider not listed: the world grid and the widest overhead listed
+unknown_provider: {zone: WOR, pue: [1.09, 1.20], wue: [0.09, 0.999]}
+grids:
+  WOR: {gwp: 0.45829, wue: 3.908}
+  USA: {gwp: 0.3844, wue: 3.1321}
+  GBR: {gwp: 0.21741, wue: 2.329}
+  SWE: {gwp: 0.03526, wue: 6.0315}
+  FRA: {gwp: 0.04144, wue: 3.6737}
+  DEU: {gwp: 0.32965, wue: 1.947}
+
+# A model EcoLogits 0.11.1 has no size for, counted as one it has, and why.
+# Only where EcoLogits' own later list sizes them alike, or says which way the
+# stand-in errs.
+stand_ins:
+  - match: claude-opus-5
+    as: claude-opus-4-8
+    why: >-
+      EcoLogits 0.11.1 lists no Opus 5. Its model list on main (21 September
+      2026) sizes claude-opus-5 exactly as it sizes claude-opus-4-8: 670
+      billion parameters, 67 to 200 billion active.
+  - match: claude-sonnet-5
+    as: claude-sonnet-4-6
+    why: >-
+      EcoLogits 0.11.1 lists no Sonnet 5. Its list on main sizes claude-sonnet-5
+      smaller than claude-sonnet-4-6 (293 against 440 billion parameters), so
+      this overstates it.
+
+# every quote was read on the page on 2026-09-29
+sources:
+  couch-maximum:
+    url: https://simonpcouch.com/blog/2026-01-20-cc-impact/
+    publisher: Simon P. Couch
+    published: "2026-01-20"
+    quote: "So, ~390 Wh/MTok input, ~1950 Wh/MTok output."
+  couch-medium:
+    url: https://simonpcouch.com/blog/2026-01-20-cc-impact/
+    publisher: Simon P. Couch
+    published: "2026-01-20"
+    quote: "So, ~200 Wh/MTok for input, ~990 Wh/MTok for output."
+  couch-cached:
+    url: https://simonpcouch.com/blog/2026-01-20-cc-impact/
+    publisher: Simon P. Couch
+    published: "2026-01-20"
+    quote: "we’ll ballpark cached inputs at ~39 Wh/MTok."
+  couch-cache-write:
+    url: https://simonpcouch.com/blog/2026-01-20-cc-impact/
+    publisher: Simon P. Couch
+    published: "2026-01-20"
+    quote: "they price cache writes at a 25% premium to input tokens, so ~490 Wh/MTok."
+  epoch-100k:
+    url: https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use
+    publisher: Epoch AI (Josh You)
+    published: "2025-02-07"
+    quote: "100k input tokens and 500 output tokens would cost around 40 watt-hours of energy"
+  hausfather-cache:
+    url: https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai
+    publisher: The Climate Brink (Zeke Hausfather)
+    published: "2026-08-05"
+    quote: "I use that ratio as my central energy assumption, with 1% and 25% as bounds."
+  ecologits:
+    url: https://ecologits.ai/latest/
+    publisher: EcoLogits, CodeCarbon non-profit (mlco2/ecologits 0.11.1, 2026-07-07)
+    quote: "Estimate and track the environmental footprint of GenAI models at inference."
+
+not_counted:
+  - "the input tokens' share in EcoLogits' floor: it counts output only"
+  - "reasoning a tool's log does not keep"
+  - "the small model some tools run over each page they fetch"
+  - "this machine's own computing: reading pages and running analects"
+  - "training the models"
+  - "embodied hardware for the input term (EcoLogits' floor includes its share)"

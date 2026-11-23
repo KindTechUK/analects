@@ -1,0 +1,12 @@
+# Two Scottish application chains, as a researcher lists them: the site each is for
+# (by its name in the graph — research makes the site, this attaches applications),
+# the council portal page, and any DPEA case. Pages are replayed from the reduced
+# captures beside this file: only the rows the importer reads.
+- site: Larbert data centre
+  applications:
+    - https://edevelopment.falkirk.gov.uk/online/applicationDetails.do?keyVal=TFY4B9HC05J00&activeTab=summary
+- site: South Gyle data centre
+  applications:
+    - https://citydev-portal.edinburgh.gov.uk/idoxpa-web/applicationDetails.do?keyVal=T16TBMEWJO800&activeTab=summary
+  appeals:
+    - https://www.dpea.scotland.gov.uk/CaseDetails.aspx?ID=128582

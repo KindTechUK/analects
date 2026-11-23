@@ -1,0 +1,42 @@
+[
+ {
+  "ID": 1,
+  "PersonID": 90002,
+  "RegionID": 951,
+  "ValidFromDate": "2026-05-07T00:00:00",
+  "ValidUntilDate": null,
+  "ElectionStatusID": 1,
+  "ElectionReasonDateID": null,
+  "Notes": null
+ },
+ {
+  "ID": 2,
+  "PersonID": 90002,
+  "RegionID": 950,
+  "ValidFromDate": "2021-05-13T00:00:00",
+  "ValidUntilDate": "2026-05-06T00:00:00",
+  "ElectionStatusID": 1,
+  "ElectionReasonDateID": null,
+  "Notes": null
+ },
+ {
+  "ID": 3,
+  "PersonID": 90003,
+  "RegionID": 951,
+  "ValidFromDate": "2026-05-07T00:00:00",
+  "ValidUntilDate": null,
+  "ElectionStatusID": 1,
+  "ElectionReasonDateID": null,
+  "Notes": null
+ },
+ {
+  "ID": 4,
+  "PersonID": 90006,
+  "RegionID": 951,
+  "ValidFromDate": "2026-05-07T00:00:00",
+  "ValidUntilDate": null,
+  "ElectionStatusID": 1,
+  "ElectionReasonDateID": null,
+  "Notes": null
+ }
+]

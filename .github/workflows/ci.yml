@@ -1,0 +1,46 @@
+# The tests, the packs, the docs site and the release check, on every pull
+# request and on main. Tests never touch the network (captured sources only).
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [unit, golden]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+      - run: uv sync --extra footprint --extra serve   # serve: Datasette, for the /data tests
+      - run: uv run analects schema test
+      - run: uv run pytest -q tests/${{ matrix.part }}
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+      - run: uv sync --extra docs
+      - run: uv run python scripts/cli_reference.py --check
+      - run: uv run mkdocs build --strict
+      - run: uv run python scripts/release_check.py
+  pages:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [test, docs]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+      - run: uv sync --extra docs
+      - run: uv run mkdocs gh-deploy --force

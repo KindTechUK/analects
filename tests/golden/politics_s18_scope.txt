@@ -1,0 +1,167 @@
+merged: 22 claims, 5 entities, 2 events
+channels from the pack: members-api, register-of-interests, divisions, hansard, whip-and-by-elections
+sweep: checked members-api
+  candidate Ben Rook: matched — <en_id>
+  candidate Dev Fenn: open
+merged: 1 coverage
+channels from the pack: members-api, register-of-interests, divisions, hansard
+  skipped whip-and-by-elections: the scope has no anchor
+
+sweep plan harbour-mps:
+scope harbour-mps  [person]
+  members: any current member_of edge to Harbour Party
+  criteria: sitting MPs who currently take the Harbour Party whip
+
+3 member(s)
+  Ada Quill  (attention 2)
+  Ben Rook  (attention 2)
+  Cara Moss  (attention 2)
+
+coverage
+  harbour.example (undated): 4 Members of Parliament — the scope has 3: at least 1 not found
+
+found against each channel's names (D59)
+  members-api: 2 name(s) — 1 matched, 1 open (1 of 2 in scope held: 50%)
+
+channels
+  divisions  [importer, evidence, every 7d]  never checked  DUE
+      kg import parliament-votes for divisions since the last sweep
+  hansard  [importer, evidence, every 14d]  never checked  DUE
+      kg import hansard for each member's spoken contributions since the last sweep
+  members-api  [importer, evidence, every 30d]  last 2026-09-22, 0d ago by analyst/mcp
+      kg import parliament-member for each member of Harbour Party: party, constituency, posts
+  register-of-interests  [importer, evidence, every 14d]  never checked  DUE
+      kg import parliament-interests for each member — published fortnightly
+  whip-and-by-elections  [press, discovery, every 7d]  never checked  DUE
+      news of by-elections, defections, suspensions and whip changes affecting Harbour Party
+
+open candidates
+  <cd_id>  Dev Fenn  via members-api
+
+gaps: expect.required 3  (`analects gaps --scope harbour-mps`)
+
+members needing attention: Ada Quill (2), Ben Rook (2), Cara Moss (2)
+
+next: 4 channel(s) due (divisions, hansard, register-of-interests, whip-and-by-elections), 1 open candidate(s)
+
+sweep brief harbour-mps / register-of-interests:
+Sweep one channel of the scope harbour-mps: register-of-interests [importer, evidence]
+
+WHO BELONGS: sitting MPs who currently take the Harbour Party whip
+
+THE CHANNEL: kg import parliament-interests for each member — published fortnightly
+  never checked: cover its whole history
+
+HOW:
+  https://interests-api.parliament.uk/api/v1/Interests?MemberId=<id> carries
+  declared interests with dates and values. It is republished fortnightly, so a
+  sweep on a shorter cadence finds nothing new.
+
+WHAT GOES WRONG:
+  - A donation's declaration date is not the date it was received; both matter and the API gives both.
+  - Donor companies are named with a company number: resolve them against Companies House rather than by name.
+
+WHAT COUNTS AS EVIDENCE HERE: `official_record`.
+
+MEMBERS (3) — a candidate that is one of these is not new; say which in `member`:
+  Ada Quill
+  Ben Rook
+  Cara Moss
+
+OPEN, still unplaced — a document that settles one is worth more than a new name:
+  Dev Fenn  (members-api)
+
+HOW MANY THERE SHOULD BE: harbour.example says 4 Members of Parliament; the scope has 3
+
+THE RULES:
+  - A channel with role `discovery` points at candidates; it is never evidence. Find the primary document (the company, the regulator, the register, local reporting) before anything is written.
+  - Every value needs a source URL, a locator and the exact words, checked against the whole text you read (`analects check`).
+  - Resolve every candidate: matched, added, excluded under a named rule of this scope, or unsourced — never silently dropped.
+  - A statement of how many there are ("five campuses") is coverage: stage it with `analects coverage add`, citing the event.
+  - New entities go through the write policy. Report what is waiting; do not merge on the user's behalf unless they said so, and then say so in --why.
+
+DO NOT: write to the graph; run any analects command; quote a search-result snippet or a summary as if you had read the page
+
+RETURN exactly this JSON (drop keys you have nothing for):
+{
+ "researcher": "register-of-interests",
+ "checked": [
+  {
+   "channel": "<this channel>",
+   "note": "<what you covered, and what you could not read>"
+  }
+ ],
+ "candidates": [
+  {
+   "name": "<the site as the source names it>",
+   "channel": "<this channel>",
+   "url": "<where you saw it>",
+   "fields": {
+    "country": "<ISO code: US, GB>",
+    "region": "<state, province, or UK nation>",
+    "county": "<US county, where it applies>",
+    "planning_authority": "<UK council, where it applies>"
+   },
+   "note": "<one line: what the source says>",
+   "member": "<the member it already is, or null>",
+   "same_as": "<a candidate already recorded for the same thing, or null>",
+   "added_as": "<the entity_text you gave it in documents, when it is a new site, or null>"
+  }
+ ],
+ "documents": [
+  {
+   "url": "<the primary document>",
+   "source_type": "<one of: aggregator | llm_inference | management_statement | official_record | press_release | primary_filing | reporting | satellite_or_sensor>",
+   "published_at": "<YYYY-MM-DD>",
+   "text_file": "<file you saved the whole page text to>",
+   "mentions": [
+    {
+     "entity_text": "<the member or new site>",
+     "type": "<entity type>",
+     "property": "<a property; for a relation leave this out and give edge instead>",
+     "edge": "<for a relation only: developer | operator | owner | \u2026; leave this out for a property>",
+     "value": "<the value as the source states it, its bound or range kept ('up to 225', '20-100', 'about 200'); or the other entity for an edge>",
+     "note": "<prose for the reviewer: what the value does not say (IT load or grid?). It is not stored with the claim, so never put a figure here>",
+     "locator": "<where in the document>",
+     "quote": "<the exact words, copied from the text>"
+    }
+   ]
+  }
+ ],
+ "leads": [
+  {
+   "text": "<something seen and not followed>",
+   "url": "<where>"
+  }
+ ],
+ "lessons": [
+  {
+   "channel": "<this channel>",
+   "kind": "<playbook | trap>",
+   "text": "<what you learnt about working it>"
+  }
+ ],
+ "run": {
+  "usage": [
+   {
+    "provider": "<anthropic | google | openai | mistral | \u2026>",
+    "model": "<the model, as the tool names it>",
+    "known": "<measured | reported | estimated | unknown>",
+    "basis": "<how you know: API usage fields, a CLI's session log, a console, or 'the app shows none'>",
+    "requests": "<model calls, or null>",
+    "tokens": {
+     "input": "<fresh input>",
+     "cached_input": "<input read from a cache>",
+     "cache_write": "<input written to a cache>",
+     "output": "<output, reasoning included>",
+     "reasoning": "<of which reasoning>"
+    },
+    "tools": {
+     "web_searches": "<searches>",
+     "page_fetches": "<pages read>"
+    },
+    "active_seconds": "<time the run spent working, or null>"
+   }
+  ]
+ }
+}

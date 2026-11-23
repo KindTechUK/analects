@@ -1,0 +1,41 @@
+{
+  "comment": "Slice 11: what was said, and the join it completes. A Hansard topic search for \"data centres\" returns members, and those members already have seats, offices, votes and declared interests in this graph from the Parliament importers — so the two packs meet on a person. The one that matters here is Michael Shanks, Minister of State for Energy Security and Net Zero, answering on data centres and the grid in a debate about NESO: the same NESO whose connection queue slice 9 imported. Captured 2026-09-22.",
+  "today": "2026-09-22",
+  "write_policy": "auto",
+  "ops": [
+    {"tool": "write", "op": "import", "name": "hansard",
+     "path": "sources/hansard/data-centres-spoken.json", "published_at": "2026-09-22",
+     "comment": "nineteen contributions from seventeen members across nine debates. The API repeats a result across pages, so the twentieth is a duplicate of one already filed and is dropped on its contribution id"},
+    {"tool": "write", "op": "import", "name": "hansard",
+     "path": "sources/hansard/4030-spoken.json", "published_at": "2026-09-22",
+     "comment": "and the other search mode, by member. Every one of Karl Turner's six contributions is skipped: Hansard attributes them to him `(in the Chair)`, and \"Order.\" is not a view about farming (D38)"},
+    {"tool": "write", "op": "import", "name": "parliament-member",
+     "path": "sources/members-api/4998.json", "published_at": "2026-09-22",
+     "comment": "the same person from the Members API — the importer updates the member Hansard created rather than making a second one, because the member id matched"},
+    {"tool": "write", "op": "import", "name": "parliament-interests",
+     "path": "sources/interests-api/4998-interests.json", "published_at": "2026-09-22"},
+    {"tool": "write", "op": "import", "name": "neso-tec",
+     "path": "sources/neso/tec-apatura.json", "published_at": "2026-09-22",
+     "comment": "and the connection queue the minister is answering about"}
+  ],
+  "read": [
+    {"op": "get", "entity": "Michael Shanks",
+     "comment": "one person, four sources: the member id agreed by three of them. His office comes from the biography, his interests from the register, and what he said from Hansard — and the statement is cut to a label here, because a fifteen-hundred-character answer printed in full buries every other line (D38b)"},
+    {"op": "query", "type": "statement",
+     "where": ["topic ~ National Energy System Operator"],
+     "comment": "the debate itself: a minister answering, and two members asking — one about blackout risk and water for cooling"},
+    {"op": "query", "type": "person", "where": []},
+    {"op": "dupes", "type": "person",
+     "comment": "seventeen members arriving from Hansard with nothing but a name and an id, beside one imported in full: nothing proposed"}
+  ],
+  "then": [
+    {"tool": "write", "op": "import", "name": "hansard",
+     "path": "sources/hansard/data-centres-spoken.json", "published_at": "2026-09-22",
+     "comment": "again: the contribution id is an external id, so nothing is filed twice"}
+  ],
+  "read_after": [
+    {"op": "history", "entity": "Michael Shanks", "property": "party"},
+    {"op": "brief", "entity": "Michael Shanks",
+     "comment": "and the brief stays a brief: `made 1 event(s)` rather than the speech"}
+  ]
+}

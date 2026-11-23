@@ -1,0 +1,84 @@
+import parliament-member: created 14  updated 9
+merged: 30 claims, 4 entities, 3 events
+dismissed expect.required_when (constituency): “elected at a by-election; the seat is not in our sources yet”
+
+gaps rules:
+person
+  [2] expect.required            name
+  [2] expect.required            house
+  [2] expect.required_when       constituency while sitting where house=commons
+      every sitting Commons member holds a seat
+  [2] expect.required_when       party while sitting
+  [2] expect.required_when       seat_code while sitting where house=scottish_parliament
+      every sitting MSP holds a constituency or a regional seat
+  [2] expect.required_when       ward while sitting where house=council
+      every councillor is elected for a ward
+  [1] expect.required_when       surname where house in [commons, lords, scottish_parliament]
+      a parliament's own record gives a member's surname; a council's does not (D66)
+  [1] expect.status_freshness    candidate 90d, sitting 365d, former 3650d
+  [1] expect.status_dated        the date each stage happened, while sitting, former
+      when a member took or left their seat, not when a source mentioned it (D49d)
+  [2] stale.status_dwell         status, candidate, 365
+  [2] stale.max_age              party 365d, constituency 365d, electoral_region 365d, status 365d, whip_status 180d
+
+gaps --include-dismissed:
+gaps in harbour (4 entities)
+
+by rule (most serious first):
+  [2] stale.max_age                 2   party, constituency
+  [2] expect.required_when          1   constituency
+  [1] expect.status_dated           4   status 4
+  [1] expect.status_freshness       1   status
+
+worklist (most in need first):
+   1. Cara Moss  (<en_id>)  score 6: expect.status_dated, expect.status_freshness, stale.max_age
+   2. Ben Rook  (<en_id>)  score 3: expect.required_when (dismissed), expect.status_dated
+   3. Ada Quill  (<en_id>)  score 1: expect.status_dated
+   4. Dev Fenn  (<en_id>)  score 1: expect.status_dated
+
+1 finding(s) shown although dismissed:
+  Ben Rook — expect.required_when (constituency): dismissed by analyst/mcp on 2026-09-25, “elected at a by-election; the seat is not in our sources yet”
+
+gaps --detail:
+gaps in harbour (4 entities)
+
+by rule (most serious first):
+  [2] stale.max_age                 2   party, constituency
+  [1] expect.status_dated           4   status 4
+  [1] expect.status_freshness       1   status
+
+stale.max_age:
+  <en_id>  Cara Moss: party: the best source for Harbour Party is 846 days old (wants one under 365) — look for a newer one
+  <en_id>  Cara Moss: constituency: the best source for Eastmere is 846 days old (wants one under 365) — look for a newer one
+
+expect.status_dated:
+  <en_id>  Ada Quill: status: sitting since an unknown date — find when it happened
+  <en_id>  Ben Rook: status: sitting since an unknown date — find when it happened
+  <en_id>  Cara Moss: status: sitting since an unknown date — find when it happened
+  <en_id>  Dev Fenn: status: former since an unknown date — find when it happened
+
+expect.status_freshness:
+  <en_id>  Cara Moss: status: the best source for sitting is 846 days old (wants one under 365 while sitting) — look for a newer one
+
+1 finding(s) dismissed and not shown (`--include-dismissed`)
+
+gaps coverage --by party:
+coverage of harbour by party (person)
+party            n        status         house  constituency
+Harbour Party    4           4/4           4/4           2/4
+all              4           4/4           4/4           2/4
+
+gaps --rule expect:
+gaps in every person (5 entities)  filtered: --rule expect
+
+by rule (most serious first):
+  [1] expect.status_dated           4   status 4
+  [1] expect.status_freshness       1   status
+
+worklist (most in need first):
+   1. Cara Moss  (<en_id>)  score 2: expect.status_dated, expect.status_freshness
+   2. Ada Quill  (<en_id>)  score 1: expect.status_dated
+   3. Ben Rook  (<en_id>)  score 1: expect.status_dated
+   4. Dev Fenn  (<en_id>)  score 1: expect.status_dated
+
+1 finding(s) dismissed and not shown (`--include-dismissed`)

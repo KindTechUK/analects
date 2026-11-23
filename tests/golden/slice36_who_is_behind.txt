@@ -1,0 +1,36 @@
+merged: 12 claims, 4 entities, 1 events
+import companies-house-api: updated 12  created 4
+  behind INVENTED FIRTH DC PROJECT 1 LTD: INVENTED FIRTH DC LTD → INVENTED FIRTH HOLDINGS LTD → FIRTH CAPITAL S.A R.L. (registered at Registre de Commerce et des Sociétés, Luxembourg as B999999)
+  sibling: INVENTED FIRTH DC PROJECT 2 LTD, controlled by INVENTED FIRTH DC LTD (kept as a lead: no site known)
+  no register match: Invented Glen Energy Ltd (no exact match; kept as a lead)
+
+Invented Firth data centre  →  INVENTED FIRTH HOLDINGS LTD
+
+  4 hops
+    Invented Firth data centre  [data_center]
+      ──▶ has_permit   (0.85, 1 source) ← weakest link
+    <en_id>  [permit]
+      ──▶ applicant   (0.85, 1 source)
+    Invented Firth DC Project 1 Ltd.  [organisation]
+      ──▶ controlled_by  appoints_directors=yes, shares=75-100, votes=75-100   (0.85, 1 source)
+    INVENTED FIRTH DC LTD  [organisation]
+      ──▶ controlled_by  shares=50-75, votes=50-75   (0.85, 1 source)
+    INVENTED FIRTH HOLDINGS LTD  [organisation]
+    the chain holds only as well as `has_permit` does: 0.85 from 1 source
+
+INVENTED FIRTH DC LTD  [organisation]  <en_id>
+  name                    INVENTED FIRTH DC LTD  (0.85, 1 source)
+  type                    company  (0.85, 1 source)
+  country                 GB  (0.85, 1 source)
+  registered_office       1 Invented Street, Firthmouth, ZZ1 1ZZ, Scotland  (0.85, 1 source)
+  company_status          active  (0.85, 1 source)
+  incorporated_at         2024-02-01  (0.85, 1 source)
+  jurisdiction            scotland  (0.85, 1 source)
+  sic_codes               63110
+  individual_controllers  1  (0.85, 1 source)
+  individual_control      has the right to appoint and remove directors
+  active_directors        1  (0.85, 1 source)
+  companies_house_id      SC700000  (0.85, 1 source)
+  relations:
+    controlled_by  INVENTED FIRTH HOLDINGS LTD (shares=50-75, votes=50-75)
+    controls       Invented Firth DC Project 1 Ltd. (appoints_directors=yes, shares=75-100, votes=75-100), INVENTED FIRTH DC PROJECT 2 LTD (appoints_directors=yes, shares=75-100, votes=75-100)

@@ -1,0 +1,20 @@
+{
+ "from": 0,
+ "records": [
+  {
+   "uid": "P/26/0237/FUL",
+   "area_name": "Falkirk",
+   "location_y": 56.03204,
+   "location_x": -3.843846,
+   "url": "https://edevelopment.falkirk.gov.uk/online/applicationDetails.do?activeTab=summary&keyVal=TFY4B9HC05J00",
+   "link": "https://www.planit.org.uk/planapplic/Falkirk/P/26/0237/FUL/",
+   "other_fields": {
+    "agent_company": "Invented Planning Ltd (never read)",
+    "agent_name": "Mr Invented Agent (never read)",
+    "agent_address": "FAO Ms Invented Person, 1 Example Lane (never read)"
+   }
+  }
+ ],
+ "to": 0,
+ "total": 1
+}

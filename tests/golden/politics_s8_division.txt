@@ -1,0 +1,47 @@
+import parliament-votes: created 84
+
+Motion to sit in private  [vote]  <en_id>
+  title        Motion to sit in private  (0.85, 1 source)
+  date         2026-09-04  (0.85, 1 source)
+  house        commons  (0.85, 1 source)
+  result       rejected  (0.85, 1 source)  [derived]
+  ayes         1  (0.85, 1 source)
+  noes         79  (0.85, 1 source)
+  division_id  2417  (0.85, 1 source)
+  relations:
+    ← person.cast  Ruth Jones (decision=aye) — 2026-09-04, Desmond Swayne (decision=no) — 2026-09-04, Stephen Timms (decision=no) — 2026-09-04 (+80 earlier)
+
+Ruth Jones  [person]  <en_id>
+  name                  Ruth Jones  (0.85, 1 source)
+  aliases               Jones, Ruth
+  given_name            Ruth  (0.85, 1 source)
+  surname               Jones  (0.85, 1 source)
+  house                 commons
+  party                 Labour  (0.85, 1 source)
+  constituency          Newport West and Islwyn  (0.85, 1 source)
+  parliament_member_id  4716  (0.85, 1 source)
+  relations:
+    cast  Motion to sit in private (decision=aye) — 2026-09-04
+
+Katrina Murray  [person]  <en_id>
+  name                  Katrina Murray  (0.85, 1 source)
+  aliases               Murray, Katrina
+  given_name            Katrina  (0.85, 1 source)
+  surname               Murray  (0.85, 1 source)
+  house                 commons
+  party                 Labour  (0.85, 1 source)
+  constituency          Cumbernauld and Kirkintilloch  (0.85, 1 source)
+  parliament_member_id  5309  (0.85, 1 source)
+  relations:
+    cast  Motion to sit in private (decision=teller) — 2026-09-04
+
+dupes --type person:
+no likely duplicates.
+
+--- later that week ---
+import parliament-votes: unchanged 84
+
+history result:
+2026-09-21  rejected  [derived]
+    commonsvotes-api.parliament.uk (official_record, w=0.85) division 2417: “"DivisionId": 2417, "Date": "2026-09-04T09:34:00", "Publica…”
+    method: division_result_from_counts

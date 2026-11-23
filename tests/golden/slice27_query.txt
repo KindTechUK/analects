@@ -1,0 +1,100 @@
+merged: 34 claims, 8 entities, 3 events
+saved query ohio_pipeline
+
+sql --schema:
+v_data_center  [view] — one row per data_center we hold: current values only, a column per property and outgoing edge, and the claims behind the row
+    id, name, aliases, country, region, locality, address, county, planning_authority, coordinates, grid_reference, council_ward, holyrood_constituency, holyrood_region, westminster_constituency, acreage, status, it_power_mw, grid_capacity_mw, compute_h100e, capex, cooling_type, first_delivery, buildings, workforce_construction, floorspace_m2, height_m, backup_generators, backup_fuel, water_use, heat_reuse, grid_connection, jobs_operational, construction_job_years, epoch_id, fractracker_id, osm_way_id, permit_docket_url, queue_id, operator, owner, tenant, developer, served_by, has_permit, has_interconnection, supplied_by, financed_by, claim_ids
+current_values  [table] — what we believe now: one row per value, relation (kind=relation) and incoming relation (relation_in: property is the edge's name, object_type the other end's type); standing=current is the believed value, the rest are updates waiting, disputes, forecasts and rumours; claim_ids names the claims behind each row
+    entity_id, type, name, property, kind, standing, value, value_num, unit, currency, object_id, object_name, object_type, valid_from, since, score, sources, unverified, contested, claim_ids, built_at, label
+
+sql: SELECT name, region, status, it_power_mw, operator, claim_ids FROM v_data_center ORDER BY region, name
+name            region  status        it_power_mw  operator         claim_ids
+--------------  ------  ------------  -----------  ---------------  ----------------------------------------------------------------
+Cedar Campus    OH      announced                                   ["<cl_id>","<cl_id>…
+Dunmore Campus  OH      construction  90           Ridge Compute    ["<cl_id>","<cl_id>…
+Alder Campus    TX      construction  300          Kilbrae Compute  ["<cl_id>","<cl_id>…
+Birch Campus    TX      operational   120          Kilbrae Compute  ["<cl_id>","<cl_id>…
+(4 rows)
+
+sql: SELECT name, property, standing, value, sources FROM current_values WHERE property = 'it_power_mw' ORDER BY name, standing
+name            property     standing           value   sources
+--------------  -----------  -----------------  ------  -------
+Alder Campus    it_power_mw  current            300 MW  1
+Birch Campus    it_power_mw  current            120 MW  1
+Birch Campus    it_power_mw  unverified_update  200 MW  1
+Dunmore Campus  it_power_mw  current            90 MW   1
+(4 rows)
+
+query --type data_center --where "region=TX" --columns status,it_power_mw,operator --sort it_power_mw --desc:
+name          status        it_power_mw  operator         claims
+------------  ------------  -----------  ---------------  ------
+Alder Campus  construction  300          Kilbrae Compute  3
+Birch Campus  operational   120          Kilbrae Compute  3
+(2 rows)
+
+query list:
+committee_decisions  [pack]  applications decided by a committee or Ministers, with the vote where one is held
+decisions_due  [pack]  applications awaiting a decision, with their committee date and statutory deadline
+division_votes  [pack]  every member's recorded vote in each division held, with what was voted on
+members_by_party  [pack]  sitting members per party
+open_for_comment  [pack]  planning applications still open for representations, soonest deadline first
+power_by_region  [pack]  sites and IT power by country, region and status
+recent_decisions  [pack]  decided applications and appeals, newest first
+representatives  [pack]  who represents each site — its ward's councillors, its constituency MSP, its region's MSPs and its MP, joined by GSS code, one row per seat held
+seatless_commons  [pack]  sitting Commons members with no constituency recorded
+sites_of  [pack]  one organisation's sites, by any role it holds  (:org='')
+unnamed_operator_sites  [pack]  sites nobody is named as building, owning or running
+unverified_updates  [pack]  newer values waiting for a second source, with the claims behind them
+ohio_pipeline  [local]  Ohio sites not yet operating
+
+query run power_by_region:
+country  region  status        sites  it_power_mw
+-------  ------  ------------  -----  -----------
+US       OH      announced     1
+US       OH      construction  1      90
+US       TX      construction  1      300
+US       TX      operational   1      120
+(4 rows)
+
+query run unnamed_operator_sites:
+id                             name          country  region  status
+-----------------------------  ------------  -------  ------  ---------
+<en_id>  Cedar Campus  US       OH      announced
+(1 row)
+
+query run unverified_updates:
+name          property     value   since       claim_ids
+------------  -----------  ------  ----------  ---------------------------------
+Birch Campus  it_power_mw  200 MW  2026-09-20  ["<cl_id>"]
+(1 row)
+
+query run sites_of --param org=Kilbrae:
+name          region  status        it_power_mw  operator         developer   owner
+------------  ------  ------------  -----------  ---------------  ----------  -----
+Alder Campus  TX      construction  300          Kilbrae Compute  Loma Power
+Birch Campus  TX      operational   120          Kilbrae Compute
+(2 rows)
+
+query run ohio_pipeline:
+name            status        it_power_mw  operator
+--------------  ------------  -----------  -------------
+Cedar Campus    announced
+Dunmore Campus  construction  90           Ridge Compute
+(2 rows)
+
+sql: DELETE FROM claims
+refused: read-only: `analects sql` answers questions; it never writes, attaches or sets anything
+
+related to Kilbrae Compute — computed from current relations, not evidence
+   1. Alder Campus  [data_center]  1.00  (3 links)
+      Kilbrae Compute ←data_center.operator— Alder Campus
+   2. Birch Campus  [data_center]  0.93  (2 links)
+      Kilbrae Compute ←data_center.operator— Birch Campus
+   3. Pecos Electric  [utility]  0.74  (2 links)
+      Kilbrae Compute ←data_center.operator— Alder Campus —served_by→ Pecos Electric
+   4. Loma Power  [organisation]  0.49
+      Kilbrae Compute ←data_center.operator— Alder Campus —developer→ Loma Power
+
+related to Kilbrae Compute (type: organisation) — computed from current relations, not evidence
+   1. Loma Power  [organisation]  1.00
+      Kilbrae Compute ←data_center.operator— Alder Campus —developer→ Loma Power

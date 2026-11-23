@@ -1,0 +1,205 @@
+{
+ "comment": "Slice 33 on the politician pack: reading a PDF, and asking a server once (D58). A research run cites a returning officer's declaration (an INVENTED PDF, built for the test): it is fetched while recording, read for its text layer, and Cara Moss's constituency is quoted from it. A scanned PDF carries no text and is refused with that reason, not stored empty. Two pages on one server: the first is refused, and the second is not asked for at all, because a server that refused is left alone. Invented people and pages only (D29b).",
+ "today": "2026-07-10",
+ "write_policy": "auto",
+ "fetch": "record",
+ "documents": {
+  "party": "The Harbour Party has three Members of Parliament: Ada Quill, MP for Quayside; Ben Rook; and Cara Moss."
+ },
+ "pages": {
+  "https://fenmouth.example/declaration.pdf": "sources/politics-s33/declaration.pdf",
+  "https://fenmouth.example/scanned-nominations.pdf": "sources/politics-s33/scan.pdf"
+ },
+ "ops": [
+  {
+   "tool": "write",
+   "op": "event",
+   "as": "e",
+   "source": "https://harbour.example/our-mps",
+   "type": "management_statement",
+   "locator": "para. 1",
+   "document": "party",
+   "quote": "The Harbour Party has three Members of Parliament: Ada Quill, MP for Quayside; Ben Rook; and Cara Moss.",
+   "published_at": "2026-03-02"
+  },
+  {
+   "tool": "write",
+   "op": "entity",
+   "as": "party",
+   "type": "organisation",
+   "from": "$e",
+   "fields": {
+    "name": "Harbour Party",
+    "type": "political_party"
+   },
+   "rejected_candidates": "none"
+  },
+  {
+   "tool": "write",
+   "op": "entity",
+   "as": "ada",
+   "type": "person",
+   "from": "$e",
+   "fields": {
+    "name": "Ada Quill",
+    "given_name": "Ada",
+    "surname": "Quill",
+    "parliament_member_id": "990001",
+    "constituency": "Quayside",
+    "status": "sitting"
+   },
+   "edges": {
+    "member_of": "$party"
+   },
+   "rejected_candidates": "none"
+  },
+  {
+   "tool": "write",
+   "op": "entity",
+   "as": "ben",
+   "type": "person",
+   "from": "$e",
+   "fields": {
+    "name": "Ben Rook",
+    "given_name": "Ben",
+    "surname": "Rook",
+    "parliament_member_id": "990002",
+    "status": "sitting"
+   },
+   "edges": {
+    "member_of": "$party"
+   },
+   "rejected_candidates": "none"
+  },
+  {
+   "tool": "write",
+   "op": "entity",
+   "as": "cara",
+   "type": "person",
+   "from": "$e",
+   "fields": {
+    "name": "Cara Moss",
+    "given_name": "Cara",
+    "surname": "Moss",
+    "parliament_member_id": "990003",
+    "status": "sitting"
+   },
+   "edges": {
+    "member_of": "$party"
+   },
+   "rejected_candidates": "none"
+  },
+  {
+   "tool": "review",
+   "op": "merge",
+   "all": true,
+   "confirm": [
+    "entity"
+   ],
+   "by": "user",
+   "why": "invented fixture people"
+  },
+  {
+   "tool": "write",
+   "op": "scope_add",
+   "name": "harbour-mps",
+   "type": "person",
+   "anchor": "$party",
+   "anchor_edges": [
+    "member_of"
+   ],
+   "criteria": "sitting MPs who currently take the Harbour Party whip"
+  },
+  {
+   "tool": "write",
+   "op": "channels_from_pack",
+   "scope": "harbour-mps"
+  },
+  {
+   "tool": "write",
+   "op": "sweep_record",
+   "scope": "harbour-mps",
+   "comment": "no text given: the recorder fetches each page it cites (D55)",
+   "results": {
+    "documents": [
+     {
+      "url": "https://fenmouth.example/declaration.pdf",
+      "source_type": "official_record",
+      "published_at": "2026-07-04",
+      "mentions": [
+       {
+        "entity_text": "Cara Moss",
+        "type": "person",
+        "property": "constituency",
+        "value": "Fenmouth",
+        "quote": "was duly elected as Member of Parliament for Fenmouth",
+        "locator": "declaration",
+        "valid_from": "2026-07-04"
+       }
+      ]
+     },
+     {
+      "url": "https://fenmouth.example/scanned-nominations.pdf",
+      "source_type": "official_record",
+      "mentions": [
+       {
+        "entity_text": "Ben Rook",
+        "type": "person",
+        "property": "constituency",
+        "value": "Fenmouth North",
+        "quote": "Ben Rook, Fenmouth North",
+        "locator": "p1"
+       }
+      ]
+     },
+     {
+      "url": "https://harbour-press.example/a",
+      "source_type": "reporting",
+      "mentions": [
+       {
+        "entity_text": "Ada Quill",
+        "type": "person",
+        "property": "constituency",
+        "value": "Quayside",
+        "quote": "Ada Quill, who sits for Quayside",
+        "locator": "p1"
+       }
+      ]
+     },
+     {
+      "url": "https://harbour-press.example/b",
+      "source_type": "reporting",
+      "mentions": [
+       {
+        "entity_text": "Ben Rook",
+        "type": "person",
+        "property": "constituency",
+        "value": "Fenmouth North",
+        "quote": "Ben Rook of Fenmouth North",
+        "locator": "p1"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "tool": "review",
+   "op": "merge",
+   "all": true,
+   "by": "user",
+   "why": "the declaration, read"
+  }
+ ],
+ "read": [
+  {
+   "op": "get",
+   "entity": "Cara Moss"
+  },
+  {
+   "op": "sweep_brief",
+   "set": "harbour-mps",
+   "comment": "what could not be read is a search that came up empty, with why"
+  }
+ ]
+}

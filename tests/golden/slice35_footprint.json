@@ -1,0 +1,229 @@
+{
+ "comment": "Slice 35: what it cost to make this (D60). An INVENTED Scottish site, then three research runs on it, each disclosing what it used in the one shape whatever ran it: a CLI agent that read its own log (claude-opus-5-5, which EcoLogits 0.11.1 has no size for, so it stands in claude-opus-4-8 and says why), a Gemini agent that read its telemetry, and a chat app that shows no counts and says so (known: unknown). A disclosure with counts but 'unknown' is refused, and so is one carrying anything but counts. A session that ran the others and mostly built the tool is disclosed too, as tooling, and shown apart. The footprint counts runs first, shows EcoLogits' floor on output and kg's own term on input apart, never gives the unknown run numbers, and shows what a British grid would make of the same runs.",
+ "today": "2026-09-29",
+ "write_policy": "auto",
+ "fetch": "off",
+ "documents": {
+  "firth": "The Invented Firth Data Centre is proposed at Invented Road, Firthmouth, and would run 24 hours a day."
+ },
+ "ops": [
+  {
+   "tool": "write",
+   "op": "event",
+   "as": "e",
+   "source": "https://firth-dc.example/about",
+   "type": "management_statement",
+   "locator": "para. 1",
+   "document": "firth",
+   "quote": "The Invented Firth Data Centre is proposed at Invented Road, Firthmouth",
+   "published_at": "2026-09-01"
+  },
+  {
+   "tool": "write",
+   "op": "entity",
+   "type": "data_center",
+   "from": "$e",
+   "fields": {
+    "name": "Invented Firth Data Centre",
+    "country": "GB",
+    "region": "Scotland",
+    "status": "announced"
+   },
+   "rejected_candidates": "none"
+  },
+  {
+   "tool": "review",
+   "op": "merge",
+   "all": true,
+   "confirm": [
+    "entity"
+   ],
+   "by": "user",
+   "why": "the invented site"
+  },
+  {
+   "tool": "write",
+   "op": "scope_add",
+   "name": "invented-firth",
+   "type": "data_center",
+   "where": [
+    "country=GB",
+    "region=Scotland"
+   ],
+   "criteria": "invented Scottish data centres, for the footprint golden"
+  },
+  {
+   "tool": "write",
+   "op": "sweep_record",
+   "scope": "invented-firth",
+   "comment": "a CLI agent's run: exact input and cache counts from its log, output partly estimated",
+   "results": {
+    "researcher": "cli-run",
+    "new_channels": [
+     {
+      "name": "operators",
+      "kind": "register",
+      "how": "the operators' own site pages"
+     }
+    ],
+    "checked": [
+     {
+      "channel": "operators",
+      "note": "the operator's site; nothing new"
+     }
+    ],
+    "run": {
+     "usage": [
+      {
+       "provider": "anthropic",
+       "model": "claude-opus-5-5",
+       "known": "estimated",
+       "basis": "Claude Code session log: usage fields per response",
+       "requests": 40,
+       "tokens": {
+        "input": 80,
+        "cached_input": 4000000,
+        "cache_write": 150000,
+        "output": 12000
+       },
+       "tools": {
+        "web_searches": 30,
+        "page_fetches": 40
+       },
+       "active_seconds": 600,
+       "note": "output estimated from the text written for 38 of 40 responses"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "tool": "write",
+   "op": "sweep_record",
+   "scope": "invented-firth",
+   "comment": "a Gemini agent's run, from its telemetry: Gemini counts cached input inside its prompt count",
+   "results": {
+    "researcher": "gemini-run",
+    "new_channels": [
+     {
+      "name": "scottish-press",
+      "kind": "press",
+      "how": "Scottish papers, searched by town"
+     }
+    ],
+    "checked": [
+     {
+      "channel": "scottish-press",
+      "note": "local papers for Firthmouth"
+     }
+    ],
+    "run": {
+     "usage": [
+      {
+       "provider": "google",
+       "model": "gemini-2.5-pro",
+       "known": "measured",
+       "basis": "Gemini CLI telemetry: api_response token counts",
+       "requests": 25,
+       "tokens": {
+        "input": 60000,
+        "cached_input": 900000,
+        "output": 9000,
+        "reasoning": 4000
+       },
+       "active_seconds": 420
+      }
+     ]
+    }
+   }
+  },
+  {
+   "tool": "write",
+   "op": "usage_add",
+   "scope": "invented-firth",
+   "label": "a chat app run over the scope",
+   "comment": "a chat app shows no token counts: the model, what it could count, and 'not known'",
+   "usage": [
+    {
+     "model": "claude-example-app",
+     "provider": "anthropic",
+     "known": "unknown",
+     "basis": "the app shows none",
+     "tools": {
+      "web_searches": 14,
+      "page_fetches": 9
+     }
+    }
+   ]
+  },
+  {
+   "tool": "write",
+   "op": "usage_add",
+   "scope": "invented-firth",
+   "label": "the session that ran these and built the tool",
+   "comment": "it recorded the runs and wrote the software between them: the two cannot be split, so it is tooling",
+   "usage": [
+    {
+     "provider": "anthropic",
+     "model": "claude-opus-4-8",
+     "known": "measured",
+     "part": "tooling",
+     "basis": "Claude Code session log: usage fields per response",
+     "requests": 300,
+     "tokens": {
+      "input": 900,
+      "cached_input": 60000000,
+      "cache_write": 900000,
+      "output": 150000
+     }
+    }
+   ]
+  },
+  {
+   "tool": "write",
+   "op": "usage_add",
+   "scope": "invented-firth",
+   "label": "a guess",
+   "usage": [
+    {
+     "model": "claude-example-app",
+     "known": "unknown",
+     "tokens": {
+      "output": 5000
+     }
+    }
+   ],
+   "expect_error": "say how they are known"
+  },
+  {
+   "tool": "write",
+   "op": "usage_add",
+   "scope": "invented-firth",
+   "label": "a transcript",
+   "usage": [
+    {
+     "model": "claude-example-app",
+     "known": "unknown",
+     "transcript": "the whole conversation"
+    }
+   ],
+   "expect_error": "counts only"
+  }
+ ],
+ "read": [
+  {
+   "op": "footprint",
+   "set": "invented-firth"
+  },
+  {
+   "op": "footprint",
+   "set": "invented-firth",
+   "zone": "GBR",
+   "comment": "the same runs on Britain's grid"
+  },
+  {
+   "op": "sweep_plan",
+   "set": "invented-firth"
+  }
+ ]
+}

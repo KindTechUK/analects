@@ -1,0 +1,189 @@
+{
+ "count": 3,
+ "next": null,
+ "previous": null,
+ "results": [
+  {
+   "url": "http://candidates.democracyclub.org.uk/api/next/ballots/local.firth.glenside.by.2025-06-12/",
+   "election": {
+    "election_id": "local.firth.glenside",
+    "name": "Firth local election: Glenside by-election",
+    "election_date": "2025-06-12",
+    "current": false
+   },
+   "post": {
+    "id": "gss:S13009992",
+    "label": "Glenside",
+    "slug": "glenside"
+   },
+   "winner_count": 1,
+   "ballot_paper_id": "local.firth.glenside.by.2025-06-12",
+   "cancelled": false,
+   "sopn": {
+    "uploaded_file": "https://decoy.example/sopn-with-home-addresses.pdf"
+   },
+   "candidates_locked": true,
+   "replaces": null,
+   "replaced_by": null,
+   "uncontested": false,
+   "results": null,
+   "voting_system": "STV",
+   "tags": {},
+   "by_election_reason": "RESIGNATION",
+   "candidacies": [
+    {
+     "elected": true,
+     "party_list_position": null,
+     "party": {
+      "url": "",
+      "ec_id": "PP0",
+      "name": "Invented Green Party"
+     },
+     "party_name": "Invented Green Party",
+     "party_description_text": "",
+     "deselected": false,
+     "deselected_source": "",
+     "sopn_last_name": "",
+     "sopn_first_names": "",
+     "created": "",
+     "modified": "",
+     "person": {
+      "id": 80006,
+      "url": "http://candidates.democracyclub.org.uk/api/next/people/80006/",
+      "name": "Kirsty Lamb"
+     },
+     "result": null
+    },
+    {
+     "elected": false,
+     "party_list_position": null,
+     "party": {
+      "url": "",
+      "ec_id": "PP0",
+      "name": "Invented Unionist Party"
+     },
+     "party_name": "Invented Unionist Party",
+     "party_description_text": "",
+     "deselected": false,
+     "deselected_source": "",
+     "sopn_last_name": "",
+     "sopn_first_names": "",
+     "created": "",
+     "modified": "",
+     "person": {
+      "id": 80010,
+      "url": "http://candidates.democracyclub.org.uk/api/next/people/80010/",
+      "name": "Decoy Runnerup"
+     },
+     "result": null
+    }
+   ]
+  },
+  {
+   "url": "http://candidates.democracyclub.org.uk/api/next/ballots/local.elsewhere.somewhere.by.2025-07-01/",
+   "election": {
+    "election_id": "local.elsewhere.somewhere",
+    "name": "Elsewhere local election: Somewhere by-election",
+    "election_date": "2025-07-01",
+    "current": false
+   },
+   "post": {
+    "id": "gss:S13009999",
+    "label": "Somewhere",
+    "slug": "somewhere"
+   },
+   "winner_count": 1,
+   "ballot_paper_id": "local.elsewhere.somewhere.by.2025-07-01",
+   "cancelled": false,
+   "sopn": {
+    "uploaded_file": "https://decoy.example/sopn-with-home-addresses.pdf"
+   },
+   "candidates_locked": true,
+   "replaces": null,
+   "replaced_by": null,
+   "uncontested": false,
+   "results": null,
+   "voting_system": "STV",
+   "tags": {},
+   "by_election_reason": "DEATH",
+   "candidacies": [
+    {
+     "elected": true,
+     "party_list_position": null,
+     "party": {
+      "url": "",
+      "ec_id": "PP0",
+      "name": "Invented Party"
+     },
+     "party_name": "Invented Party",
+     "party_description_text": "",
+     "deselected": false,
+     "deselected_source": "",
+     "sopn_last_name": "",
+     "sopn_first_names": "",
+     "created": "",
+     "modified": "",
+     "person": {
+      "id": 80011,
+      "url": "http://candidates.democracyclub.org.uk/api/next/people/80011/",
+      "name": "Decoy Elsewhere"
+     },
+     "result": null
+    }
+   ]
+  },
+  {
+   "url": "http://candidates.democracyclub.org.uk/api/next/ballots/local.firth.firthmouth-and-kinloch.by.2026-10-29/",
+   "election": {
+    "election_id": "local.firth.firthmouth-and-kinloch",
+    "name": "Firth local election: Firthmouth and Kinloch by-election",
+    "election_date": "2026-10-29",
+    "current": false
+   },
+   "post": {
+    "id": "gss:S13009991",
+    "label": "Firthmouth and Kinloch",
+    "slug": "firthmouth-and-kinloch"
+   },
+   "winner_count": 1,
+   "ballot_paper_id": "local.firth.firthmouth-and-kinloch.by.2026-10-29",
+   "cancelled": false,
+   "sopn": {
+    "uploaded_file": "https://decoy.example/sopn-with-home-addresses.pdf"
+   },
+   "candidates_locked": true,
+   "replaces": null,
+   "replaced_by": null,
+   "uncontested": false,
+   "results": null,
+   "voting_system": "STV",
+   "tags": {},
+   "by_election_reason": "DEATH",
+   "candidacies": [
+    {
+     "elected": false,
+     "party_list_position": null,
+     "party": {
+      "url": "",
+      "ec_id": "PP0",
+      "name": "Invented Party"
+     },
+     "party_name": "Invented Party",
+     "party_description_text": "",
+     "deselected": false,
+     "deselected_source": "",
+     "sopn_last_name": "",
+     "sopn_first_names": "",
+     "created": "",
+     "modified": "",
+     "person": {
+      "id": 80012,
+      "url": "http://candidates.democracyclub.org.uk/api/next/people/80012/",
+      "name": "Decoy Candidate"
+     },
+     "result": null
+    }
+   ]
+  }
+ ]
+}

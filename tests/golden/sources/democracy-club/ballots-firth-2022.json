@@ -1,0 +1,205 @@
+{
+ "count": 2,
+ "next": null,
+ "previous": null,
+ "results": [
+  {
+   "url": "http://candidates.democracyclub.org.uk/api/next/ballots/local.firth.firthmouth-and-kinloch.2022-05-05/",
+   "election": {
+    "election_id": "local.firth",
+    "name": "Firth local election",
+    "election_date": "2022-05-05",
+    "current": false
+   },
+   "post": {
+    "id": "gss:S13009991",
+    "label": "Firthmouth and Kinloch",
+    "slug": "firthmouth-and-kinloch"
+   },
+   "winner_count": 3,
+   "ballot_paper_id": "local.firth.firthmouth-and-kinloch.2022-05-05",
+   "cancelled": false,
+   "sopn": {
+    "uploaded_file": "https://decoy.example/sopn-with-home-addresses.pdf"
+   },
+   "candidates_locked": true,
+   "replaces": null,
+   "replaced_by": null,
+   "uncontested": false,
+   "results": null,
+   "voting_system": "STV",
+   "tags": {},
+   "by_election_reason": "",
+   "candidacies": [
+    {
+     "elected": true,
+     "party_list_position": null,
+     "party": {
+      "url": "",
+      "ec_id": "PP0",
+      "name": "Invented Green Party"
+     },
+     "party_name": "Invented Green Party",
+     "party_description_text": "",
+     "deselected": false,
+     "deselected_source": "",
+     "sopn_last_name": "",
+     "sopn_first_names": "",
+     "created": "",
+     "modified": "",
+     "person": {
+      "id": 80001,
+      "url": "http://candidates.democracyclub.org.uk/api/next/people/80001/",
+      "name": "Jean Sutherland"
+     },
+     "result": null
+    },
+    {
+     "elected": true,
+     "party_list_position": null,
+     "party": {
+      "url": "",
+      "ec_id": "PP0",
+      "name": "Invented National Party"
+     },
+     "party_name": "Invented National Party",
+     "party_description_text": "",
+     "deselected": false,
+     "deselected_source": "",
+     "sopn_last_name": "",
+     "sopn_first_names": "",
+     "created": "",
+     "modified": "",
+     "person": {
+      "id": 80002,
+      "url": "http://candidates.democracyclub.org.uk/api/next/people/80002/",
+      "name": "Callum Reid"
+     },
+     "result": null
+    },
+    {
+     "elected": true,
+     "party_list_position": null,
+     "party": {
+      "url": "",
+      "ec_id": "PP0",
+      "name": "Invented Unionist Party"
+     },
+     "party_name": "Invented Unionist Party",
+     "party_description_text": "",
+     "deselected": false,
+     "deselected_source": "",
+     "sopn_last_name": "",
+     "sopn_first_names": "",
+     "created": "",
+     "modified": "",
+     "person": {
+      "id": 80003,
+      "url": "http://candidates.democracyclub.org.uk/api/next/people/80003/",
+      "name": "Morag Reid"
+     },
+     "result": null
+    },
+    {
+     "elected": false,
+     "party_list_position": null,
+     "party": {
+      "url": "",
+      "ec_id": "PP0",
+      "name": "Invented Independent"
+     },
+     "party_name": "Invented Independent",
+     "party_description_text": "",
+     "deselected": false,
+     "deselected_source": "",
+     "sopn_last_name": "",
+     "sopn_first_names": "",
+     "created": "",
+     "modified": "",
+     "person": {
+      "id": 80009,
+      "url": "http://candidates.democracyclub.org.uk/api/next/people/80009/",
+      "name": "Decoy Loser"
+     },
+     "result": null
+    }
+   ]
+  },
+  {
+   "url": "http://candidates.democracyclub.org.uk/api/next/ballots/local.firth.glenside.2022-05-05/",
+   "election": {
+    "election_id": "local.firth",
+    "name": "Firth local election",
+    "election_date": "2022-05-05",
+    "current": false
+   },
+   "post": {
+    "id": "gss:S13009992",
+    "label": "Glenside",
+    "slug": "glenside"
+   },
+   "winner_count": 2,
+   "ballot_paper_id": "local.firth.glenside.2022-05-05",
+   "cancelled": false,
+   "sopn": {
+    "uploaded_file": "https://decoy.example/sopn-with-home-addresses.pdf"
+   },
+   "candidates_locked": true,
+   "replaces": null,
+   "replaced_by": null,
+   "uncontested": false,
+   "results": null,
+   "voting_system": "STV",
+   "tags": {},
+   "by_election_reason": "",
+   "candidacies": [
+    {
+     "elected": true,
+     "party_list_position": null,
+     "party": {
+      "url": "",
+      "ec_id": "PP0",
+      "name": "Invented National Party"
+     },
+     "party_name": "Invented National Party",
+     "party_description_text": "",
+     "deselected": false,
+     "deselected_source": "",
+     "sopn_last_name": "",
+     "sopn_first_names": "",
+     "created": "",
+     "modified": "",
+     "person": {
+      "id": 80004,
+      "url": "http://candidates.democracyclub.org.uk/api/next/people/80004/",
+      "name": "Hamish Doig"
+     },
+     "result": null
+    },
+    {
+     "elected": true,
+     "party_list_position": null,
+     "party": {
+      "url": "",
+      "ec_id": "PP0",
+      "name": "Invented Green Party"
+     },
+     "party_name": "Invented Green Party",
+     "party_description_text": "",
+     "deselected": false,
+     "deselected_source": "",
+     "sopn_last_name": "",
+     "sopn_first_names": "",
+     "created": "",
+     "modified": "",
+     "person": {
+      "id": 80005,
+      "url": "http://candidates.democracyclub.org.uk/api/next/people/80005/",
+      "name": "Fiona Brodie"
+     },
+     "result": null
+    }
+   ]
+  }
+ ]
+}

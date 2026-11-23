@@ -1,0 +1,78 @@
+{
+  "name": "slice4_resolver",
+  "description": "Slice 4 demo, data centers. find resolves a messy name through each layer; creating a known site is refused (hard rule 5); a duplicate planted by a careless rejection is caught by dupes, merged only when confirmed by id, and afterwards every read follows the merge; a pair genuinely different is recorded as not-same and never proposed again — since D53 by naming it in rejected_candidates at creation, so the later explicit not-same finds the decision already made.",
+  "today": "2026-09-18",
+  "documents": {
+    "filing": "Crusoe operates the Abilene campus in Texas, tracked by Epoch as ep_101. The campus is designed for 1.2 GW.",
+    "trade": "Stargate I, Crusoe's flagship Texas site, is designed for 1.2 GW.",
+    "qts": "QTS operates two Atlanta buildings, DC1 and ATL2, under separate permits."
+  },
+  "ops": [
+    {"tool": "write", "op": "event", "as": "e1", "source": "https://sec.gov/edgar/crusoe-s1",
+     "type": "primary_filing", "locator": "p.40", "quote": "Crusoe operates the Abilene campus in Texas, tracked by Epoch as ep_101",
+     "document": "filing", "published_at": "2026-09-01"},
+    {"tool": "write", "op": "entity", "as": "crusoe", "type": "organisation", "from": "$e1",
+     "rejected_candidates": "none", "fields": {"name": "Crusoe", "type": "company", "country": "US"}},
+    {"tool": "write", "op": "entity", "as": "abilene", "type": "data_center", "from": "$e1",
+     "rejected_candidates": "none", "fields": {"name": "Abilene", "country": "US", "region": "TX", "epoch_id": "ep_101"},
+     "edges": {"operator": "$crusoe"}},
+    {"tool": "write", "op": "event", "as": "e2", "source": "https://sec.gov/edgar/crusoe-s1",
+     "type": "primary_filing", "locator": "p.40 s2", "quote": "designed for 1.2 GW", "document": "filing",
+     "published_at": "2026-09-01"},
+    {"tool": "write", "op": "claim", "entity": "$abilene", "property": "it_power_mw", "value": "1.2 GW", "from": "$e2"},
+
+    {"comment": "hard rule 5: creating a site the resolver already knows is refused",
+     "tool": "write", "op": "entity", "type": "data_center", "from": "$e1", "rejected_candidates": "none",
+     "fields": {"name": "Crusoe Abilene Data Center", "country": "US", "region": "TX"},
+     "edges": {"operator": "$crusoe"}, "expect_error": "hard rule 5"},
+
+    {"comment": "a duplicate planted the realistic way: a candidate rejected carelessly",
+     "tool": "write", "op": "event", "as": "e3", "source": "https://datacentertrade.test/stargate-i",
+     "type": "reporting", "locator": "para 1", "quote": "Stargate I, Crusoe's flagship Texas site",
+     "document": "trade", "published_at": "2026-09-05"},
+    {"tool": "write", "op": "entity", "as": "stargate", "type": "data_center", "from": "$e3",
+     "rejected_candidates": "$abilene", "fields": {"name": "Stargate I", "country": "US", "region": "TX", "epoch_id": "ep_101"}},
+
+    {"comment": "a pair proposed by context (same operator and place) that is genuinely different",
+     "tool": "write", "op": "event", "as": "e4", "source": "https://qts.test/atlanta",
+     "type": "press_release", "locator": "para 1", "quote": "QTS operates two Atlanta buildings, DC1 and ATL2, under separate permits",
+     "document": "qts", "published_at": "2026-09-01"},
+    {"tool": "write", "op": "entity", "as": "qts", "type": "organisation", "from": "$e4",
+     "rejected_candidates": "none", "fields": {"name": "QTS", "type": "company", "country": "US"}},
+    {"tool": "write", "op": "entity", "as": "dc1", "type": "data_center", "from": "$e4", "rejected_candidates": "none",
+     "fields": {"name": "QTS Atlanta DC1", "country": "US", "region": "GA", "locality": "Atlanta"},
+     "edges": {"operator": "$qts"}},
+    {"tool": "write", "op": "entity", "as": "atl2", "type": "data_center", "from": "$e4", "rejected_candidates": "$dc1",
+     "fields": {"name": "QTS Atlanta ATL2", "country": "US", "region": "GA", "locality": "Atlanta"},
+     "edges": {"operator": "$qts"}},
+    {"tool": "review", "op": "merge", "all": true}
+  ],
+  "read": [
+    {"comment": "alias layer: the operator prefix and the filler words are taken out",
+     "tool": "read", "op": "find", "text": "Crusoe Abilene Data Center", "type": "data_center",
+     "fields": {"operator": "Crusoe", "region": "TX"}},
+    {"comment": "external-id layer: two entities hold one id — the duplicate shows at once",
+     "tool": "read", "op": "find", "text": "ep_101", "type": "data_center"},
+    {"comment": "vetoed: same name, different country",
+     "tool": "read", "op": "find", "text": "Abilene", "type": "data_center", "fields": {"country": "GB"}},
+    {"tool": "read", "op": "dupes", "type": "data_center"},
+    {"tool": "read", "op": "brief", "entity": "$abilene"}
+  ],
+  "then": [
+    {"tool": "write", "op": "merge_entities", "as": "same", "a": "$stargate", "b": "$abilene",
+     "from": "$e3", "why": "same Epoch id; Stargate I is the trade name of the Abilene campus"},
+    {"tool": "write", "op": "not_same", "a": "$atl2", "b": "$dc1",
+     "why": "separate buildings with separate permits"},
+    {"comment": "a bulk merge holds the entity merge back (hard rule 4)",
+     "tool": "review", "op": "merge", "all": true},
+    {"comment": "a human confirms it, by id",
+     "tool": "review", "op": "confirm_match", "id": "$same"}
+  ],
+  "read_after": [
+    {"comment": "every read follows the merge: the trade report's claim is on Abilene now",
+     "tool": "read", "op": "get", "entity": "$abilene"},
+    {"tool": "read", "op": "find", "text": "Stargate I", "type": "data_center"},
+    {"tool": "read", "op": "dupes", "type": "data_center"},
+    {"tool": "read", "op": "brief", "entity": "$abilene"}
+  ]
+}

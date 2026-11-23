@@ -1,0 +1,306 @@
+{
+  "comment": "Slice 18: have we found all of them? Checking one developer's projects against an outside list found ten of eighteen missing. Three were outside a scope decision nobody had written down; four were in places nobody had looked (the company's own newsroom, county tax-break votes, small local papers); and nothing could say 'the set is N'. This session is that shape with invented names: a developer with four sites and one it has left, a scope anchored on it with a written exclusion, the pack's places to look filled in with the members' counties, one sweep recorded, and a cited statement that there should be five. The plan then says what is still missing and where to look next (D45). Slice 19 adds the researcher's brief for one channel, generated rather than written, and a sweep whose document updates a member through the ordinary checked path (D46).",
+  "today": "2026-09-22",
+  "write_policy": "confirm",
+  "documents": {
+    "news": "Kilbrae Compute develops the Alder campus in Texas, the Birch campus in Missouri and the Cedar campus in Alberta. The Dunmore site is operated by Kilbrae Compute. Kilbrae has five contracted campuses. Kilbrae has withdrawn from the Elm Park project.",
+    "press": "LOMA COUNTY, Texas — Loma County commissioners approved the abatement for the Alder campus on Tuesday. The campus will reach 240 MW, the county was told."
+  },
+  "ops": [
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "e",
+      "source": "https://kilbrae.example/news",
+      "type": "press_release",
+      "locator": "para. 1",
+      "document": "news",
+      "quote": "Kilbrae Compute develops the Alder campus in Texas, the Birch campus in Missouri and the Cedar campus in Alberta.",
+      "published_at": "2026-06-09"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "org",
+      "type": "organisation",
+      "from": "$e",
+      "fields": {
+        "name": "Kilbrae Compute",
+        "type": "company"
+      },
+      "rejected_candidates": "none"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "alder",
+      "type": "data_center",
+      "from": "$e",
+      "fields": {
+        "name": "Alder Campus",
+        "country": "US",
+        "region": "TX",
+        "county": "Loma County",
+        "status": "announced"
+      },
+      "edges": {
+        "developer": "$org"
+      },
+      "rejected_candidates": "none"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "birch",
+      "type": "data_center",
+      "from": "$e",
+      "fields": {
+        "name": "Birch Campus",
+        "country": "US",
+        "region": "MO",
+        "county": "Ash County",
+        "status": "announced"
+      },
+      "edges": {
+        "developer": "$org"
+      },
+      "rejected_candidates": "$alder"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "cedar",
+      "type": "data_center",
+      "from": "$e",
+      "fields": {
+        "name": "Cedar Campus",
+        "country": "CA",
+        "region": "AB",
+        "status": "announced"
+      },
+      "edges": {
+        "developer": "$org"
+      },
+      "rejected_candidates": "none"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "op_ev",
+      "source": "https://kilbrae.example/news",
+      "type": "press_release",
+      "locator": "para. 2",
+      "document": "news",
+      "quote": "The Dunmore site is operated by Kilbrae Compute."
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "dunmore",
+      "type": "data_center",
+      "from": "$op_ev",
+      "fields": {
+        "name": "Dunmore Site",
+        "country": "US",
+        "region": "TX",
+        "county": "Loma County",
+        "status": "announced"
+      },
+      "edges": {
+        "operator": "$org"
+      },
+      "rejected_candidates": "none"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "left",
+      "source": "https://kilbrae.example/news",
+      "type": "press_release",
+      "locator": "para. 4",
+      "document": "news",
+      "quote": "Kilbrae has withdrawn from the Elm Park project."
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "elm",
+      "type": "data_center",
+      "from": "$left",
+      "fields": {
+        "name": "Elm Park",
+        "country": "US",
+        "region": "WY",
+        "status": "announced"
+      },
+      "rejected_candidates": "none"
+    },
+    {
+      "tool": "write",
+      "op": "relation",
+      "subject": "$elm",
+      "edge": "developer",
+      "object": "$org",
+      "from_event": "$e"
+    },
+    {
+      "tool": "write",
+      "op": "relation",
+      "subject": "$elm",
+      "edge": "developer",
+      "object": "$org",
+      "from_event": "$left",
+      "retract": true,
+      "comment": "the developer withdrew: a retraction, so Elm is not a member"
+    },
+    {
+      "tool": "review",
+      "op": "merge",
+      "all": true,
+      "confirm": [
+        "entity"
+      ],
+      "by": "user",
+      "why": "invented fixture sites"
+    },
+    {
+      "tool": "write",
+      "op": "scope_add",
+      "name": "kilbrae-us",
+      "type": "data_center",
+      "anchor": "$org",
+      "anchor_edges": [
+        "developer",
+        "operator"
+      ],
+      "criteria": "AI campuses Kilbrae develops or operates, in the United States",
+      "exclusions": [
+        "country!=US",
+        "orbital: no site or country"
+      ],
+      "comment": "the scope decision is written down: Cedar is held out by a named rule, not missing"
+    },
+    {
+      "tool": "write",
+      "op": "channels_from_pack",
+      "scope": "kilbrae-us",
+      "comment": "the pack knows where sites show up; the scope fills in Kilbrae and the members' counties"
+    },
+    {
+      "tool": "write",
+      "op": "sweep_record",
+      "scope": "kilbrae-us",
+      "results": {
+        "checked": [
+          {
+            "channel": "newsroom",
+            "note": "every post since 2025"
+          }
+        ],
+        "candidates": [
+          {
+            "name": "Alder Campus",
+            "channel": "newsroom"
+          },
+          {
+            "name": "Fir Energy Park",
+            "channel": "newsroom",
+            "fields": {
+              "country": "CA"
+            }
+          },
+          {
+            "name": "Grove Pad",
+            "channel": "newsroom"
+          }
+        ]
+      },
+      "comment": "one sweep of one channel: a member is matched, a Canadian site is excluded by the rule, and one name nobody can yet place stays open"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "count",
+      "source": "https://kilbrae.example/news",
+      "type": "press_release",
+      "locator": "para. 3",
+      "document": "news",
+      "quote": "Kilbrae has five contracted campuses."
+    },
+    {
+      "tool": "write",
+      "op": "coverage",
+      "scope": "kilbrae-us",
+      "count": 5,
+      "from_event": "$count",
+      "qualifier": "contracted campuses",
+      "comment": "a count a document states is cited and staged like a claim"
+    },
+    {
+      "tool": "review",
+      "op": "merge",
+      "all": true,
+      "by": "agent",
+      "why": "user: land the sweep's evidence"
+    },
+    {
+      "tool": "write",
+      "op": "sweep_record",
+      "scope": "kilbrae-us",
+      "results": {
+        "checked": [
+          {
+            "channel": "local-press"
+          }
+        ],
+        "documents": [
+          {
+            "url": "https://loma-county-press.example/abatement",
+            "source_type": "reporting",
+            "published_at": "2026-09-20",
+            "document": "press",
+            "mentions": [
+              {
+                "entity_text": "Alder Campus",
+                "type": "data_center",
+                "property": "status",
+                "value": "permitted",
+                "locator": "para. 1",
+                "quote": "Loma County commissioners approved the abatement for the Alder campus on Tuesday."
+              },
+              {
+                "entity_text": "Alder Campus",
+                "type": "data_center",
+                "property": "it_power_mw",
+                "value": "900",
+                "locator": "para. 2",
+                "quote": "The campus will reach 900 MW, the county was told."
+              }
+            ]
+          }
+        ]
+      },
+      "comment": "a document the researcher read, with what it says: the first mention is checked and staged, the second quotes words that are not in the page and is refused by name"
+    },
+    {
+      "tool": "review",
+      "op": "merge",
+      "all": true,
+      "by": "user",
+      "why": "the sweep's evidence"
+    }
+  ],
+  "read": [
+    {
+      "op": "sweep_plan",
+      "set": "kilbrae-us",
+      "comment": "THE PROOF. Three members (Elm is out because the edge was withdrawn; Cedar is out by a named rule and says so), a cited count of five showing at least two not found, the one channel checked and the six still due with the counties filled in, the open candidate, and what was decided and by whom"
+    },
+    {
+      "op": "sweep_brief",
+      "set": "kilbrae-us",
+      "channel": "tdlr",
+      "comment": "THE OTHER PROOF. The prompt a researcher is given, generated from the scope and the pack: who belongs, the exclusions, how this register works and what goes wrong with it, the members it should not report as new, and the JSON to hand back. This used to be typed out by hand for every channel"
+    }
+  ]
+}

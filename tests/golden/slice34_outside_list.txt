@@ -1,0 +1,277 @@
+merged: 8 claims, 2 entities, 2 events
+import scottish-planning: created 4  updated 8  skipped 1
+  placed Larbert data centre at 56.03204,-3.843846 (from_application)
+  placed South Gyle data centre at 55.932402,-3.308468 (from_application)
+  skipped: https://citydev-portal.edinburgh.gov.uk/idoxpa-web/applicationDetails.do?keyVal=T16TBMEWJO800&activeTab=documents — could not read: https://citydev-portal.edinburgh.gov.uk/idoxpa-web/applicationDetails.do?keyVal=T16TBMEWJO800&activeTab=documents returned 403. Many sources refuse automated requests; open it yourself and pass the text with --text-file.
+channels from the pack: aprs-tracker, council-portals, dpea, energy-consents, statutory-notices, planit, operators, companies-house, holyrood, councillors, council-committees, scottish-press, parliament-briefings, outside-lists, epoch
+  skipped newsroom: the scope has no anchor
+  skipped trackers: the scope has no anchor
+  skipped local-press: no member or candidate matches country=US
+  skipped planit-search: no member or candidate matches region in [England, Wales]
+  skipped planning-portals: no member or candidate matches region in [England, Wales]
+  skipped planning-inspectorate: no member or candidate matches region=England
+  skipped nsip-register: no member or candidate matches region in [England, Wales]
+  skipped pedw: no member or candidate matches region=Wales
+  skipped uk-operators: no member or candidate matches region in [England, Wales]
+  skipped uk-press: no member or candidate matches region in [England, Wales]
+  skipped tax-abatements: no member or candidate matches region=TX
+  skipped tdlr: no member or candidate matches region=TX
+  skipped grid-queue: no member or candidate matches region=TX
+sweep: checked gazette-map
+  candidate Larbert AI: matched — <en_id>
+  candidate Gyle Green (Phase 1): matched — <en_id>
+  candidate Larbert AI Campus: open
+  candidate Invented Quay Data Centre: open
+  candidate Invented Harbour Hub: open
+  candidate Invented Glen Compute: open
+  new channel(s): gazette-map
+
+sweep plan scotland-data-centres:
+scope scotland-data-centres  [data_center]
+  members: where country=GB and region=Scotland
+  criteria: Proposed and operating data centres in Scotland, at any planning stage
+
+2 member(s)
+  Larbert data centre  (attention 12)
+  South Gyle data centre  (attention 7)
+
+coverage: no source states how many there should be (`analects coverage add` when one does)
+
+found against each channel's names (D59)
+  gazette-map: 6 name(s) — 2 matched, 4 open (2 of 6 in scope held: 33%)
+
+channels
+  aprs-tracker  [list, discovery, every 14d]  never checked  DUE
+      APRS's tracker of Scottish data centre proposals (aprs.scot/data-centre-map), which gives each site's council and planning references
+  companies-house  [importer, evidence, every 30d]  never checked  DUE
+      kg import companies-house-api <file>: every company behind the scope's sites, up its chain of controlling companies, with each family's siblings; needs COMPANIES_HOUSE_API_KEY
+  council-committees  [register, evidence, every 14d]  never checked  DUE
+      the planning committee papers of Falkirk Council, The City of Edinburgh Council: the report on each application and the minute of the meeting that decided it
+  council-portals  [register, evidence, every 7d]  never checked  DUE
+      each council's planning portal (Idox Public Access) for the members' councils: Falkirk Council, The City of Edinburgh Council
+  councillors  [importer, evidence, every 90d]  never checked  DUE
+      kg import councillors <file>: the councillors elected for Falkirk Council, The City of Edinburgh Council, by ward, from Democracy Club
+  dpea  [register, evidence, every 14d]  never checked  DUE
+      Planning and Environmental Appeals Division case search (dpea.scotland.gov.uk) for appeals, Ministerial recalls and EIA directions on the members
+  energy-consents  [register, discovery, every 30d]  never checked  DUE
+      the Energy Consents Unit (energyconsents.scot) for Section 36/37 consents linked to the members: battery storage, private-wire generation
+  epoch  [importer, evidence, every 30d]  never checked  DUE
+      kg import epoch-data-centers <latest archive>
+  gazette-map  [list, discovery]  last 2026-07-01, 0d ago by analyst/mcp
+      the Invented Gazette's map of Scottish data centres
+  holyrood  [importer, evidence, every 7d]  never checked  DUE
+      kg import holyrood <file>: the MSPs, every division on the data-centre motions you list, and the questions and motions whose text mentions data centres
+  operators  [register, discovery, every 90d]  never checked  DUE
+      the operators' own lists of their Scottish sites: DataVita, Pulsant, Brightsolid, iomart, Asanti, Atos, and any operator a member names
+  outside-lists  [list, discovery, every 30d]  never checked  DUE
+      lists others keep of the same set — a newsroom's map, a campaign's tracker, a consultant's report — to check how much of each we hold
+  parliament-briefings  [list, discovery, every 60d]  never checked  DUE
+      the Scottish Parliament Information Centre's data centre briefings (spice-spotlight.scot) and Scottish Government answers on data centres
+  planit  [query, discovery, every 14d]  never checked  DUE
+      PlanIt (planit.org.uk) search for 'data centre' across Scottish planning authorities
+  scottish-press  [press, discovery, every 14d]  never checked  DUE
+      Scottish news on data centres: BBC Scotland, The Herald, The Scotsman, The Ferret, Deadline News, and local papers for Falkirk Council, The City of Edinburgh Council
+  statutory-notices  [register, discovery, every 14d]  never checked  DUE
+      tellmescotland.gov.uk public notices for the members' councils: Falkirk Council, The City of Edinburgh Council
+
+open candidates
+  <cd_id>  Larbert AI Campus  via gazette-map
+  <cd_id>  Invented Quay Data Centre  via gazette-map
+  <cd_id>  Invented Harbour Hub  via gazette-map
+  <cd_id>  Invented Glen Compute  via gazette-map
+
+gaps: expect.required 2, expect.requires_edge 2  (`analects gaps --scope scotland-data-centres`)
+
+members needing attention: Larbert data centre (12), South Gyle data centre (7)
+
+next: 15 channel(s) due (aprs-tracker, companies-house, council-committees, council-portals, councillors, dpea, energy-consents, epoch, holyrood, operators, outside-lists, parliament-briefings, planit, scottish-press, statutory-notices), 4 open candidate(s)
+
+--- later that week ---
+candidate Larbert AI Campus: duplicate — the map shows Larbert twice
+candidate Invented Quay Data Centre: unsourced — no page names it but the map
+
+sweep plan scotland-data-centres:
+scope scotland-data-centres  [data_center]
+  members: where country=GB and region=Scotland
+  criteria: Proposed and operating data centres in Scotland, at any planning stage
+
+2 member(s)
+  Larbert data centre  (attention 12)
+  South Gyle data centre  (attention 7)
+
+coverage: no source states how many there should be (`analects coverage add` when one does)
+
+found against each channel's names (D59)
+  gazette-map: 6 name(s) — 2 matched, 1 duplicate, 1 unsourced, 2 open (2 of 5 in scope held: 40%)
+
+channels
+  aprs-tracker  [list, discovery, every 14d]  never checked  DUE
+      APRS's tracker of Scottish data centre proposals (aprs.scot/data-centre-map), which gives each site's council and planning references
+  companies-house  [importer, evidence, every 30d]  never checked  DUE
+      kg import companies-house-api <file>: every company behind the scope's sites, up its chain of controlling companies, with each family's siblings; needs COMPANIES_HOUSE_API_KEY
+  council-committees  [register, evidence, every 14d]  never checked  DUE
+      the planning committee papers of Falkirk Council, The City of Edinburgh Council: the report on each application and the minute of the meeting that decided it
+  council-portals  [register, evidence, every 7d]  never checked  DUE
+      each council's planning portal (Idox Public Access) for the members' councils: Falkirk Council, The City of Edinburgh Council
+  councillors  [importer, evidence, every 90d]  never checked  DUE
+      kg import councillors <file>: the councillors elected for Falkirk Council, The City of Edinburgh Council, by ward, from Democracy Club
+  dpea  [register, evidence, every 14d]  never checked  DUE
+      Planning and Environmental Appeals Division case search (dpea.scotland.gov.uk) for appeals, Ministerial recalls and EIA directions on the members
+  energy-consents  [register, discovery, every 30d]  never checked  DUE
+      the Energy Consents Unit (energyconsents.scot) for Section 36/37 consents linked to the members: battery storage, private-wire generation
+  epoch  [importer, evidence, every 30d]  never checked  DUE
+      kg import epoch-data-centers <latest archive>
+  gazette-map  [list, discovery]  last 2026-07-01, 0d ago by analyst/mcp
+      the Invented Gazette's map of Scottish data centres
+  holyrood  [importer, evidence, every 7d]  never checked  DUE
+      kg import holyrood <file>: the MSPs, every division on the data-centre motions you list, and the questions and motions whose text mentions data centres
+  operators  [register, discovery, every 90d]  never checked  DUE
+      the operators' own lists of their Scottish sites: DataVita, Pulsant, Brightsolid, iomart, Asanti, Atos, and any operator a member names
+  outside-lists  [list, discovery, every 30d]  never checked  DUE
+      lists others keep of the same set — a newsroom's map, a campaign's tracker, a consultant's report — to check how much of each we hold
+  parliament-briefings  [list, discovery, every 60d]  never checked  DUE
+      the Scottish Parliament Information Centre's data centre briefings (spice-spotlight.scot) and Scottish Government answers on data centres
+  planit  [query, discovery, every 14d]  never checked  DUE
+      PlanIt (planit.org.uk) search for 'data centre' across Scottish planning authorities
+  scottish-press  [press, discovery, every 14d]  never checked  DUE
+      Scottish news on data centres: BBC Scotland, The Herald, The Scotsman, The Ferret, Deadline News, and local papers for Falkirk Council, The City of Edinburgh Council
+  statutory-notices  [register, discovery, every 14d]  never checked  DUE
+      tellmescotland.gov.uk public notices for the members' councils: Falkirk Council, The City of Edinburgh Council
+
+open candidates
+  <cd_id>  Invented Harbour Hub  via gazette-map
+  <cd_id>  Invented Glen Compute  via gazette-map
+
+decided, not members
+  Larbert AI Campus  duplicate: the map shows Larbert twice  (agent via mcp)
+  Invented Quay Data Centre  unsourced: no page names it but the map  (agent via mcp)
+
+gaps: expect.required 2, expect.requires_edge 2  (`analects gaps --scope scotland-data-centres`)
+
+members needing attention: Larbert data centre (12), South Gyle data centre (7)
+
+next: 15 channel(s) due (aprs-tracker, companies-house, council-committees, council-portals, councillors, dpea, energy-consents, epoch, holyrood, operators, outside-lists, parliament-briefings, planit, scottish-press, statutory-notices), 2 open candidate(s)
+
+sweep brief scotland-data-centres (the research prompt):
+RESEARCH BRIEF: The scotland-data-centres set
+(written 2026-07-01 from what the research record holds; you do not need access to it)
+
+THE TOPIC
+  Global data center buildout — campuses, permits, interconnection, power supply.
+  This run is about the scotland-data-centres set: Proposed and operating data centres in Scotland, at any planning stage.
+
+WHAT WE HOLD (2) — known already; report one only for something new or different about it
+  Larbert data centre (Larbert, Scotland, GB)
+  South Gyle data centre (Edinburgh, Scotland, GB)
+  Against the list gazette-map: 6 name(s) — 2 matched, 1 duplicate, 1 unsourced, 2 open (2 of 5 in scope held: 40%).
+
+SETTLED — looked at and decided; do not report these again, under any name
+  Larbert AI Campus: duplicate
+  Invented Quay Data Centre: unsourced
+
+WHAT TO FIND — most needed first
+  Open for representations now — read each authority's dates page again and report any change, a new deadline, or a committee date:
+    Larbert data centre: P/26/0237/FUL (Falkirk Council), comments until 2026-07-12 — closes within 14 days — https://edevelopment.falkirk.gov.uk/online/applicationDetails.do?keyVal=TFY4B9HC05J00&activeTab=summary
+
+  1. Larbert data centre — status: we hold nothing.
+     - status: missing, and every data_center needs one
+     What stage is it at now, and on what date did it reach it? Quote the words that say so, and the date. Why: we hold nothing: find it.
+  2. Larbert data centre — operator|developer|owner: we hold nothing.
+     - no operator, developer or owner is named
+     Who is its operator, developer or owner? Name the organisation as the source does, and say which role. Why: nobody is named: find who builds, owns or runs it.
+  3. South Gyle data centre — status: we hold nothing.
+     - status: missing, and every data_center needs one
+     What stage is it at now, and on what date did it reach it? Quote the words that say so, and the date. Why: we hold nothing: find it.
+  4. South Gyle data centre — operator|developer|owner: we hold nothing.
+     - no operator, developer or owner is named
+     Who is its operator, developer or owner? Name the organisation as the source does, and say which role. Why: nobody is named: find who builds, owns or runs it.
+
+  Found before and not yet placed — a document that settles one is worth more than a new name:
+    Invented Harbour Hub
+    Invented Glen Compute
+
+  Leads seen and not followed:
+    - Larbert data centre: P/26/0237/FUL: Planning statement (29 May 2026), open it from https://edevelopment.falkirk.gov.uk/online/applicationDetails.do?keyVal=TFY4B9HC05J00&activeTab=documents — read it for what the developer says it will build: megawatts, floorsp… (https://edevelopment.falkirk.gov.uk/online/files/0347A2A95EB37E5CB986E4312FF09B26/pdf/P_26_0237_FUL-Planning_Statement-1644123.pdf)
+    - Larbert data centre: P/26/0237/FUL: Design and access statement (05 Jun 2026), open it from https://edevelopment.falkirk.gov.uk/online/applicationDetails.do?keyVal=TFY4B9HC05J00&activeTab=documents — read it for what the developer says it will build: megawatts… (https://edevelopment.falkirk.gov.uk/online/files/425B7598233924A86636C2D86A0E6932/pdf/P_26_0237_FUL-Design_and_Access_Statement-1646341.pdf)
+    - Larbert data centre: P/26/0237/FUL: Eia report non-technical summary (29 May 2026), open it from https://edevelopment.falkirk.gov.uk/online/applicationDetails.do?keyVal=TFY4B9HC05J00&activeTab=documents — read it for what the developer says it will build: mega… (https://edevelopment.falkirk.gov.uk/online/files/04D18631320A9AFE6FA3CDBE820C52CC/pdf/P_26_0237_FUL-EIA_Report_Non-Technical_Summary-1644579.pdf)
+    - Larbert data centre: P/26/0237/FUL: Consultation response- scottish environmental protection agency (sepa) (24 Jul 2026), open it from https://edevelopment.falkirk.gov.uk/online/applicationDetails.do?keyVal=TFY4B9HC05J00&activeTab=documents — read it for what … (https://edevelopment.falkirk.gov.uk/online/files/5857D1A9E3129F6F5CEEC3644AF1BAA1/P_26_0237_FUL-Consultation_Response-_Scottish_Environmental_Protection_Agency__SEPA_-1675362.docx)
+    - Larbert data centre: P/26/0237/FUL: Aecom- technical review and gap analysis (17 Aug 2026), open it from https://edevelopment.falkirk.gov.uk/online/applicationDetails.do?keyVal=TFY4B9HC05J00&activeTab=documents — read it for what the consultee says (https://edevelopment.falkirk.gov.uk/online/files/B3C0C62A1E0F5E12E94AAA692C66DC57/pdf/P_26_0237_FUL-Aecom-_technical_review_and_gap_analysis-1681615.pdf)
+
+WHERE TO LOOK — the channels, and what earlier runs found there
+  aprs-tracker [list, discovery] — never looked at  DUE
+    how: APRS's tracker of Scottish data centre proposals (aprs.scot/data-centre-map), which gives each site's council and planning references
+    playbook: The Association for the Protection of Rural Scotland keeps the most complete list of Scottish proposals, one page per site with its planning references and portal links. Use it to find sites and references, then read each council's own portal page for every value: the tracker is secondary, and its dates and megawatts are sometimes a stage or a year out.
+    trap: A date on the tracker can be a year out (a PPP dated 2025 that was lodged in 2026): take dates from the portal.
+    trap: Megawatt figures differ between the tracker, SPICe and the press: quote the application's own figure.
+    it points at things; find the primary page before reporting a fact from it
+  companies-house [importer] — never looked at; imported by whoever records this run: nothing to search
+  council-committees [register, evidence] — never looked at  DUE
+    how: the planning committee papers of Falkirk Council, The City of Edinburgh Council: the report on each application and the minute of the meeting that decided it
+    playbook: A committee's minute records its decision and, where there was a division, who voted for the motion and who for the amendment. Find the meeting from the application's committee date, read the minute (a PDF on the council's committee pages), and transcribe the decision with `kg import committee-votes`: kg checks every quote and every name against the minute's own text. The report on the application gives the officers' recommendation and the full count of representations.
+    trap: 'For the Motion' is not 'for the development': read what the motion was — to grant, to refuse, to continue.
+    trap: Only elected members are named. Officers, the applicant's agents and anyone who spoke at the meeting stay unnamed, whatever the minute says.
+    trap: A decision with no division has no named votes: do not infer a unanimous vote.
+    trap: Some councils' committee sites refuse scripted readers: read the minute yourself and pass its text as `text_file`.
+  council-portals [register, evidence] — never looked at  DUE
+    how: each council's planning portal (Idox Public Access) for the members' councils: Falkirk Council, The City of Edinburgh Council
+    playbook: Every application, screening request and Proposal of Application Notice (PAN) is a page on the council's portal, addressed by `applicationDetails.do?keyVal=…`. Find each member's applications by searching the portal for the site's address or the applicant, and list their URLs with the site they are for; the recorder reads the summary, dates, comments and details tabs with `kg import scottish-planning`. A PAN comes at least 12 weeks before the application and is the earliest public signal; North Lanarkshire takes PANs by email, so look for them in its weekly lists instead.
+    trap: Consultation deadlines move (an extension after an error, a re-advertisement): read the dates tab each time, never trust a remembered date.
+    trap: The comments count on a portal can be lower than the objections a council reports, where representations arrived by email: say which.
+    trap: Never copy a resident's name or address from the comments tab. Only the counts are recorded.
+  councillors [importer] — never looked at; imported by whoever records this run: nothing to search
+  dpea [register, evidence] — never looked at  DUE
+    how: Planning and Environmental Appeals Division case search (dpea.scotland.gov.uk) for appeals, Ministerial recalls and EIA directions on the members
+    playbook: A refusal can be appealed, and Scottish Ministers can recall an appeal or direct that an environmental impact assessment is required. Each is a DPEA case (`CaseDetails.aspx?ID=…`) naming the council's reference. List the case URLs with the site; the recorder reads them with `kg import scottish-planning`.
+    trap: A case's 'Case overview' is updated in place: the newest line is what changed.
+  energy-consents [register, discovery] — never looked at  DUE
+    how: the Energy Consents Unit (energyconsents.scot) for Section 36/37 consents linked to the members: battery storage, private-wire generation
+    playbook: A data centre's battery or on-site generation above the thresholds is consented by the Energy Consents Unit, not the council, under an ECU reference. The application often names the data centre it serves.
+    it points at things; find the primary page before reporting a fact from it
+  epoch [importer] — never looked at; imported by whoever records this run: nothing to search
+  gazette-map [list, discovery] — last looked 2026-07-01
+    how: the Invented Gazette's map of Scottish data centres
+    last run: every point on the map; its coordinates are the Gazette's and are not kept
+    it points at things; find the primary page before reporting a fact from it
+  holyrood [importer] — never looked at; imported by whoever records this run: nothing to search
+  operators [register, discovery] — never looked at  DUE
+    how: the operators' own lists of their Scottish sites: DataVita, Pulsant, Brightsolid, iomart, Asanti, Atos, and any operator a member names
+    playbook: An operating data centre was consented years ago and does not appear in this year's planning. Its operator's own page is where it is named, with its town and often its capacity. Check each operator's locations page, then each site page. A building an operator names on its own (SC-2, DV2) is a site of its own; a phase of one campus is not.
+    trap: An operator's 'locations' page can list offices and network points of presence: a data centre is a building that hosts others' equipment or its own at scale.
+    trap: Acquired operators keep old names on old pages: check who runs it now.
+    it points at things; find the primary page before reporting a fact from it
+  outside-lists [list, discovery] — never looked at  DUE
+    how: lists others keep of the same set — a newsroom's map, a campaign's tracker, a consultant's report — to check how much of each we hold
+    playbook: Record every name on the list as a candidate on a channel of its own (one channel per list), with `member` where it is one of ours. Then give each a disposition: matched, added from its own primary page, excluded by a rule, a duplicate, or unsourced when no primary page says it. `kg sweep plan` then says how much of the list the scope holds.
+    trap: A newsroom's map is a pointer, never evidence: its points and phases are its own, and can be wrong (two sites at one point, a site at another's coordinates).
+    trap: Lists count differently: a building, a phase and a campus can each be a row. Match a phase to its campus; keep a separately named building separate.
+    it points at things; find the primary page before reporting a fact from it
+  parliament-briefings [list, discovery] — never looked at  DUE
+    how: the Scottish Parliament Information Centre's data centre briefings (spice-spotlight.scot) and Scottish Government answers on data centres
+    playbook: SPICe summarises the pipeline for MSPs, with the sites it counts and their sources. Use it to find names and a count, then read each site's own pages.
+    trap: A briefing is dated: a site it lists may have moved on since.
+    it points at things; find the primary page before reporting a fact from it
+  planit [query, discovery] — never looked at  DUE
+    how: PlanIt (planit.org.uk) search for 'data centre' across Scottish planning authorities
+    playbook: PlanIt aggregates council portals into one searchable feed (JSON at planit.org.uk/api). Search 'data centre' and 'data center' by authority and date, and follow each hit to the council's own page.
+    trap: It is a pointer: its dates and descriptions come from the portals and can lag.
+    it points at things; find the primary page before reporting a fact from it
+  scottish-press [press, discovery] — never looked at  DUE
+    how: Scottish news on data centres: BBC Scotland, The Herald, The Scotsman, The Ferret, Deadline News, and local papers for Falkirk Council, The City of Edinburgh Council
+    playbook: Proposals are named in the press before any application, and operating sites when they change hands or expand. Search each council area as well as the phrase 'data centre'. Follow every site named to its primary page: the operator's, the council's, or the developer's.
+    trap: Many papers are paywalled: the lede is usually quotable, and the full text is not. Never quote a search-result snippet as if you had read the page.
+    trap: A figure the press gives (megawatts, jobs) is the developer's, reported: quote the developer's own document where there is one.
+    it points at things; find the primary page before reporting a fact from it
+  statutory-notices [register, discovery] — never looked at  DUE
+    how: tellmescotland.gov.uk public notices for the members' councils: Falkirk Council, The City of Edinburgh Council
+    playbook: Statutory notices — PANs, applications advertised for representations, EIA reports — are published here with their closing dates. A notice that names a data centre before any portal search finds it is a new candidate.
+    it points at things; find the primary page before reporting a fact from it
+
+HOW TO ANSWER
+  - Write your findings as a normal report, in your own words and structure.
+  - For every fact, give the URL of the page that states it and, where you can, the exact words it rests on. A search-result snippet or a summary is not a page you read: say so when that is all you have.
+  - A status is a step: give the date it happened, not the date it was reported.
+  - A figure keeps the unit the source writes; a forecast is labelled as one.
+  - Only what is new or different from WHAT WE HOLD needs reporting; a newer or independent source for something we hold is worth giving.
+  - End with a section headed WHERE I LOOKED: every source, search or register you tried, one line each, saying whether it found something, found nothing new, or could not be read (and why: paywall, blocked, a PDF, gone). Add anything you learnt about how to search one of the channels, and any leads you saw and did not follow.
+  - Then a line headed WHAT I USED: the model you ran as and, if your tool shows them, its token counts (input, input read from a cache, output) and how many searches and pages you read. If it shows no counts, say so: "not shown" is an answer, and a guess is not.
+  - Read each page through analects: `analects read <url> --out <file>` and give that file as `text_file`, or, with no shell, read(op="page", url=…) and quote from its `text`. For a document a portal lists, name the page listing it too (`--via`, or via=…). If analects cannot read it, say `unreachable`: do not fetch it another way.

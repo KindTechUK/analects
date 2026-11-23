@@ -1,0 +1,98 @@
+{
+ "from": 0,
+ "to": 12,
+ "total": 13,
+ "records": [
+  {
+   "area_name": "Redcar and Cleveland",
+   "gss_code": "E06000003",
+   "long_name": "Redcar and Cleveland Borough Council",
+   "scraper_type": "Atrium",
+   "planning_url": "https://planning.redcar-cleveland.gov.uk/Search/Planning/Advanced/"
+  },
+  {
+   "area_name": "Thurrock",
+   "gss_code": "E06000034",
+   "long_name": "Thurrock Council",
+   "scraper_type": "Idox",
+   "planning_url": "https://regs.thurrock.gov.uk/online-applications/search.do?action=advanced"
+  },
+  {
+   "area_name": "Slough",
+   "gss_code": "E06000039",
+   "long_name": "Slough Borough Council",
+   "scraper_type": "Agile",
+   "planning_url": "https://planning.agileapplications.co.uk/slough/search-applications/"
+  },
+  {
+   "area_name": "Windsor",
+   "gss_code": "E06000040",
+   "long_name": "Windsor and Maidenhead Royal Borough Council",
+   "scraper_type": "Idox",
+   "planning_url": "https://publicaccess.rbwm.gov.uk/online-applications/search.do?action=advanced"
+  },
+  {
+   "area_name": "Central Bedfordshire",
+   "gss_code": "E06000056",
+   "long_name": "Central Bedfordshire Council",
+   "scraper_type": "Custom",
+   "planning_url": "https://plantech.centralbedfordshire.gov.uk/PLANTECH/DCWebPages/acolnetcgi.gov?ACTION=UNWRAP&RIPNAME=Root.pgesearch"
+  },
+  {
+   "area_name": "Vale of White Horse",
+   "gss_code": "E07000180",
+   "long_name": "Vale of White Horse District Council",
+   "scraper_type": "Atrium",
+   "planning_url": "https://valeofwhitehorse.planning-register.co.uk/Search/Results"
+  },
+  {
+   "area_name": "Hillingdon",
+   "gss_code": "E09000017",
+   "long_name": "Hillingdon London Borough Council",
+   "scraper_type": "Ocella",
+   "planning_url": "https://planning.hillingdon.gov.uk/OcellaWeb/planningSearch"
+  },
+  {
+   "area_name": "Buckinghamshire",
+   "gss_code": "E06000060",
+   "long_name": "Buckinghamshire Council",
+   "scraper_type": "Idox",
+   "planning_url": "https://publicaccess.buckinghamshire.gov.uk/online-applications/search.do?action=advanced"
+  },
+  {
+   "area_name": "Falkirk",
+   "gss_code": "S12000014",
+   "long_name": "Falkirk Council",
+   "scraper_type": "Idox",
+   "planning_url": "https://edevelopment.falkirk.gov.uk/online/search.do?action=advanced"
+  },
+  {
+   "area_name": "Bridgend",
+   "gss_code": "W06000013",
+   "long_name": "Bridgend County Borough Council",
+   "scraper_type": "Atrium",
+   "planning_url": "https://planning.bridgend.gov.uk/search/Planning/Advanced/"
+  },
+  {
+   "area_name": "Cardiff",
+   "gss_code": "W06000015",
+   "long_name": "Cardiff Council",
+   "scraper_type": "Idox",
+   "planning_url": "https://www.cardiffidoxcloud.wales/publicaccess/search.do?action=advanced"
+  },
+  {
+   "area_name": "Newport",
+   "gss_code": "W06000022",
+   "long_name": "Newport City Council",
+   "scraper_type": "Idox",
+   "planning_url": "https://publicaccess.newport.gov.uk/online-applications/search.do?action=advanced"
+  },
+  {
+   "area_name": "Powys",
+   "gss_code": "W06000023",
+   "long_name": "Powys County Council",
+   "scraper_type": "Arcus",
+   "planning_url": "https://service.powys.gov.uk/pr/s/register-view?c__r=Arcus_BE_Public_Register"
+  }
+ ]
+}

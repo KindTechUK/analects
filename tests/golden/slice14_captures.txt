@@ -1,0 +1,22 @@
+import neso-tec: created 18
+import neso-tec: created 2
+  1 x warning: https://api.neso.energy/api/3/action/datastore_search?resource_id=17becbab-e3e8-473f-b303-3806f43a6a10 already had 1 different capture; this reading is kept alongside them. A page that changed is worth knowing about — `analects audit` lists sources that differ between readings.
+
+audit:
+1 source, 20 events
+  every quote is still present in a capture of its source, and every one of them points at a passage
+
+  read more than once, and the readings differ:
+    https://api.neso.energy/api/3/action/datastore_search?resource_id=17becbab-e3e8-473f-b303-3806f43a6a10
+      2 captures (19,402 chars, 8,871 chars) — a page that changed, or one document queried twice. Every capture is kept.
+
+--- later that week ---
+refused: event — quote not found in the source text (hard rule 6). Re-read the source and copy the exact words, or `analects defer --reason unsourced`.
+
+audit:
+1 source, 21 events
+  every quote is still present in a capture of its source, and every one of them points at a passage
+
+  read more than once, and the readings differ:
+    https://api.neso.energy/api/3/action/datastore_search?resource_id=17becbab-e3e8-473f-b303-3806f43a6a10
+      2 captures (19,402 chars, 8,871 chars) — a page that changed, or one document queried twice. Every capture is kept.

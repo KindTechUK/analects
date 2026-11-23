@@ -1,0 +1,21 @@
+{
+ "from": 0,
+ "records": [
+  {
+   "uid": "25/00573/OUT",
+   "area_name": "Thurrock",
+   "location_y": 51.493669,
+   "location_x": 0.277207,
+   "url": "https://regs.thurrock.gov.uk/online-applications/applicationDetails.do?activeTab=summary&keyVal=SW5PMMQGMBJ00",
+   "link": "https://www.planit.org.uk/planapplic/Thurrock/25/00573/OUT/",
+   "other_fields": {
+    "agent_name": "Mr Decoy Agentperson",
+    "applicant_name": "Decoy Applicantperson",
+    "agent_address": "2 Decoy Road"
+   }
+  }
+ ],
+ "secs_taken": 0.016,
+ "to": 0,
+ "total": 1
+}

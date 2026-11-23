@@ -1,0 +1,93 @@
+{
+  "name": "slice1_contested",
+  "description": "Slice 1 demo: 96 MW from a filing against 100 MW from the trade press stays contested; a single blog post cannot flip a status backed by a filing, but a second independent source promotes it; a rumour never becomes current; a retraction withdraws a value.",
+  "documents": {
+    "filing": "The Company's Manassas campus is designed for 96 MW of IT load across four buildings. Construction remains under way as of the date of this report. The Company has committed approximately 900 acres to the campus.",
+    "trade": "STACK's Manassas site will reach around 100 MW when complete, two executives said at a conference this week.",
+    "aiblog": "STACK Manassas is now fully operational, marking a milestone for Northern Virginia.",
+    "utility": "Dominion confirms commercial load energisation completed at the Manassas campus on 4 March 2026.",
+    "leak": "People familiar with the matter say a second phase at Manassas has been shelved.",
+    "correction": "Correction: the 900 acre figure published in our March report was withdrawn by the county."
+  },
+  "ops": [
+    {"comment": "the filing: 96 MW, construction, 900 acres",
+     "tool": "write", "op": "event", "as": "ev_filing",
+     "source": "https://sec.gov/edgar/stack-10k", "type": "primary_filing",
+     "locator": "p.42", "quote": "designed for 96 MW of IT load across four buildings",
+     "document": "filing", "published_at": "2026-01-15"},
+
+    {"tool": "write", "op": "entity", "as": "site", "type": "data_center",
+     "from": "$ev_filing", "rejected_candidates": "none",
+     "fields": {"name": "STACK Manassas", "country": "US", "region": "VA",
+                "locality": "Manassas", "epoch_id": "ep_401"}},
+
+    {"tool": "write", "op": "claim", "entity": "$site", "property": "it_power_mw",
+     "value": "96", "from": "$ev_filing"},
+
+    {"tool": "write", "op": "event", "as": "ev_status",
+     "source": "https://sec.gov/edgar/stack-10k", "type": "primary_filing",
+     "locator": "p.42, sentence 2", "quote": "Construction remains under way",
+     "document": "filing", "published_at": "2026-01-15"},
+    {"tool": "write", "op": "claim", "entity": "$site", "property": "status",
+     "value": "construction", "from": "$ev_status", "valid_from": "2026-01-15"},
+
+    {"tool": "write", "op": "event", "as": "ev_acres",
+     "source": "https://sec.gov/edgar/stack-10k", "type": "primary_filing",
+     "locator": "p.42, sentence 3", "quote": "committed approximately 900 acres",
+     "document": "filing", "published_at": "2026-01-15"},
+    {"tool": "write", "op": "claim", "entity": "$site", "property": "acreage",
+     "value": "~900", "from": "$ev_acres"},
+
+    {"comment": "trade press says ~100 MW — a different value, so contested",
+     "tool": "write", "op": "event", "as": "ev_trade",
+     "source": "https://datacentertrade.test/manassas", "type": "reporting",
+     "locator": "para 1", "quote": "will reach around 100 MW when complete",
+     "document": "trade", "published_at": "2026-02-10"},
+    {"tool": "write", "op": "claim", "entity": "$site", "property": "it_power_mw",
+     "value": "100", "from": "$ev_trade"},
+
+    {"comment": "one blog post claims operational — must NOT flip the status",
+     "tool": "write", "op": "event", "as": "ev_blog",
+     "source": "https://ai-datacenter-news.test/manassas-live", "type": "reporting",
+     "locator": "para 1", "quote": "STACK Manassas is now fully operational",
+     "document": "aiblog", "published_at": "2026-03-01"},
+    {"tool": "write", "op": "claim", "entity": "$site", "property": "status",
+     "value": "operational", "from": "$ev_blog", "valid_from": "2026-03-01"},
+
+    {"comment": "an anonymous-sourced cancellation: a rumour, never current",
+     "tool": "write", "op": "event", "as": "ev_leak",
+     "source": "https://insider.test/manassas-phase-two", "type": "reporting",
+     "locator": "para 2", "quote": "a second phase at Manassas has been shelved",
+     "document": "leak", "published_at": "2026-03-02"},
+    {"tool": "write", "op": "claim", "entity": "$site", "property": "status",
+     "value": "paused", "kind": "rumoured", "from": "$ev_leak",
+     "valid_from": "2026-03-02"},
+
+    {"comment": "the county withdraws the acreage figure",
+     "tool": "write", "op": "event", "as": "ev_correction",
+     "source": "https://pwcgov.test/corrections/2026-03", "type": "official_record",
+     "locator": "notice 3", "quote": "the 900 acre figure published in our March report was withdrawn",
+     "document": "correction", "published_at": "2026-03-10"},
+    {"tool": "write", "op": "claim", "entity": "$site", "property": "acreage",
+     "value": "900", "retract": true, "from": "$ev_correction"},
+
+    {"tool": "review", "op": "merge", "all": true}
+  ],
+  "read": [
+    {"tool": "read", "op": "get", "entity": "$site"}
+  ],
+  "then": [
+    {"comment": "a second, independent source now promotes the status update",
+     "tool": "write", "op": "event", "as": "ev_utility",
+     "source": "https://dominionenergy.test/notices/manassas", "type": "official_record",
+     "locator": "notice", "quote": "commercial load energisation completed at the Manassas campus",
+     "document": "utility", "published_at": "2026-03-05"},
+    {"tool": "write", "op": "claim", "entity": "$site", "property": "status",
+     "value": "operational", "from": "$ev_utility", "valid_from": "2026-03-04"},
+    {"tool": "review", "op": "merge", "all": true}
+  ],
+  "read_after": [
+    {"tool": "read", "op": "get", "entity": "$site"},
+    {"tool": "read", "op": "history", "entity": "$site", "property": "status"}
+  ]
+}

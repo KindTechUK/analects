@@ -1,0 +1,16 @@
+graph.db
+graph.db-journal
+*.db-wal
+*.db-shm
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+graph.db.bak-*
+# secrets: a key lives in ~/.analects/.env, never here (D61)
+.env
+
+# the docs site, built by mkdocs
+site/
+# a local Claude Code session's settings
+.claude/

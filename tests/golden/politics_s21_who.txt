@@ -1,0 +1,55 @@
+merged: 10 claims, 2 entities, 1 events
+review --from /elections:
+<cs_id>  analyst/elections (assisted)  (1 events, 1 claims)  — all clear
+  Ada Quill  [person]
+      1 event(s) from saltmarsh.example  — every quote checked
+      1 claim(s) across 1 property: majority
+
+nothing needs you. `analects merge --all` applies it.
+merged: 1 claims, 1 events
+rejected: 1 claims, 1 events
+
+changeset list:
+<cs_id>  closed  analyst/mcp (assisted)  staged 0, merged 13, rejected 0
+<cs_id>  closed  analyst/whips (assisted)  staged 0, merged 0, rejected 2
+<cs_id>  closed  analyst/elections (assisted)  staged 0, merged 2, rejected 0
+
+trace --property whip_status:
+Ben Rook  [person]  <en_id>
+created from:
+    https://harbour.example/our-mps
+      management_statement · para. 1 · quote checked, capture dd7a7e8ac7
+      “The Harbour Party has two Members of Parliament: Ada Quill and Ben Rook.”
+    staged 2026-09-23T12:00:00 by analyst/mcp (assisted) in <cs_id>
+    merged 2026-09-23T12:00:00 by analyst/mcp (user) via mcp: the write policy let it through — “invented fixture people”
+
+whip_status
+  whip_suspended  [rejected]  <cl_id>
+      https://harbour-party-news.example/rook
+        reporting · headline · quote checked, capture b6c40f9515
+        “The Harbour Party has suspended the whip from Ben Rook with immediate effect.”
+      staged 2026-09-23T12:00:00 by analyst/whips (assisted) in <cs_id>
+      rejected 2026-09-23T12:00:00 by analyst/mcp (user) via mcp: rejected (with <ev_id>) — “a spoof site, not the party's; nothing else reports a suspension”
+
+1 claim(s); 0 whose quote does not contain the value; 0 decided before decisions were recorded.
+Names and roles are declared by whoever ran the command, not verified (D44, D47b).
+
+trace --property majority:
+Ada Quill  [person]  <en_id>
+created from:
+    https://harbour.example/our-mps
+      management_statement · para. 1 · quote checked, capture dd7a7e8ac7
+      “The Harbour Party has two Members of Parliament: Ada Quill and Ben Rook.”
+    staged 2026-09-23T12:00:00 by analyst/mcp (assisted) in <cs_id>
+    merged 2026-09-23T12:00:00 by analyst/mcp (user) via mcp: the write policy let it through — “invented fixture people”
+
+majority
+  4,210  <cl_id>
+      https://saltmarsh.example/declaration
+        official_record · declaration · quote checked, capture d9d77e1d53
+        “declare that Ada Quill is duly elected, with a majority of 4,210”
+      staged 2026-09-23T12:00:00 by analyst/elections (assisted) in <cs_id>
+      merged 2026-09-23T12:00:00 by analyst/mcp (user) via mcp: the write policy let it through — “user: the declaration is the returning officer's own”
+
+1 claim(s); 0 whose quote does not contain the value; 0 decided before decisions were recorded.
+Names and roles are declared by whoever ran the command, not verified (D44, D47b).

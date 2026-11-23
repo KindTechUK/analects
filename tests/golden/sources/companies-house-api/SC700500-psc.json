@@ -1,0 +1,21 @@
+{
+ "items": [
+  {
+   "kind": "corporate-entity-person-with-significant-control",
+   "name": "INVENTED HARBOUR GROUP LTD",
+   "notified_on": "2019-05-01",
+   "natures_of_control": [
+    "ownership-of-shares-75-to-100-percent",
+    "significant-influence-or-control"
+   ],
+   "identification": {
+    "legal_authority": "Companies Act 2006",
+    "legal_form": "Private Limited Company",
+    "place_registered": "Companies House",
+    "registration_number": "SC700501",
+    "country_registered": "Scotland"
+   }
+  }
+ ],
+ "active_count": 1
+}

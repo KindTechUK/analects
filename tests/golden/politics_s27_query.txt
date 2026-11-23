@@ -1,0 +1,50 @@
+import parliament-member: created 14  updated 9
+merged: 32 claims, 5 entities, 2 events
+
+sql: SELECT name, house, status, party, constituency FROM v_person ORDER BY status DESC, name
+name         house    status   party          constituency
+-----------  -------  -------  -------------  -----------------------
+Ada Quill    commons  sitting  Harbour Party  Saltmarsh
+Ben Rook     commons  sitting  Harbour Party
+Karl Turner  commons  sitting  Independent    Kingston upon Hull East
+Dev Fenn     commons  former   Harbour Party
+(4 rows)
+
+query run members_by_party:
+party          sitting
+-------------  -------
+Harbour Party  2
+Independent    1
+(2 rows)
+
+query run seatless_commons:
+id                             name      party
+-----------------------------  --------  -------------
+<en_id>  Ben Rook  Harbour Party
+(1 row)
+
+sql: SELECT p.name AS member, c.object_name AS body, c.sources FROM v_person p JOIN current_values c ON c.entity_id = p.id AND c.kind = 'relation' AND c.property = 'member_of' AND c.standing = 'current' ORDER BY body, member
+member       body               sources
+-----------  -----------------  -------
+Ada Quill    Harbour Party      1
+Ben Rook     Harbour Party      1
+Karl Turner  Panel of Chairs    1
+Ada Quill    Tidal Works Panel  1
+Ben Rook     Tidal Works Panel  1
+(5 rows)
+
+query --type person --where "status=sitting" --columns party,constituency --sort constituency:
+name         party          constituency             claims
+-----------  -------------  -----------------------  ------
+Karl Turner  Independent    Kingston upon Hull East  2
+Ada Quill    Harbour Party  Saltmarsh                2
+Ben Rook     Harbour Party                           1
+(3 rows)
+
+related to Ada Quill — computed from current relations, not evidence
+   1. Tidal Works Panel  [organisation]  1.00  (2 links)
+      Ada Quill —member_of→ Tidal Works Panel
+   2. Harbour Party  [organisation]  0.77  (2 links)
+      Ada Quill —member_of→ Harbour Party
+   3. Ben Rook  [person]  0.75  (2 links)
+      Ada Quill —member_of→ Tidal Works Panel ←person.member_of— Ben Rook

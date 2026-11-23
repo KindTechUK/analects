@@ -1,0 +1,284 @@
+{
+  "name": "slice2_relations",
+  "description": "Slice 2 demo: a site's operator and tenants; the operator organisation's page lists its sites from the other end; a permit written from the site side is stored on the permit side; an operator handover reads correctly with --as-of; a disputed operator is contested.",
+  "today": "2026-03-20",
+  "documents": {
+    "filing": "Crusoe Energy Systems operates the Abilene campus. Oracle and OpenAI are tenants of the site. The campus is under construction.",
+    "permit": "Air permit 2026-114 was issued by TCEQ for the Abilene campus on 12 February 2026.",
+    "handover": "Oracle assumed operations of the Abilene campus with effect from 1 January 2026, the company said in an 8-K.",
+    "trade": "Lancium runs day-to-day operations at Abilene, according to two people at the site.",
+    "second": "Crusoe also operates the Midland campus in West Texas."
+  },
+  "ops": [
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "ev_filing",
+      "source": "https://sec.gov/edgar/crusoe-10k",
+      "type": "primary_filing",
+      "locator": "p.12",
+      "quote": "Crusoe Energy Systems operates the Abilene campus",
+      "document": "filing",
+      "published_at": "2026-01-10"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "crusoe",
+      "type": "organisation",
+      "from": "$ev_filing",
+      "rejected_candidates": "none",
+      "fields": {
+        "name": "Crusoe Energy Systems",
+        "type": "company",
+        "country": "US"
+      }
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "oracle",
+      "type": "organisation",
+      "from": "$ev_filing",
+      "rejected_candidates": "none",
+      "fields": {
+        "name": "Oracle",
+        "type": "company",
+        "country": "US"
+      }
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "openai",
+      "type": "organisation",
+      "from": "$ev_filing",
+      "rejected_candidates": "none",
+      "fields": {
+        "name": "OpenAI",
+        "type": "company",
+        "country": "US"
+      }
+    },
+    {
+      "comment": "an edge at creation satisfies create_requires — no thin-creation warning",
+      "tool": "write",
+      "op": "entity",
+      "as": "site",
+      "type": "data_center",
+      "from": "$ev_filing",
+      "rejected_candidates": "none",
+      "fields": {
+        "name": "Abilene",
+        "country": "US",
+        "region": "TX",
+        "status": "construction"
+      },
+      "edges": {
+        "operator": "$crusoe"
+      }
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "ev_tenants",
+      "source": "https://sec.gov/edgar/crusoe-10k",
+      "type": "primary_filing",
+      "locator": "p.12, sentence 2",
+      "quote": "Oracle and OpenAI are tenants of the site",
+      "document": "filing",
+      "published_at": "2026-01-10"
+    },
+    {
+      "tool": "write",
+      "op": "relation",
+      "subject": "$site",
+      "edge": "tenant",
+      "object": "$oracle",
+      "from": "$ev_tenants"
+    },
+    {
+      "tool": "write",
+      "op": "relation",
+      "subject": "$site",
+      "edge": "tenant",
+      "object": "$openai",
+      "from": "$ev_tenants"
+    },
+    {
+      "comment": "a SECOND reading of the same filing, with a different excerpt pasted. Before slice 14 the engine verified this quote and then threw the text away, because the URL already had a snapshot — so the archive no longer held the words this event quotes. Both readings are now kept, and the warning says so (D41)",
+      "tool": "write",
+      "op": "event",
+      "as": "ev_second",
+      "source": "https://sec.gov/edgar/crusoe-10k",
+      "type": "primary_filing",
+      "locator": "p.14",
+      "quote": "Crusoe also operates the Midland campus",
+      "document": "second",
+      "published_at": "2026-01-10"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "midland",
+      "type": "data_center",
+      "from": "$ev_second",
+      "rejected_candidates": "none",
+      "fields": {
+        "name": "Midland",
+        "country": "US",
+        "region": "TX"
+      },
+      "edges": {
+        "operator": "$crusoe"
+      }
+    },
+    {
+      "comment": "the permit, written from the SITE side — stored on the permit side",
+      "tool": "write",
+      "op": "event",
+      "as": "ev_permit",
+      "source": "https://tceq.test/dockets/2026-114",
+      "type": "official_record",
+      "locator": "decision",
+      "quote": "Air permit 2026-114 was issued by TCEQ for the Abilene campus",
+      "document": "permit",
+      "published_at": "2026-02-12"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "permit",
+      "type": "permit",
+      "from": "$ev_permit",
+      "rejected_candidates": "none",
+      "fields": {
+        "title": "Air permit 2026-114",
+        "authority": "TCEQ",
+        "permit_type": "air",
+        "docket_url": "https://tceq.test/dockets/2026-114"
+      }
+    },
+    {
+      "tool": "write",
+      "op": "relation",
+      "subject": "$site",
+      "edge": "has_permit",
+      "object": "$permit",
+      "from": "$ev_permit"
+    },
+    {
+      "comment": "a trade report disputes the operator — contested, but the filing holds",
+      "tool": "write",
+      "op": "event",
+      "as": "ev_trade",
+      "source": "https://datacentertrade.test/abilene-ops",
+      "type": "reporting",
+      "locator": "para 1",
+      "quote": "Lancium runs day-to-day operations at Abilene",
+      "document": "trade",
+      "published_at": "2026-02-20"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "lancium",
+      "type": "organisation",
+      "from": "$ev_trade",
+      "rejected_candidates": "none",
+      "fields": {
+        "name": "Lancium",
+        "type": "company",
+        "country": "US"
+      }
+    },
+    {
+      "tool": "write",
+      "op": "relation",
+      "subject": "$site",
+      "edge": "operator",
+      "object": "$lancium",
+      "from": "$ev_trade"
+    },
+    {
+      "comment": "an edge pointed at the wrong type is refused",
+      "tool": "write",
+      "op": "relation",
+      "subject": "$site",
+      "edge": "operator",
+      "object": "$permit",
+      "from": "$ev_filing",
+      "expect_error": "points at"
+    },
+    {
+      "tool": "review",
+      "op": "merge",
+      "all": true
+    }
+  ],
+  "read": [
+    {
+      "tool": "read",
+      "op": "get",
+      "entity": "$site"
+    },
+    {
+      "tool": "read",
+      "op": "get",
+      "entity": "$crusoe"
+    },
+    {
+      "tool": "read",
+      "op": "get",
+      "entity": "$permit"
+    }
+  ],
+  "then": [
+    {
+      "comment": "Oracle takes over operations from 1 January 2026",
+      "tool": "write",
+      "op": "event",
+      "as": "ev_handover",
+      "source": "https://sec.gov/edgar/oracle-8k",
+      "type": "primary_filing",
+      "locator": "item 8.01",
+      "quote": "Oracle assumed operations of the Abilene campus with effect from 1 January 2026",
+      "document": "handover",
+      "published_at": "2026-03-02"
+    },
+    {
+      "tool": "write",
+      "op": "relation",
+      "subject": "$site",
+      "edge": "operator",
+      "object": "$oracle",
+      "from": "$ev_handover",
+      "valid_from": "2026-01-01"
+    },
+    {
+      "tool": "review",
+      "op": "merge",
+      "all": true
+    }
+  ],
+  "read_after": [
+    {
+      "tool": "read",
+      "op": "get",
+      "entity": "$site"
+    },
+    {
+      "comment": "who operated it in 2025?",
+      "tool": "read",
+      "op": "get",
+      "entity": "$site",
+      "as_of": "2025-06-01"
+    },
+    {
+      "tool": "read",
+      "op": "history",
+      "entity": "$site",
+      "property": "operator"
+    }
+  ]
+}

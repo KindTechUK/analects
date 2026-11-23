@@ -1,0 +1,88 @@
+merged: 21 claims, 4 entities, 1 events
+channels from the pack: members-api, register-of-interests, divisions, hansard, whip-and-by-elections
+sweep: checked 
+  document https://fenmouth.example/declaration.pdf: fetched, staged 1 claim, 1 event
+  document https://fenmouth.example/scanned-nominations.pdf: error — https://fenmouth.example/scanned-nominations.pdf has no text in it (1 page(s) of PDF): it is probably scanned. Read it yourself and pass the passage you quote with --text-file.
+  document https://harbour-press.example/a: error — https://harbour-press.example/a returned 403. Many sources refuse automated requests; open it yourself and pass the text with --text-file.
+  document https://harbour-press.example/b: error — harbour-press.example refused earlier in this run (https://harbour-press.example/a returned 403. Many sources refuse automated requests; open it yourself and pass the text)
+  searches: 3 unreachable
+merged: 1 claims, 1 events
+
+Cara Moss  [person]  <en_id>
+  name                  Cara Moss  (0.65, 1 source)
+  given_name            Cara  (0.65, 1 source)
+  surname               Moss  (0.65, 1 source)
+  constituency          Fenmouth  (0.85, 1 source)
+  status                sitting  (0.65, 1 source)
+  parliament_member_id  990003  (0.65, 1 source)
+  ! required property not stored: house
+  relations:
+    member_of  Harbour Party
+
+sweep brief harbour-mps (the research prompt):
+RESEARCH BRIEF: The harbour-mps set
+(written 2026-07-10 from what the research record holds; you do not need access to it)
+
+THE TOPIC
+  UK politicians — persons with temporal party/seat/position claims, votes, declared interests, and statements.
+  This run is about the harbour-mps set: sitting MPs who currently take the Harbour Party whip.
+
+WHAT WE HOLD (3) — known already; report one only for something new or different about it
+  Ada Quill (Quayside): sitting
+  Ben Rook: sitting
+  Cara Moss (Fenmouth): sitting
+
+WHAT TO FIND — most needed first
+  1. Ada Quill — house: we hold nothing.
+     - house: missing, and every person needs one
+     What is its house? Quote the words that say it. Why: we hold nothing: find it.
+  2. Ada Quill — party: we hold nothing.
+     - party: missing while sitting
+     What is its party? Quote the words that say it. Why: we hold nothing: find it.
+  3. Ada Quill — status: we hold sitting since 2026-03-02 (https://harbour.example/our-mps).
+     - status: sitting since an unknown date — find when it happened
+     What stage is it at now, and on what date did it reach it? Quote the words that say so, and the date. Why: find the date it reached this stage.
+  4. Ben Rook — house: we hold nothing.
+     - house: missing, and every person needs one
+     What is its house? Quote the words that say it. Why: we hold nothing: find it.
+  5. Ben Rook — party: we hold nothing.
+     - party: missing while sitting
+     What is its party? Quote the words that say it. Why: we hold nothing: find it.
+  6. Ben Rook — status: we hold sitting since 2026-03-02 (https://harbour.example/our-mps).
+     - status: sitting since an unknown date — find when it happened
+     What stage is it at now, and on what date did it reach it? Quote the words that say so, and the date. Why: find the date it reached this stage.
+  7. Cara Moss — house: we hold nothing.
+     - house: missing, and every person needs one
+     What is its house? Quote the words that say it. Why: we hold nothing: find it.
+  8. Cara Moss — party: we hold nothing.
+     - party: missing while sitting
+     What is its party? Quote the words that say it. Why: we hold nothing: find it.
+  9. Cara Moss — status: we hold sitting since 2026-03-02 (https://harbour.example/our-mps).
+     - status: sitting since an unknown date — find when it happened
+     What stage is it at now, and on what date did it reach it? Quote the words that say so, and the date. Why: find the date it reached this stage.
+
+WHERE TO LOOK — the channels, and what earlier runs found there
+  divisions [importer] — never looked at; imported by whoever records this run: nothing to search
+  hansard [importer] — never looked at; imported by whoever records this run: nothing to search
+  members-api [importer] — never looked at; imported by whoever records this run: nothing to search
+  register-of-interests [importer] — never looked at; imported by whoever records this run: nothing to search
+  whip-and-by-elections [press, discovery] — never looked at  DUE
+    how: news of by-elections, defections, suspensions and whip changes affecting Harbour Party
+    playbook: Membership changes faster than the APIs republish: a defection, a suspended whip or a by-election result moves a member in or out of the party days before the record catches up. Search the party's name with 'defect', 'whip', 'resign', 'by-election', and check the Commons library's by-election list. Return each change as a document with the sentences that state it, so it is checked and dated like any other evidence.
+    trap: Reporting says 'has the whip suspended' where the record still shows the party: store the whip status, do not rewrite the party.
+    trap: A new MP is not in the Members API until the return is made: record the source, not the absence.
+    it points at things; find the primary page before reporting a fact from it
+
+ALREADY TRIED — searched recently: nothing new, confirmed as held, or could not be read; try another way or leave it
+  Ben Rook — constituency: unreachable 2026-07-10: https://harbour-press.example/b: harbour-press.example refused earlier in this run (https://harbour-press.example/a returned 403
+  Ada Quill — constituency: unreachable 2026-07-10: https://harbour-press.example/a returned 403
+
+HOW TO ANSWER
+  - Write your findings as a normal report, in your own words and structure.
+  - For every fact, give the URL of the page that states it and, where you can, the exact words it rests on. A search-result snippet or a summary is not a page you read: say so when that is all you have.
+  - A status is a step: give the date it happened, not the date it was reported.
+  - A figure keeps the unit the source writes; a forecast is labelled as one.
+  - Only what is new or different from WHAT WE HOLD needs reporting; a newer or independent source for something we hold is worth giving.
+  - End with a section headed WHERE I LOOKED: every source, search or register you tried, one line each, saying whether it found something, found nothing new, or could not be read (and why: paywall, blocked, a PDF, gone). Add anything you learnt about how to search one of the channels, and any leads you saw and did not follow.
+  - Then a line headed WHAT I USED: the model you ran as and, if your tool shows them, its token counts (input, input read from a cache, output) and how many searches and pages you read. If it shows no counts, say so: "not shown" is an answer, and a guess is not.
+  - Read each page through analects: `analects read <url> --out <file>` and give that file as `text_file`, or, with no shell, read(op="page", url=…) and quote from its `text`. For a document a portal lists, name the page listing it too (`--via`, or via=…). If analects cannot read it, say `unreachable`: do not fetch it another way.

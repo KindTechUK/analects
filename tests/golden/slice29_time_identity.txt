@@ -1,0 +1,46 @@
+refused: entity — hard rule 5: the resolver found 1 existing data_center this may be — <en_id> 'Tamarack Ashburn' (propose, fuzzy: name similarity 1.00, agrees on country, operator, region). Use the existing entity, or if this really is a different one, name it in --rejected-candidates.
+merged: 31 claims, 1 decisions, 6 entities, 4 events
+
+Birchfield Campus  [data_center]  <en_id>
+  name     Birchfield Campus  (0.70, 1 source)
+  country  US  (0.70, 1 source)
+  region   TX  (0.70, 1 source)
+  county   Loma  (0.70, 1 source)
+  status   construction  (0.92, 2 sources)
+
+Birchfield Campus  [data_center]  <en_id>
+  name     Birchfield Campus  (0.70, 1 source)
+  country  US  (0.70, 1 source)
+  region   TX  (0.70, 1 source)
+  county   Loma  (0.70, 1 source)
+  status   announced  (0.70, 1 source)
+           ! unverified update: construction (0.45, 1 source) — loma-news.example
+  relations:
+    developer  Oakridge Compute  [may have ended by 2026-06]
+  verify: status
+  contested: status
+
+history developer:
+2026-06-12  Oakridge Compute  [ended by 2026-06]  valid …–2026-06
+    loma-news.example (reporting, w=0.45) paras 1-2: “Birchfield, announced last July, began construction in 2026…”
+2025-07-24  Oakridge Compute  valid 2025-07-24–…
+    oakridge.example (press_release, w=0.7) para 1: “Oakridge Compute today announced the Birchfield campus in L…”
+
+brief:
+Birchfield Campus  [data_center]  <en_id>
+status: construction (since 2026)
+milestones: announced 2025-07-24 · construction 2026-03
+truth: (none yet — `analects truth <entity> --set "..."`)
+stale:
+  - status: the best source for construction is 96 days old (wants one under 90 while construction) — look for a newer one
+gaps:
+  - no operator, developer or owner is named
+
+find 'Tamarack Sterling campus' [data_center]: match
+  match     alias       1.00  <en_id>  Tamarack Sterling  — same name once normalised: 'Tamarack Sterling'
+  near_miss fuzzy       0.73  <en_id>  Tamarack Ashburn  — name similarity 0.73; agrees on country, region; locality differs: sterling / ashburn
+  near_miss fuzzy       0.64  <en_id>  Tamarack Ashburn Hall Two  — name similarity 0.64; agrees on country, region; locality differs: sterling / ashburn
+  this is it: write to <en_id>
+
+dupes --type data_center:
+no likely duplicates.

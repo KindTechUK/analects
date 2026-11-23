@@ -1,0 +1,66 @@
+[
+ {
+  "ID": 1,
+  "PersonID": 90001,
+  "PartyID": 91,
+  "ValidFromDate": "2021-05-13T00:00:00",
+  "ValidUntilDate": null,
+  "MemberPartyRoles": null
+ },
+ {
+  "ID": 2,
+  "PersonID": 90002,
+  "PartyID": 93,
+  "ValidFromDate": "2021-05-13T00:00:00",
+  "ValidUntilDate": "2025-08-01T00:00:00",
+  "MemberPartyRoles": null
+ },
+ {
+  "ID": 3,
+  "PersonID": 90002,
+  "PartyID": 92,
+  "ValidFromDate": "2025-08-01T00:00:00",
+  "ValidUntilDate": null,
+  "MemberPartyRoles": null
+ },
+ {
+  "ID": 4,
+  "PersonID": 90003,
+  "PartyID": 92,
+  "ValidFromDate": "2026-05-07T00:00:00",
+  "ValidUntilDate": null,
+  "MemberPartyRoles": null
+ },
+ {
+  "ID": 5,
+  "PersonID": 90004,
+  "PartyID": 93,
+  "ValidFromDate": "2016-05-06T00:00:00",
+  "ValidUntilDate": "2026-05-06T00:00:00",
+  "MemberPartyRoles": null
+ },
+ {
+  "ID": 6,
+  "PersonID": 90005,
+  "PartyID": 93,
+  "ValidFromDate": "2011-05-06T00:00:00",
+  "ValidUntilDate": null,
+  "MemberPartyRoles": null
+ },
+ {
+  "ID": 7,
+  "PersonID": 90006,
+  "PartyID": 91,
+  "ValidFromDate": "2026-05-07T00:00:00",
+  "ValidUntilDate": null,
+  "MemberPartyRoles": null
+ },
+ {
+  "ID": 8,
+  "PersonID": 90099,
+  "PartyID": 93,
+  "ValidFromDate": "1999-05-06T00:00:00",
+  "ValidUntilDate": "2003-05-01T00:00:00",
+  "MemberPartyRoles": null
+ }
+]

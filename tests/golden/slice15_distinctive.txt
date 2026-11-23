@@ -1,0 +1,39 @@
+import epoch-data-centers: created 7  updated 52
+refused: event — 'Abilene' appears 11 times in this source, so it does not say where the value came from — a quote that short has to point at one passage to be evidence (hard rule 6). Quote the span that actually states the value, long enough to be found again.
+refused: event — '1 GW' appears 5 times in this source, so it does not say where the value came from — a quote that short has to point at one passage to be evidence (hard rule 6). Quote the span that actually states the value, long enough to be found again.
+merged: 1 claims, 1 events
+
+audit:
+2 sources, 60 events
+  every quote is still present in a capture of its source, and every one of them points at a passage
+
+--- later that week ---
+
+OpenAI Stargate Abilene  [data_center]  <en_id>
+  name              OpenAI Stargate Abilene  (0.40, 1 source)  [unverified]
+  country           US  (0.40, 1 source)  [unverified]
+  region            TX  (0.40, 1 source)  [unverified]
+  locality          Abilene  (0.79, 2 sources)
+  address           5502 Spinks Rd, Abilene, TX 79601  (0.40, 1 source)  [unverified]
+  status            operational  (0.40, 1 source)  [derived]  [unverified]
+                    > expected: operational (0.40, 1 source)
+  it_power_mw       421 MW  (0.40, 1 source)  [unverified]
+                    > expected: 843 MW (0.40, 1 source)
+  grid_capacity_mw  590 MW  (0.40, 1 source)  [unverified]
+                    > expected: 1,180 MW (0.40, 1 source)
+  compute_h100e     509,348 H100-eq  (0.40, 1 source)  [unverified]
+                    > expected: 1,018,696 H100-eq (0.40, 1 source)
+  capex             USD 15,948,322,000  (0.40, 1 source)  [unverified]
+                    > expected: USD 31,934,526,000 (0.40, 1 source)
+  buildings         4  (0.40, 1 source)  [unverified]
+                    > expected: 8 (0.40, 1 source)
+  relations:
+    owner      Oracle
+    tenant     OpenAI
+    developer  Mortenson
+    served_by  American Electric Power
+  verify: name, country, address, region, buildings, status, it_power_mw, grid_capacity_mw, compute_h100e, capex
+
+audit:
+2 sources, 61 events
+  every quote is still present in a capture of its source, and every one of them points at a passage

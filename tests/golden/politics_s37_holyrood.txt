@@ -1,0 +1,66 @@
+import holyrood: created 17  updated 26
+  division S7M-09001: 5 votes cast
+  division S7M-09001.2: 4 votes cast
+  7 questions and motions matched
+import holyrood: unchanged 43
+  10 page(s) read recently, not read again
+  division S7M-09001: 5 votes cast
+  division S7M-09001.2: 4 votes cast
+  7 questions and motions matched
+import councillors: created 6
+  by-elections: Firth Council: 1 since 2022 (Glenside 2025-06-12) (a by-election does not say whose seat it filled: compare the council's own list of councillors for those wards)
+import committee-votes: created 1
+  not linked: 26/0001/PPP (Firth Council) is not held: the vote is recorded, and not yet linked to it
+
+find 'Mackay' [person]: propose
+  propose   fuzzy       1.00  <en_id>  Ross Mackay  — name similarity 1.00
+  propose   fuzzy       1.00  <en_id>  Ruth Mackay  — name similarity 1.00
+  use an existing entity, or create a new one naming these in `--rejected-candidates` (a fuzzy proposal needs a human to decide)
+
+history party:
+2025-08-01  Invented Unionist Party  valid 2025-08-01–…
+    data.parliament.scot (official_record, w=0.85) person 90002 party: “Mackay, Ross (person 90002): Invented Unionist Party, from …”
+2021-05-13  Invented National Party  valid 2021-05-13–2025-08-01
+    data.parliament.scot (official_record, w=0.85) person 90002 party: “Mackay, Ross (person 90002): Invented National Party, from …”
+
+Isla Brodie  [person]  <en_id>
+  name                           Isla Brodie  (0.85, 1 source)
+  aliases                        Brodie, Isla
+  given_name                     Isla  (0.85, 1 source)
+  surname                        Brodie  (0.85, 1 source)
+  house                          scottish_parliament
+  party                          Invented Green Party  (0.85, 1 source)
+  constituency                   Firthmouth  (0.85, 1 source)
+  seat_code                      S16009991
+  scottish_parliament_person_id  90001  (0.85, 1 source)
+  status                         sitting  (0.85, 1 source)
+  relations:
+    cast  Invented Data Hall Moratorium (S7M-09001) (decision=abstain) — 2026-09-16, Invented Data Hall Moratorium (S7M-09001.2) (decision=no) — 2026-09-16
+    made  That the Parliament agrees to a moratorium on planning applications for new invented data… — 2026-09-14, To ask the Scottish Government what assessment it has made of the water use of the propose… — 2026-06-02
+
+query run division_votes:
+date        house                reference    title                                        result          name             party                    seat                    decision
+----------  -------------------  -----------  -------------------------------------------  --------------  ---------------  -----------------------  ----------------------  ---------
+2026-09-16  scottish_parliament  S7M-09001    Invented Data Hall Moratorium (S7M-09001)    passed          Isla Brodie      Invented Green Party     Firthmouth              abstain
+2026-09-16  scottish_parliament  S7M-09001    Invented Data Hall Moratorium (S7M-09001)    passed          Shona Nairn      Invented Green Party     Firth and Glens         abstain
+2026-09-16  scottish_parliament  S7M-09001    Invented Data Hall Moratorium (S7M-09001)    passed          Alasdair Cairns  Invented National Party  Glenside                aye
+2026-09-16  scottish_parliament  S7M-09001    Invented Data Hall Moratorium (S7M-09001)    passed          Ross Mackay      Invented Unionist Party  Firth and Glens         aye
+2026-09-16  scottish_parliament  S7M-09001    Invented Data Hall Moratorium (S7M-09001)    passed          Ruth Mackay      Invented Unionist Party  Firth and Glens         aye
+2026-09-16  scottish_parliament  S7M-09001.2  Invented Data Hall Moratorium (S7M-09001.2)  passed          Alasdair Cairns  Invented National Party  Glenside                aye
+2026-09-16  scottish_parliament  S7M-09001.2  Invented Data Hall Moratorium (S7M-09001.2)  passed          Ross Mackay      Invented Unionist Party  Firth and Glens         aye
+2026-09-16  scottish_parliament  S7M-09001.2  Invented Data Hall Moratorium (S7M-09001.2)  passed          Ruth Mackay      Invented Unionist Party  Firth and Glens         aye
+2026-09-16  scottish_parliament  S7M-09001.2  Invented Data Hall Moratorium (S7M-09001.2)  passed          Isla Brodie      Invented Green Party     Firthmouth              no
+2026-03-04  council              item 5       Planning Committee, 2026-03-04: 26/0001/PPP  motion_carried  Callum Reid      Invented National Party  Firthmouth and Kinloch  amendment
+2026-03-04  council              item 5       Planning Committee, 2026-03-04: 26/0001/PPP  motion_carried  Hamish Doig      Invented National Party  Glenside                amendment
+2026-03-04  council              item 5       Planning Committee, 2026-03-04: 26/0001/PPP  motion_carried  Jean Sutherland  Invented Green Party     Firthmouth and Kinloch  motion
+2026-03-04  council              item 5       Planning Committee, 2026-03-04: 26/0001/PPP  motion_carried  Kirsty Lamb      Invented Green Party     Glenside                motion
+2026-03-04  council              item 5       Planning Committee, 2026-03-04: 26/0001/PPP  motion_carried  Morag Reid       Invented Unionist Party  Firthmouth and Kinloch  motion
+(14 rows)
+
+query run members_by_party:
+party                    sitting
+-----------------------  -------
+Invented Green Party     5
+Invented National Party  3
+Invented Unionist Party  3
+(3 rows)

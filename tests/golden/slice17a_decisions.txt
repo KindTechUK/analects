@@ -1,0 +1,104 @@
+rejected: 1 claims
+merged: 1 events, 7 held for review
+merged: 6 claims, 1 entities
+merged: 1 claims, 1 events
+
+trace:
+Project Lantern  [data_center]  <en_id>
+created from:
+    https://news.example/lantern-dropped
+      reporting, 2026-08-17 · para. 2 · quote checked, capture bc8fb95f08
+      “Documents showed talks of a 40- to 80-megawatt data centre, operated by Kilbrae Compute”
+    staged 2026-09-22T12:00:00 by analyst/mcp (assisted) in <cs_id>
+    merged 2026-09-22T12:00:00 by analyst/mcp (agent) via mcp: named by id — “user: land Project Lantern”
+
+country
+  US  <cl_id>
+      https://news.example/lantern-dropped
+        reporting, 2026-08-17 · para. 2 · quote checked, capture bc8fb95f08
+        “Documents showed talks of a 40- to 80-megawatt data centre, operated by Kilbrae Compute”
+      staged 2026-09-22T12:00:00 by analyst/mcp (assisted) in <cs_id>
+      merged 2026-09-22T12:00:00 by analyst/mcp (agent) via mcp: released with its confirmed entity — “user: land Project Lantern”
+
+county
+  Lantern County  <cl_id>
+      https://news.example/lantern-dropped
+        reporting, 2026-08-17 · para. 2 · quote checked, capture bc8fb95f08
+        “Documents showed talks of a 40- to 80-megawatt data centre, operated by Kilbrae Compute”
+      ! the quote does not contain “Lantern County” — it locates a passage, it does not state this value
+      staged 2026-09-22T12:00:00 by analyst/mcp (assisted) in <cs_id>
+      merged 2026-09-22T12:00:00 by analyst/mcp (agent) via mcp: released with its confirmed entity — “user: land Project Lantern”
+  Lantern County  <cl_id>
+      https://news.example/lantern-dropped
+        reporting, 2026-08-17 · dateline · quote checked, capture bc8fb95f08
+        “LANTERN COUNTY, Va. - A proposed data centre near Millbrook”
+      staged 2026-09-22T12:00:00 by analyst/mcp (assisted) in <cs_id>
+      merged 2026-09-22T12:00:00 by analyst/mcp (user) via mcp: the write policy let it through
+
+it_power_mw
+  40–80 MW  [projection]  <cl_id>
+      https://news.example/lantern-dropped
+        reporting, 2026-08-17 · para. 2 · quote checked, capture bc8fb95f08
+        “Documents showed talks of a 40- to 80-megawatt data centre, operated by Kilbrae Compute”
+      staged 2026-09-22T12:00:00 by analyst/mcp (assisted) in <cs_id>
+      merged 2026-09-22T12:00:00 by analyst/mcp (agent) via mcp: released with its confirmed entity — “user: land Project Lantern”
+  800 MW  [rejected]  <cl_id>
+      https://news.example/lantern-dropped
+        reporting, 2026-08-17 · para. 2 · quote checked, capture bc8fb95f08
+        “Documents showed talks of a 40- to 80-megawatt data centre, operated by Kilbrae Compute”
+      staged 2026-09-22T12:00:00 by analyst/mcp (assisted) in <cs_id>
+      rejected 2026-09-22T12:00:00 by analyst/mcp (agent) via mcp: rejected by id — “misread: the page says 40 to 80 MW, not 800”
+
+name
+  Project Lantern  <cl_id>
+      https://news.example/lantern-dropped
+        reporting, 2026-08-17 · para. 2 · quote checked, capture bc8fb95f08
+        “Documents showed talks of a 40- to 80-megawatt data centre, operated by Kilbrae Compute”
+      ! the quote does not contain “Project Lantern” — it locates a passage, it does not state this value
+      staged 2026-09-22T12:00:00 by analyst/mcp (assisted) in <cs_id>
+      merged 2026-09-22T12:00:00 by analyst/mcp (agent) via mcp: released with its confirmed entity — “user: land Project Lantern”
+
+region
+  VA  <cl_id>
+      https://news.example/lantern-dropped
+        reporting, 2026-08-17 · para. 2 · quote checked, capture bc8fb95f08
+        “Documents showed talks of a 40- to 80-megawatt data centre, operated by Kilbrae Compute”
+      staged 2026-09-22T12:00:00 by analyst/mcp (assisted) in <cs_id>
+      merged 2026-09-22T12:00:00 by analyst/mcp (agent) via mcp: released with its confirmed entity — “user: land Project Lantern”
+
+status
+  rumoured  <cl_id>
+      https://news.example/lantern-dropped
+        reporting, 2026-08-17 · para. 2 · quote checked, capture bc8fb95f08
+        “Documents showed talks of a 40- to 80-megawatt data centre, operated by Kilbrae Compute”
+      staged 2026-09-22T12:00:00 by analyst/mcp (assisted) in <cs_id>
+      merged 2026-09-22T12:00:00 by analyst/mcp (agent) via mcp: released with its confirmed entity — “user: land Project Lantern”
+
+8 claim(s); 2 whose quote does not contain the value; 0 decided before decisions were recorded.
+Names and roles are declared by whoever ran the command, not verified (D44, D47b).
+
+trace --property it_power_mw:
+Project Lantern  [data_center]  <en_id>
+created from:
+    https://news.example/lantern-dropped
+      reporting, 2026-08-17 · para. 2 · quote checked, capture bc8fb95f08
+      “Documents showed talks of a 40- to 80-megawatt data centre, operated by Kilbrae Compute”
+    staged 2026-09-22T12:00:00 by analyst/mcp (assisted) in <cs_id>
+    merged 2026-09-22T12:00:00 by analyst/mcp (agent) via mcp: named by id — “user: land Project Lantern”
+
+it_power_mw
+  40–80 MW  [projection]  <cl_id>
+      https://news.example/lantern-dropped
+        reporting, 2026-08-17 · para. 2 · quote checked, capture bc8fb95f08
+        “Documents showed talks of a 40- to 80-megawatt data centre, operated by Kilbrae Compute”
+      staged 2026-09-22T12:00:00 by analyst/mcp (assisted) in <cs_id>
+      merged 2026-09-22T12:00:00 by analyst/mcp (agent) via mcp: released with its confirmed entity — “user: land Project Lantern”
+  800 MW  [rejected]  <cl_id>
+      https://news.example/lantern-dropped
+        reporting, 2026-08-17 · para. 2 · quote checked, capture bc8fb95f08
+        “Documents showed talks of a 40- to 80-megawatt data centre, operated by Kilbrae Compute”
+      staged 2026-09-22T12:00:00 by analyst/mcp (assisted) in <cs_id>
+      rejected 2026-09-22T12:00:00 by analyst/mcp (agent) via mcp: rejected by id — “misread: the page says 40 to 80 MW, not 800”
+
+2 claim(s); 0 whose quote does not contain the value; 0 decided before decisions were recorded.
+Names and roles are declared by whoever ran the command, not verified (D44, D47b).

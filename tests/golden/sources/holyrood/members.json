@@ -1,0 +1,79 @@
+[
+ {
+  "PersonID": 90001,
+  "PhotoURL": "https://decoy.example/decoy-photo-90001.jpg",
+  "Notes": "",
+  "BirthDate": "1971-02-03T00:00:00",
+  "BirthDateIsProtected": false,
+  "ParliamentaryName": "Brodie, Isla",
+  "PreferredName": "Isla",
+  "GenderTypeID": 3,
+  "IsCurrent": true
+ },
+ {
+  "PersonID": 90002,
+  "PhotoURL": "https://decoy.example/decoy-photo-90002.jpg",
+  "Notes": "",
+  "BirthDate": "1971-02-03T00:00:00",
+  "BirthDateIsProtected": false,
+  "ParliamentaryName": "Mackay, Ross",
+  "PreferredName": "Ross",
+  "GenderTypeID": 3,
+  "IsCurrent": true
+ },
+ {
+  "PersonID": 90003,
+  "PhotoURL": "https://decoy.example/decoy-photo-90003.jpg",
+  "Notes": "",
+  "BirthDate": "1971-02-03T00:00:00",
+  "BirthDateIsProtected": false,
+  "ParliamentaryName": "Mackay, Ruth",
+  "PreferredName": "Ruth",
+  "GenderTypeID": 3,
+  "IsCurrent": true
+ },
+ {
+  "PersonID": 90004,
+  "PhotoURL": "https://decoy.example/decoy-photo-90004.jpg",
+  "Notes": "",
+  "BirthDate": "1971-02-03T00:00:00",
+  "BirthDateIsProtected": false,
+  "ParliamentaryName": "Tait, Ewan",
+  "PreferredName": "Ewan",
+  "GenderTypeID": 3,
+  "IsCurrent": false
+ },
+ {
+  "PersonID": 90005,
+  "PhotoURL": "https://decoy.example/decoy-photo-90005.jpg",
+  "Notes": "",
+  "BirthDate": "1971-02-03T00:00:00",
+  "BirthDateIsProtected": false,
+  "ParliamentaryName": "Cairns, Alasdair",
+  "PreferredName": "Alasdair",
+  "GenderTypeID": 3,
+  "IsCurrent": true
+ },
+ {
+  "PersonID": 90006,
+  "PhotoURL": "https://decoy.example/decoy-photo-90006.jpg",
+  "Notes": "",
+  "BirthDate": "1971-02-03T00:00:00",
+  "BirthDateIsProtected": false,
+  "ParliamentaryName": "Nairn, Shona",
+  "PreferredName": "Shona",
+  "GenderTypeID": 3,
+  "IsCurrent": true
+ },
+ {
+  "PersonID": 90099,
+  "PhotoURL": "https://decoy.example/decoy-photo-90099.jpg",
+  "Notes": "",
+  "BirthDate": "1971-02-03T00:00:00",
+  "BirthDateIsProtected": false,
+  "ParliamentaryName": "Olden, Past",
+  "PreferredName": "Past",
+  "GenderTypeID": 3,
+  "IsCurrent": false
+ }
+]

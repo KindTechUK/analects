@@ -1,0 +1,211 @@
+{
+  "comment": "Slice 18 on the politician pack: a scope is not about data centres. An invented party with three MPs and one who has left it; the scope is everyone holding a current member_of edge to the party, the pack's channels are the Parliament importers with their cadences, and a sweep of the members register turns up one name the graph knows (matched) and one it does not (open). The party's own statement of how many MPs it has is cited, and the plan shows the gap. Invented people only (D29b). Slice 19 adds the generated researcher brief, and shows a channel skipped because this scope has no anchor to fill it in with (D46).",
+  "today": "2026-09-22",
+  "write_policy": "confirm",
+  "documents": {
+    "party": "The Harbour Party has four Members of Parliament: Ada Quill, Ben Rook, Cara Moss and Dev Fenn. Eli Stone left the Harbour Party in May 2026."
+  },
+  "ops": [
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "e",
+      "source": "https://harbour.example/our-mps",
+      "type": "management_statement",
+      "locator": "para. 1",
+      "document": "party",
+      "quote": "The Harbour Party has four Members of Parliament: Ada Quill, Ben Rook, Cara Moss and Dev Fenn."
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "party",
+      "type": "organisation",
+      "from": "$e",
+      "fields": {
+        "name": "Harbour Party",
+        "type": "political_party"
+      },
+      "rejected_candidates": "none"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "ada",
+      "type": "person",
+      "from": "$e",
+      "fields": {
+        "name": "Ada Quill",
+        "given_name": "Ada",
+        "surname": "Quill",
+        "parliament_member_id": "990001"
+      },
+      "edges": {
+        "member_of": "$party"
+      },
+      "rejected_candidates": "none"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "ben",
+      "type": "person",
+      "from": "$e",
+      "fields": {
+        "name": "Ben Rook",
+        "given_name": "Ben",
+        "surname": "Rook",
+        "parliament_member_id": "990002"
+      },
+      "edges": {
+        "member_of": "$party"
+      },
+      "rejected_candidates": "none"
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "cara",
+      "type": "person",
+      "from": "$e",
+      "fields": {
+        "name": "Cara Moss",
+        "given_name": "Cara",
+        "surname": "Moss",
+        "parliament_member_id": "990003"
+      },
+      "edges": {
+        "member_of": "$party"
+      },
+      "rejected_candidates": "none"
+    },
+    {
+      "tool": "write",
+      "op": "event",
+      "as": "left",
+      "source": "https://harbour.example/our-mps",
+      "type": "management_statement",
+      "locator": "para. 2",
+      "document": "party",
+      "quote": "Eli Stone left the Harbour Party in May 2026."
+    },
+    {
+      "tool": "write",
+      "op": "entity",
+      "as": "eli",
+      "type": "person",
+      "from": "$left",
+      "fields": {
+        "name": "Eli Stone",
+        "given_name": "Eli",
+        "surname": "Stone",
+        "parliament_member_id": "990005"
+      },
+      "rejected_candidates": "none"
+    },
+    {
+      "tool": "write",
+      "op": "relation",
+      "subject": "$eli",
+      "edge": "member_of",
+      "object": "$party",
+      "from_event": "$left",
+      "valid_to": "2026-05",
+      "comment": "membership that ended: history, not a current member"
+    },
+    {
+      "tool": "review",
+      "op": "merge",
+      "all": true,
+      "confirm": [
+        "entity"
+      ],
+      "by": "user",
+      "why": "invented fixture people"
+    },
+    {
+      "tool": "write",
+      "op": "scope_add",
+      "name": "harbour-mps",
+      "type": "person",
+      "anchor": "$party",
+      "anchor_edges": [
+        "member_of"
+      ],
+      "criteria": "sitting MPs who currently take the Harbour Party whip"
+    },
+    {
+      "tool": "write",
+      "op": "channels_from_pack",
+      "scope": "harbour-mps"
+    },
+    {
+      "tool": "write",
+      "op": "sweep_record",
+      "scope": "harbour-mps",
+      "results": {
+        "checked": [
+          {
+            "channel": "members-api"
+          }
+        ],
+        "candidates": [
+          {
+            "name": "Ben Rook",
+            "channel": "members-api"
+          },
+          {
+            "name": "Dev Fenn",
+            "channel": "members-api"
+          }
+        ]
+      },
+      "comment": "Ben is a member already; Dev is named by the party and not yet in the graph"
+    },
+    {
+      "tool": "write",
+      "op": "coverage",
+      "scope": "harbour-mps",
+      "count": 4,
+      "from_event": "$e",
+      "qualifier": "Members of Parliament"
+    },
+    {
+      "tool": "review",
+      "op": "merge",
+      "all": true,
+      "by": "agent",
+      "why": "user: land the sweep's evidence"
+    },
+    {
+      "tool": "write",
+      "op": "scope_add",
+      "name": "harbour-by-party",
+      "type": "person",
+      "where": [
+        "party=Harbour Party"
+      ],
+      "criteria": "everyone the record currently shows as a Harbour Party member",
+      "comment": "the same population by a property rather than an anchor: no anchor, so a channel that needs one cannot be filled in"
+    },
+    {
+      "tool": "write",
+      "op": "channels_from_pack",
+      "scope": "harbour-by-party",
+      "comment": "the importers land; the press channel is skipped and says why, rather than silently missing"
+    }
+  ],
+  "read": [
+    {
+      "op": "sweep_plan",
+      "set": "harbour-mps",
+      "comment": "three current members (Eli's membership ended in May), the party's own count of four and a gap of one, Dev Fenn open, and the importers as channels, one checked and the rest due"
+    },
+    {
+      "op": "sweep_brief",
+      "set": "harbour-mps",
+      "channel": "register-of-interests",
+      "comment": "the prompt a researcher is handed for one channel: who belongs, how the register works, what goes wrong with it, the members, and the JSON to return"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+ "from": 0,
+ "records": [
+  {
+   "uid": "P/00072/139",
+   "area_name": "Slough",
+   "location_y": 51.512604,
+   "location_x": -0.583605,
+   "url": "https://planning.agileapplications.co.uk/slough/application-details/53241",
+   "link": "https://www.planit.org.uk/planapplic/Slough/P/00072/139/",
+   "other_fields": {
+    "agent_name": "Mr Decoy Agentperson",
+    "applicant_name": "Decoy Applicantperson",
+    "agent_address": "2 Decoy Road"
+   }
+  }
+ ],
+ "secs_taken": 0.017,
+ "to": 0,
+ "total": 1
+}

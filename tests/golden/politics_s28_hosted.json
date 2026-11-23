@@ -1,0 +1,62 @@
+{
+  "comment": "Slice 28 on the politician pack. Ann (a maintainer) and Ben (a researcher) sign in to the hosted peer with GitHub. Ann records an invented party's members; both then refresh the members' dates at once, and the peer's leases split the work: Ben's scout takes the tasks first, and Ann's refresh is left what nobody holds. Ben's result is recorded, which gives his leases back; Ann accepts it in the queue; the peer publishes each person's work, signed for them, and CI accepts it (D51b, D51c, D51d). Invented people (D29b).",
+  "today": "2026-09-25",
+  "as": "ann",
+  "write_policy": "auto",
+  "documents": {
+    "party": "The Harbour Party's Members of Parliament are Ada Quill, MP for Saltmarsh, and Cara Moss, MP for Eastmere.",
+    "local": "Ada Quill has been the MP for Saltmarsh since 5 July 2024."
+  },
+  "ops": [
+    {"op": "contributors", "people": {"ann": "maintainer", "ben": "researcher"},
+     "agents": {"ann/claude": ["*"], "ann/scout": ["*"], "ben/claude": ["*"], "ben/scout": ["*"]},
+     "probation_rows": 0},
+    {"op": "peer", "name": "kg-host", "github": {"ann": "ann-gh", "ben": "ben-gh"}},
+
+    {"tool": "write", "op": "event", "as": "e", "signed_in": "ann",
+     "source": "https://harbour.example/our-mps", "type": "management_statement",
+     "locator": "para. 1", "document": "party",
+     "quote": "The Harbour Party's Members of Parliament are Ada Quill, MP for Saltmarsh, and Cara Moss, MP for Eastmere.",
+     "published_at": "2026-09-01"},
+    {"tool": "write", "op": "entity", "as": "ada", "signed_in": "ann", "type": "person", "from": "$e",
+     "fields": {"name": "Ada Quill", "given_name": "Ada", "surname": "Quill", "house": "commons",
+                "status": "sitting", "party": "Harbour Party", "constituency": "Saltmarsh",
+                "parliament_member_id": "990001"}, "rejected_candidates": "none"},
+    {"tool": "write", "op": "entity", "as": "cara", "signed_in": "ann", "type": "person", "from": "$e",
+     "fields": {"name": "Cara Moss", "given_name": "Cara", "surname": "Moss", "house": "commons",
+                "status": "sitting", "party": "Harbour Party", "constituency": "Eastmere",
+                "parliament_member_id": "990003"}, "rejected_candidates": "none"},
+    {"tool": "review", "op": "merge", "signed_in": "ann", "all": true, "confirm": ["entity"],
+     "by": "user", "why": "user: the party's page"},
+
+    {"tool": "write", "op": "refresh_claim", "signed_in": "ben", "type": "person",
+     "props": ["status"], "researcher": "scout", "lines": 1,
+     "comment": "Ben's scout takes the tasks first"},
+    {"tool": "write", "op": "refresh_claim", "signed_in": "ann", "type": "person",
+     "props": ["status"], "researcher": "scout", "lines": 2,
+     "comment": "Ann's refresh is left what nobody holds: nothing, here"},
+    {"tool": "read", "op": "whoami", "signed_in": "ben", "who": "ann/scout",
+     "expect_error": "signed in as ben"},
+
+    {"tool": "write", "op": "refresh_record", "signed_in": "ben", "lines": 4,
+     "results": {"researcher": "scout", "refresh": {"target": {"type": "person"}, "props": ["status"]},
+                 "outcomes": [{"entity": "$ada", "property": "status", "outcome": "updated"},
+                              {"entity": "$cara", "property": "status", "outcome": "nothing_newer",
+                               "note": "no dated source"}],
+                 "documents": [{"url": "https://saltmarsh-gazette.example/ada", "source_type": "reporting",
+                                "published_at": "2026-09-20", "document": "local",
+                                "mentions": [{"entity_text": "Ada Quill", "type": "person",
+                                              "property": "status", "value": "sitting",
+                                              "valid_from": "2024-07-05", "locator": "para. 1",
+                                              "quote": "Ada Quill has been the MP for Saltmarsh since 5 July 2024."}]}]}},
+    {"tool": "write", "op": "refresh_claim", "signed_in": "ann", "type": "person",
+     "props": ["status"], "researcher": "scout", "lines": 2,
+     "comment": "Ben's leases are back; Cara was searched and is held back as nothing newer"},
+    {"tool": "review", "op": "decide", "signed_in": "ann", "action": "accept",
+     "support": ["supported"], "by": "user", "why": "user: dated by the local paper"},
+    {"op": "peer_publish"}
+  ],
+  "read": [
+    {"op": "brief", "entity": "$ada"}
+  ]
+}

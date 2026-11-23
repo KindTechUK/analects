@@ -1,0 +1,33 @@
+merged: 9 claims, 2 entities, 1 events
+
+check:
+  refused 2  unmatchable 1  stale 1  alongside 1  corroborates 2
+  stale        Abilene it_power_mw=200
+               we hold it_power_mw = 421 MW
+  corroborates Abilene status=construction
+               status is already construction; a second source helps
+  alongside    Abilene buildings=8
+               we hold buildings = 4 as of 2026-06-01; a projection does not displace it
+  corroborates Abilene operator=Crusoe
+               operator is already Crusoe; a second source helps
+  refused      Abilene grid_capacity_mw=1.2 GW
+               this quote is not in the document. Re-read it and copy the exact words, or drop the claim.
+  refused      Abilene cooling_type=hyperbolic
+               mention 6: 'hyperbolic' is not a value of cooling_type. Allowed: air, liquid, hybrid, unknown
+  unmatchable  Abilene West country=US
+               'Abilene West' may be 'Abilene' (<en_id>, propose on fuzzy) — a person decides, then run this again
+  -> 8 op(s)
+
+--- later that week ---
+write --ops: 4 event, 3 claim, 1 relation
+
+review:
+<cs_id>  analyst (human)  (4 events, 4 claims)  — 1 waiting
+  Abilene  [data_center]
+      4 event(s) from crusoe.test  — every quote checked
+    ? <cl_id>  it_power_mw: 421 MW → 200 MW
+        ← disagrees with what we hold: it_power_mw is 421 MW
+      <cl_id>  buildings: 8 [expected], current stays 4
+      2 value(s) confirmed as they stand
+
+1 row(s) wait for you. `analects merge --all` applies everything that does not, `analects merge <id>` lands one you have looked at, `analects reject <id> --why "..."` drops it.

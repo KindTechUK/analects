@@ -1,0 +1,105 @@
+{
+ "comment": "Slice 36 on the politician pack (D61): an INVENTED MP declares a donation from an invented company. The register, replayed from invented responses, says a second company controls the donor, and that one individual controls that company: counted, with what control, and never named. `kg path` then runs from the MP to the company behind the donor. Invented people only (D29b); every person in the responses is a decoy the graph must not hold.",
+ "today": "2026-09-29",
+ "write_policy": "auto",
+ "fetch": "record",
+ "pages": {
+  "https://api.company-information.service.gov.uk/company/SC700500": "sources/companies-house-api/SC700500.json",
+  "https://api.company-information.service.gov.uk/company/SC700500/persons-with-significant-control?items_per_page=100": "sources/companies-house-api/SC700500-psc.json",
+  "https://api.company-information.service.gov.uk/company/SC700500/officers?items_per_page=100": "sources/companies-house-api/SC700500-officers.json",
+  "https://api.company-information.service.gov.uk/company/SC700501": "sources/companies-house-api/SC700501.json",
+  "https://api.company-information.service.gov.uk/company/SC700501/persons-with-significant-control?items_per_page=100": "sources/companies-house-api/SC700501-psc.json",
+  "https://api.company-information.service.gov.uk/company/SC700501/officers?items_per_page=100": "sources/companies-house-api/SC700501-officers.json"
+ },
+ "documents": {
+  "register": "Ada Quill, MP for Quayside. Donation of £5,000 from Invented Harbour Trading Ltd, registered 3 March 2026."
+ },
+ "ops": [
+  {
+   "tool": "write",
+   "op": "event",
+   "as": "e",
+   "source": "https://parliament.example/interests/ada-quill",
+   "type": "official_record",
+   "locator": "donations",
+   "document": "register",
+   "quote": "Donation of £5,000 from Invented Harbour Trading Ltd, registered 3 March 2026",
+   "published_at": "2026-03-03"
+  },
+  {
+   "tool": "write",
+   "op": "entity",
+   "as": "ada",
+   "type": "person",
+   "from": "$e",
+   "fields": {
+    "name": "Ada Quill",
+    "given_name": "Ada",
+    "surname": "Quill",
+    "parliament_member_id": "990001",
+    "constituency": "Quayside",
+    "status": "sitting"
+   },
+   "rejected_candidates": "none"
+  },
+  {
+   "tool": "write",
+   "op": "entity",
+   "as": "donor",
+   "type": "organisation",
+   "from": "$e",
+   "fields": {
+    "name": "Invented Harbour Trading Ltd",
+    "type": "company"
+   },
+   "rejected_candidates": "none"
+  },
+  {
+   "tool": "write",
+   "op": "entity",
+   "as": "gift",
+   "type": "interest",
+   "from": "$e",
+   "fields": {
+    "summary": "Donation of £5,000 from Invented Harbour Trading Ltd",
+    "category": "donation",
+    "registered_at": "2026-03-03",
+    "donor_name": "Invented Harbour Trading Ltd"
+   },
+   "edges": {
+    "declared_by": "$ada",
+    "donor": "$donor"
+   },
+   "rejected_candidates": "none"
+  },
+  {
+   "tool": "review",
+   "op": "merge",
+   "all": true,
+   "confirm": [
+    "entity"
+   ],
+   "by": "user",
+   "why": "invented fixture people"
+  },
+  {
+   "tool": "write",
+   "op": "import",
+   "name": "companies-house-api",
+   "path": "sources/companies-house-api/harbour.yaml",
+   "published_at": "2026-09-29",
+   "comment": "by number: the donor, and up its chain"
+  }
+ ],
+ "read": [
+  {
+   "op": "path",
+   "entity": "Ada Quill",
+   "to": "INVENTED HARBOUR GROUP LTD"
+  },
+  {
+   "op": "get",
+   "entity": "INVENTED HARBOUR GROUP LTD"
+  }
+ ]
+}

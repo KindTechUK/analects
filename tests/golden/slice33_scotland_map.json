@@ -1,0 +1,174 @@
+{
+ "comment": "Slice 33: a map, and what the developer says (D58). The same two chains as slice 32, now with PlanIt's point for each application (an aggregator, cited as one, of which only the identifier, place and link are kept: the invented agent in its record never lands) and the documents tab, whose planning statement, design and access statement, EIA summary, technical review and SEPA response become leads on the site; the drawings, and the invented residents' letters planted in the capture, do not. Each site is placed at its earliest application's point, derived. Edinburgh's documents tab was not readable when captured, and is noted. Then a research run records an INVENTED planning statement for Larbert (never a real one's words): floorspace, height, backup fuel, and permanent jobs as a forecast. The brief shows them beside the derived point; the next prompt lists the documents still to read.",
+ "today": "2026-07-01",
+ "write_policy": "auto",
+ "fetch": "record",
+ "pages": {
+  "https://www.dpea.scotland.gov.uk/CaseDetails.aspx?ID=128582": "sources/scotland/dpea-128582.html",
+  "https://edevelopment.falkirk.gov.uk/online/applicationDetails.do?keyVal=TFY4B9HC05J00&activeTab=summary": "sources/scotland/falkirk-larbert-summary.html",
+  "https://edevelopment.falkirk.gov.uk/online/applicationDetails.do?keyVal=TFY4B9HC05J00&activeTab=dates": "sources/scotland/falkirk-larbert-dates.html",
+  "https://edevelopment.falkirk.gov.uk/online/applicationDetails.do?keyVal=TFY4B9HC05J00&activeTab=neighbourComments": "sources/scotland/falkirk-larbert-comments.html",
+  "https://edevelopment.falkirk.gov.uk/online/applicationDetails.do?keyVal=TFY4B9HC05J00&activeTab=details": "sources/scotland/falkirk-larbert-details.html",
+  "https://citydev-portal.edinburgh.gov.uk/idoxpa-web/applicationDetails.do?keyVal=T16TBMEWJO800&activeTab=summary": "sources/scotland/edinburgh-gyle-summary.html",
+  "https://citydev-portal.edinburgh.gov.uk/idoxpa-web/applicationDetails.do?keyVal=T16TBMEWJO800&activeTab=dates": "sources/scotland/edinburgh-gyle-dates.html",
+  "https://citydev-portal.edinburgh.gov.uk/idoxpa-web/applicationDetails.do?keyVal=T16TBMEWJO800&activeTab=neighbourComments": "sources/scotland/edinburgh-gyle-comments.html",
+  "https://citydev-portal.edinburgh.gov.uk/idoxpa-web/applicationDetails.do?keyVal=T16TBMEWJO800&activeTab=details": "sources/scotland/edinburgh-gyle-details.html",
+  "https://www.planit.org.uk/api/applics/json?id_match=P%2F26%2F0237%2FFUL&auth=Falkirk": "sources/scotland/falkirk-larbert-planit.json",
+  "https://www.planit.org.uk/api/applics/json?id_match=25%2F04239%2FPPP&auth=Edinburgh": "sources/scotland/edinburgh-gyle-planit.json",
+  "https://edevelopment.falkirk.gov.uk/online/applicationDetails.do?keyVal=TFY4B9HC05J00&activeTab=documents": "sources/scotland/falkirk-larbert-documents.html"
+ },
+ "ops": [
+  {
+   "tool": "write",
+   "op": "event",
+   "as": "l",
+   "source": "https://edevelopment.falkirk.gov.uk/online/applicationDetails.do?keyVal=TFY4B9HC05J00&activeTab=map",
+   "type": "official_record",
+   "locator": "Address",
+   "document": "larbert",
+   "quote": "Land To The North East Of Glenbervie Nursery Stirling Road Larbert",
+   "published_at": "2026-06-01"
+  },
+  {
+   "tool": "write",
+   "op": "entity",
+   "type": "data_center",
+   "from": "$l",
+   "fields": {
+    "name": "Larbert data centre",
+    "country": "GB",
+    "region": "Scotland",
+    "locality": "Larbert"
+   },
+   "rejected_candidates": "none",
+   "comment": "research makes the site, from a source that places it; the importer only attaches applications"
+  },
+  {
+   "tool": "write",
+   "op": "event",
+   "as": "g",
+   "source": "https://citydev-portal.edinburgh.gov.uk/idoxpa-web/applicationDetails.do?keyVal=T16TBMEWJO800&activeTab=map",
+   "type": "official_record",
+   "locator": "Address",
+   "document": "gyle",
+   "quote": "1 Redheughs Avenue, Edinburgh",
+   "published_at": "2026-06-01"
+  },
+  {
+   "tool": "write",
+   "op": "entity",
+   "type": "data_center",
+   "from": "$g",
+   "fields": {
+    "name": "South Gyle data centre",
+    "country": "GB",
+    "region": "Scotland",
+    "locality": "Edinburgh"
+   },
+   "rejected_candidates": "none"
+  },
+  {
+   "tool": "review",
+   "op": "merge",
+   "all": true,
+   "confirm": [
+    "entity"
+   ],
+   "by": "user",
+   "why": "the two sites"
+  },
+  {
+   "tool": "write",
+   "op": "import",
+   "name": "scottish-planning",
+   "path": "sources/scotland/applications.yaml",
+   "published_at": "2026-07-01"
+  },
+  {
+   "tool": "write",
+   "op": "scope_add",
+   "name": "scotland-data-centres",
+   "type": "data_center",
+   "where": [
+    "country=GB",
+    "region=Scotland"
+   ],
+   "criteria": "Proposed and operating data centres in Scotland, at any planning stage"
+  },
+  {
+   "tool": "write",
+   "op": "sweep_record",
+   "scope": "scotland-data-centres",
+   "comment": "an invented statement, shaped like Larbert's: what it leaves out (generators, water, heat) is not a claim",
+   "results": {
+    "documents": [
+     {
+      "url": "https://edevelopment.falkirk.gov.uk/online/files/0347A2A95EB37E5CB986E4312FF09B26/pdf/P_26_0237_FUL-Planning_Statement-1644123.pdf",
+      "source_type": "management_statement",
+      "published_at": "2026-05-29",
+      "document": "statement",
+      "mentions": [
+       {
+        "entity_text": "Larbert data centre",
+        "type": "data_center",
+        "property": "floorspace_m2",
+        "value": "~120000",
+        "quote": "Gross Internal Area of approximately 120,000 square meters",
+        "locator": "planning statement"
+       },
+       {
+        "entity_text": "Larbert data centre",
+        "type": "data_center",
+        "property": "height_m",
+        "value": "24 m",
+        "quote": "buildings 24 metres high",
+        "locator": "planning statement"
+       },
+       {
+        "entity_text": "Larbert data centre",
+        "type": "data_center",
+        "property": "backup_fuel",
+        "value": "diesel, a 48-hour supply",
+        "quote": "Underground diesel storage will hold a 48-hour supply",
+        "locator": "planning statement"
+       },
+       {
+        "entity_text": "Larbert data centre",
+        "type": "data_center",
+        "property": "jobs_operational",
+        "value": "~1300",
+        "quote": "around 1,300 permanent jobs",
+        "locator": "planning statement",
+        "kind": "projection"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "tool": "review",
+   "op": "merge",
+   "all": true,
+   "by": "user",
+   "why": "the statement's figures, read"
+  }
+ ],
+ "read": [
+  {
+   "op": "get",
+   "entity": "Larbert data centre",
+   "comment": "the derived point, and the developer's figures, a forecast marked as one"
+  },
+  {
+   "op": "sweep_brief",
+   "set": "scotland-data-centres",
+   "comment": "the documents still to read are the next run's leads"
+  }
+ ],
+ "documents": {
+  "larbert": "Address: Land To The North East Of Glenbervie Nursery Stirling Road Larbert",
+  "gyle": "Address: 1 Redheughs Avenue, Edinburgh",
+  "statement": "GRID REFERENCE: X 285000, Y 683700\n4.1 The campus will have a Gross Internal Area of approximately 120,000 square meters and buildings 24 metres high.\n4.2 Underground diesel storage will hold a 48-hour supply for backup generators.\n6.3 Once operational it will support around 1,300 permanent jobs.\n"
+ }
+}

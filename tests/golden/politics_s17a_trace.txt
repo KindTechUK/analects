@@ -1,0 +1,55 @@
+import parliament-member: created 14  updated 9
+merged: 84 claims, 14 entities, 23 events
+import parliament-interests: updated 1  created 5
+
+trace --property name:
+Karl Turner  [person]  <en_id>
+created from:
+    https://members-api.parliament.uk/api/Members/4030
+      official_record, 2026-09-21 · member 4030 · quote checked, capture f3768e96dd
+      “{ "id": 4030, "nameListAs": "Turner, Karl", "nameDisplayAs": "Karl Turner", "nameFullTitle": "Karl Turner MP"…”
+    staged 2026-09-22T12:00:00 by analyst/mcp (assisted) in <cs_id> “import parliament-member”
+    merged 2026-09-22T12:00:00 by analyst/mcp (user) via mcp: the write policy let it through — “read the member record against the Members API page”
+
+name
+  Karl Turner  <cl_id>
+      https://members-api.parliament.uk/api/Members/4030
+        official_record, 2026-09-21 · member 4030 · quote checked, capture f3768e96dd
+        “{ "id": 4030, "nameListAs": "Turner, Karl", "nameDisplayAs": "Karl Turner", "nameFullTitle": "Karl Turner MP"…”
+      staged 2026-09-22T12:00:00 by analyst/mcp (assisted) in <cs_id> “import parliament-member”
+      merged 2026-09-22T12:00:00 by analyst/mcp (user) via mcp: the write policy let it through — “read the member record against the Members API page”
+
+1 claim(s); 0 whose quote does not contain the value; 0 decided before decisions were recorded.
+Names and roles are declared by whoever ran the command, not verified (D44, D47b).
+
+trace --property party:
+Karl Turner  [person]  <en_id>
+created from:
+    https://members-api.parliament.uk/api/Members/4030
+      official_record, 2026-09-21 · member 4030 · quote checked, capture f3768e96dd
+      “{ "id": 4030, "nameListAs": "Turner, Karl", "nameDisplayAs": "Karl Turner", "nameFullTitle": "Karl Turner MP"…”
+    staged 2026-09-22T12:00:00 by analyst/mcp (assisted) in <cs_id> “import parliament-member”
+    merged 2026-09-22T12:00:00 by analyst/mcp (user) via mcp: the write policy let it through — “read the member record against the Members API page”
+
+party
+  Independent  valid 2026-03-31–…  <cl_id>
+      https://members-api.parliament.uk/api/Members/4030
+        official_record, 2026-09-21 · biography.partyAffiliations[0] · quote checked, capture f3768e96dd
+        “{ "house": 1, "name": "Independent", "id": 8, "startDate": "2026-03-31T00:00:00", "endDate": null, "additiona…”
+      staged 2026-09-22T12:00:00 by analyst/mcp (assisted) in <cs_id> “import parliament-member”
+      merged 2026-09-22T12:00:00 by analyst/mcp (user) via mcp: the write policy let it through — “read the member record against the Members API page”
+  Labour  valid 2010-05-06–2026-03-31  <cl_id>
+      https://members-api.parliament.uk/api/Members/4030
+        official_record, 2026-09-21 · biography.partyAffiliations[1] · quote checked, capture f3768e96dd
+        “{ "house": 1, "name": "Labour", "id": 15, "startDate": "2010-05-06T00:00:00", "endDate": "2026-03-31T00:00:00…”
+      staged 2026-09-22T12:00:00 by analyst/mcp (assisted) in <cs_id> “import parliament-member”
+      merged 2026-09-22T12:00:00 by analyst/mcp (user) via mcp: the write policy let it through — “read the member record against the Members API page”
+  Independent  valid 2026-09-21–…  <cl_id>
+      https://interests-api.parliament.uk/api/v1/Interests?MemberId=4030&ExpandChildInterests=False&Take=20&SortOrder=PublishingDateDescending&Skip=0
+        official_record, 2026-09-21 · items[0].member · quote checked, capture 35243632a3
+        “{ "id": 4030, "nameDisplayAs": "Karl Turner", "nameListAs": "Turner, Karl", "house": "Commons", "memberFrom":…”
+      staged 2026-09-22T12:00:00 by analyst/mcp (assisted) in <cs_id> “import parliament-interests”
+      merged 2026-09-22T12:00:00 by analyst/mcp (agent) via mcp: an import merged it — “import parliament-interests”
+
+3 claim(s); 0 whose quote does not contain the value; 0 decided before decisions were recorded.
+Names and roles are declared by whoever ran the command, not verified (D44, D47b).

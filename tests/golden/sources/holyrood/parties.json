@@ -1,0 +1,35 @@
+[
+ {
+  "ID": 91,
+  "Abbreviation": "IGP",
+  "ActualName": "Invented Green Party",
+  "PreferredName": "Invented Green Party",
+  "Notes": "",
+  "ValidFromDate": "1999-05-01T00:00:00",
+  "ValidUntilDate": null,
+  "MemberParties": null,
+  "PartyRoles": null
+ },
+ {
+  "ID": 92,
+  "Abbreviation": "IUP",
+  "ActualName": "Invented Unionist Party",
+  "PreferredName": "Invented Unionist Party",
+  "Notes": "",
+  "ValidFromDate": "1999-05-01T00:00:00",
+  "ValidUntilDate": null,
+  "MemberParties": null,
+  "PartyRoles": null
+ },
+ {
+  "ID": 93,
+  "Abbreviation": "INP",
+  "ActualName": "Invented National Party",
+  "PreferredName": "Invented National Party",
+  "Notes": "",
+  "ValidFromDate": "1999-05-01T00:00:00",
+  "ValidUntilDate": null,
+  "MemberParties": null,
+  "PartyRoles": null
+ }
+]

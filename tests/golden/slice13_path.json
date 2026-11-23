@@ -1,0 +1,94 @@
+{
+  "comment": "Slice 13: what connects these two, and what does not. Three slices running ended on a connection nobody could ask about — slice 9 left a campus and a grid queue side by side, slice 10 put an MP's declared donor and a company register entry on one node and left the join invisible unless you read both pages. The graph held the chain the whole time and nothing could walk it. `kg path` walks it. An edge is a claim (D9b), so a path is a chain of claims: every hop carries its own evidence and its own confidence, and the number reported is the WEAKEST hop rather than a product, because that is the one a person can go and check (D40). Four sources here, none of which knows about any other: the company register, the connection queue, the Members API and one MP's Register of Interests.",
+  "today": "2026-09-22",
+  "write_policy": "auto",
+  "ops": [
+    {
+      "tool": "write",
+      "op": "import",
+      "name": "companies-house",
+      "path": "sources/companies-house/basic-subset.csv",
+      "published_at": "2026-09-01",
+      "comment": "the register first, deliberately: with it loaded, every later customer and donor name resolves against a company that already exists. The other order works and asks more questions (D40e)"
+    },
+    {
+      "tool": "write",
+      "op": "import",
+      "name": "neso-tec",
+      "path": "sources/neso/tec-newarthill.json",
+      "published_at": "2026-09-22"
+    },
+    {
+      "tool": "write",
+      "op": "import",
+      "name": "parliament-member",
+      "path": "sources/members-api/4030.json",
+      "published_at": "2026-09-21"
+    },
+    {
+      "tool": "write",
+      "op": "import",
+      "name": "parliament-interests",
+      "path": "sources/interests-api/4030-interests.json",
+      "published_at": "2026-09-21"
+    }
+  ],
+  "read": [
+    {
+      "op": "path",
+      "entity": "Karl Turner",
+      "to": "NEIL HUDGELL LIMITED",
+      "comment": "THE SLICE. Two hops across two sources that have never heard of each other: the Register of Members' Financial Interests says an MP received £3,000 from a company, and Companies House says that company exists and has a number. Neither document mentions the other. The chain is 0.85 at its weakest — one source per hop, each a primary register"
+    },
+    {
+      "op": "path",
+      "entity": "Karl Turner",
+      "to": "Shadow Solicitor General",
+      "comment": "and the same question about a connection that has ENDED. Karl Turner held eight shadow posts and holds none of them today, so today there is no path: an expired edge is not a current connection (D40b)"
+    },
+    {
+      "op": "path",
+      "entity": "Karl Turner",
+      "to": "Shadow Solicitor General",
+      "as_of": "2015-06-01",
+      "comment": "the same walk, on the date it was true. This is the two-clock design earning its keep on relations: nothing was rewritten, the question was asked of a different day"
+    },
+    {
+      "op": "path",
+      "entity": "Newarthill Energy Park",
+      "to": "DALZELL (NEWARTHILL) LIMITED",
+      "comment": "the queue and the register meet on the company that holds the connection: one hop, from the queue row to the company the register knows by number. Two sources, and the join is the company name — which is why the register goes in first"
+    },
+    {
+      "op": "path",
+      "entity": "Newarthill Energy Park",
+      "to": "APATURA BATTERY LTD",
+      "comment": "and the question slice 10 could not close, asked directly. Nothing connects the Newarthill connection to an Apatura company — not because the walk was lazy, but because no source states a link. A shared registered office would have 'connected' sixty-one unrelated companies, which is exactly why an address is not an edge (D37b)"
+    }
+  ],
+  "then": [
+    {
+      "tool": "write",
+      "op": "import",
+      "name": "parliament-votes",
+      "path": "sources/commonsvotes-api/division-2417.json",
+      "published_at": "2026-09-22",
+      "comment": "now make the graph crowded: eighty-three members voting in one division"
+    }
+  ],
+  "read_after": [
+    {
+      "op": "path",
+      "entity": "Ruth Jones",
+      "to": "Liam Conlon",
+      "comment": "and here is what a graph walker gets wrong if it is not careful. These two are two hops apart — and so is every other pair of the eighty-three, because they were all in the same room. The route is real and it is not a link, so it is disclosed as what it is: how many others reach the node the same way, and what the crowd means (D40d). The vote each of them cast rides along on the hop"
+    },
+    {
+      "op": "path",
+      "entity": "Ruth Jones",
+      "to": "Liam Conlon",
+      "max_degree": 12,
+      "comment": "and asked to refuse crowded nodes, the same question has no answer. Which is the correct answer to 'is there a connection between these two MPs beyond both turning up'"
+    }
+  ]
+}
