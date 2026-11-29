@@ -1,6 +1,37 @@
 # Analects
 
-**A research knowledge graph where every value cites a source.**
+**An open research record: what you and your agents find, kept per entity in the source's own words, with every change on file.**
+
+[Docs](https://kindtechuk.github.io/analects/) · [Questions and ideas](https://github.com/KindTechUK/uk-open-data/discussions) · [Contribute](CONTRIBUTING.md)
+
+[Billy: Discussions is off on every Kindtech repo today. Turn it on in uk-open-data before this merges, or this link leads nowhere.]
+
+```text
+$ analects check sources/apatura/ravenscraig-the-project.txt --source https://consult.apatura.energy/ravenscraig/the-project ...
+check https://consult.apatura.energy/ravenscraig/the-project  [management_statement]  refused 1  new 2
+
+refused — not staged — the document does not support this
+  Ravenscraig capex=GBP 3.9bn
+      this quote is not in the document. Re-read it and copy the exact words, or drop the claim.
+```
+
+From [`examples/uk-data-centres.sh`](examples/uk-data-centres.sh), which runs on saved pages with no network. Every headline reports a £3.9bn investment in the campus. The developer's own page does not say it, so Analects refuses to record it from that page.
+
+## Try it
+
+You need [uv](https://docs.astral.sh/uv/) and Python 3.11 or newer.
+
+```bash
+uv tool install "git+https://github.com/KindTechUK/analects"
+analects init --me <your-handle>
+analects schema test
+```
+
+Then connect your agent — `claude mcp add analects -- analects mcp` for Claude Code — and read
+[your first research run](docs/getting-started/first-research-run.md). To watch it work first, run
+the example above from a clone: `uv sync`, then `bash examples/uk-data-centres.sh`.
+
+## About
 
 Analects is for research that has to stand up: who is building which data centre, which
 company is behind it, how a representative voted, what a register says now and
@@ -12,17 +43,6 @@ contests it, and the history stays readable.
 
 It runs as a CLI and as an MCP server, so it works with Claude Code, Claude
 Desktop, claude.ai (through a hosted peer) and any MCP client.
-
-## Install
-
-```bash
-uv tool install "git+https://github.com/KindTechUK/analects"
-analects init --me <your-handle>
-analects schema test
-```
-
-Then connect your agent — `claude mcp add analects -- analects mcp` for Claude Code — and read
-[your first research run](docs/getting-started/first-research-run.md).
 
 ## What it does
 
