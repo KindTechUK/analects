@@ -1,6 +1,8 @@
 # Shared plumbing for the demos. Each demo builds a fresh graph in a temporary
 # directory from the sources captured in tests/golden/sources/, so running one
-# never touches your own graph.db and never makes a network request.
+# never touches your own graph.db and never makes a network request. The
+# directory is removed when the demo ends, unless ANALECTS_DEMO_DIR names one
+# to keep.
 
 set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -8,7 +10,12 @@ SOURCES="$ROOT/tests/golden/sources"
 DEMOS="$ROOT/examples"
 ANALECTS="${ANALECTS:-uv run --project $ROOT --quiet analects}"
 
-WORK="${ANALECTS_DEMO_DIR:-$(mktemp -d)}"
+if [ -n "${ANALECTS_DEMO_DIR:-}" ]; then
+    WORK="$ANALECTS_DEMO_DIR"
+else
+    WORK="$(mktemp -d)"
+    trap 'rm -rf "$WORK"' EXIT
+fi
 mkdir -p "$WORK"
 export ANALECTS_DB="$WORK/graph.db"
 export ANALECTS_CONFIG="$WORK/analects.yaml"

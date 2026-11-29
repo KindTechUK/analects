@@ -22,9 +22,13 @@ It says where each thing is:
 
 | What | Where | Change it with |
 | --- | --- | --- |
-| the graph (`graph.db`, SQLite) | the current folder, or the nearest one above it that has a `graph.db` | `--db`, `$ANALECTS_DB` |
+| the graph (`graph.db`, SQLite) | the nearest folder, starting at the current one, that has a `packs/` folder or a `graph.db`; the current folder if none does | `--db`, `$ANALECTS_DB` |
 | the config (`analects.yaml`) | `~/.analects/analects.yaml` | `$ANALECTS_CONFIG` |
 | the packs | the ones Analects ships with, plus a project's own `packs/` folder (`analects schema new`) | `$ANALECTS_PACKS` |
+
+Any folder called `packs/` counts, even one that holds no Analects packs, so the
+graph can land in a folder above the one you are in. `analects init` prints the path
+it chose: check it.
 
 Analects was called kg. An old `~/.kg/kg.yaml`, the `kg` command and any `$KG_…`
 setting still work; a `$ANALECTS_…` setting wins over its `$KG_…` twin

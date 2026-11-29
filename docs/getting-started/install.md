@@ -19,7 +19,7 @@ votes, statements) — ship with it. Check they load:
 
 ```bash
 analects schema test
-# 3 packs load; 12 entity types; 17 fixtures well-formed
+# 3 packs load; 12 entity types; 20 fixtures well-formed
 ```
 
 ## Optional extras
