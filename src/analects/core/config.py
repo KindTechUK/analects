@@ -112,7 +112,7 @@ def packs_dir(override: str | None = None) -> Path:
     if env_set("PACKS"):
         return Path(env("PACKS"))
     local = repo_root() / "packs"
-    return local if local.is_dir() else builtin_packs()
+    return local if holds_packs(local) else builtin_packs()
 
 
 def pack_roots(override: str | None = None) -> list[Path]:
@@ -161,12 +161,18 @@ def builtin_packs() -> Path:
     return Path(__file__).resolve().parents[1] / "packs" / "builtin"
 
 
+def holds_packs(folder: Path) -> bool:
+    """True when `folder` is a project's packs folder: it holds at least one pack,
+    a `<name>@<version>/pack.yaml`. A folder that is only called packs/ does not."""
+    return folder.is_dir() and any(folder.glob("*/pack.yaml"))
+
+
 def repo_root() -> Path:
     """Nearest ancestor holding a project's `packs/` or its `graph.db`, else the
     current directory."""
     here = Path.cwd().resolve()
     for candidate in (here, *here.parents):
-        if (candidate / "packs").is_dir() or (candidate / "graph.db").is_file():
+        if holds_packs(candidate / "packs") or (candidate / "graph.db").is_file():
             return candidate
     return here
 
