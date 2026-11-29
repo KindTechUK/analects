@@ -4,8 +4,6 @@
 
 [Docs](https://kindtechuk.github.io/analects/) · [Questions and ideas](https://github.com/KindTechUK/uk-open-data/discussions) · [Contribute](CONTRIBUTING.md)
 
-[Billy: Discussions is off on every Kindtech repo today. Turn it on in uk-open-data before this merges, or this link leads nowhere.]
-
 ```text
 $ analects check sources/apatura/ravenscraig-the-project.txt --source https://consult.apatura.energy/ravenscraig/the-project ...
 check https://consult.apatura.energy/ravenscraig/the-project  [management_statement]  refused 1  new 2
