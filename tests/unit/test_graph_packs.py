@@ -222,3 +222,20 @@ def test_a_broken_pack_stops_only_the_graphs_that_use_it(store, tmp_path, monkey
     assert out.exit_code == 0, out.output
     shown = analects("schema", "show")
     assert shown.exit_code == 0 and "politician-uk@0.1:" in shown.output, shown.output
+
+
+def test_a_packs_folder_without_packs_does_not_move_the_graph(
+        packs_dir, tmp_path, monkeypatch):
+    # A folder called packs/ that holds no pack, such as one of CSVs, is not a
+    # project's packs: init keeps the graph where it was run.
+    (tmp_path / "packs").mkdir()
+    (tmp_path / "packs" / "prices.csv").write_text("year,price\n2026,3\n")
+    here = tmp_path / "work"
+    here.mkdir()
+    monkeypatch.chdir(here)
+    monkeypatch.delenv("ANALECTS_DB", raising=False)
+    monkeypatch.setenv("ANALECTS_CONFIG", str(tmp_path / "analects.yaml"))
+    monkeypatch.setenv("ANALECTS_AS", "tester")
+    assert analects("init").exit_code == 0
+    assert (here / "graph.db").is_file()
+    assert not (tmp_path / "graph.db").exists()
