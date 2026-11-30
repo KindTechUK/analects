@@ -1,0 +1,6753 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A research knowledge graph where every value cites a quoted, captured source.">
+      
+      
+      
+        <link rel="canonical" href="https://kindtechuk.github.io/analects/reference/cli/">
+      
+      
+        <link rel="prev" href="../../guides/write-a-pack/">
+      
+      
+        <link rel="next" href="../mcp/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>CLI - Analects</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cli-reference" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Analects" class="md-header__button md-logo" aria-label="Analects" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Analects
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              CLI
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/KindTechUK/analects" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Analects" class="md-nav__button md-logo" aria-label="Analects" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Analects
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/KindTechUK/analects" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/configure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/first-research-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your first research run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/research-with-an-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research with an agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/connect-mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connect an MCP client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/import-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Import public sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/publish-a-site/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Publish a site
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/share-a-dataset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Share a dataset
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/host-a-peer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host a peer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/write-a-pack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write a pack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#analects-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects add
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects add">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-add-claim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects add claim
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-add-entity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects add entity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-add-event" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects add event
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-add-relation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects add relation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects answer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-ask" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects ask
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects audit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-brief" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects brief
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-bundle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects bundle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects bundle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-bundle-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects bundle export
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-bundle-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects bundle list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-bundle-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects bundle show
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-bundle-verify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects bundle verify
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-candidate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects candidate
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects candidate">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-candidate-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects candidate list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-candidate-resolve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects candidate resolve
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-changeset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects changeset
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects changeset">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-changeset-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects changeset list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-changeset-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects changeset start
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects check
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-contributor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects contributor
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects contributor">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-contributor-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects contributor add
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-contributor-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects contributor agent
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects coverage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects coverage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-coverage-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects coverage add
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects dataset
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects dataset">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-dataset-init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects dataset init
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-dataset-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects dataset show
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-defer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects defer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-dupes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects dupes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-find" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects find
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-footprint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects footprint
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-gaps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects gaps
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects gaps">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-gaps-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects gaps coverage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-gaps-dismiss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects gaps dismiss
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-gaps-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects gaps rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-get" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects get
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-help" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects help
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects history
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-import" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects import
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects init
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-keep-local" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects keep-local
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects keys
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects keys">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-keys-init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects keys init
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects log
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects mcp
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-merge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects merge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-merge-entities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects merge-entities
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-not-same" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects not-same
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects path
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-peer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects peer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects peer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-peer-login" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects peer login
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-peer-logout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects peer logout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-peer-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects peer status
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-pull" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects pull
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-query" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects query
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects query">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-query-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects query list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-query-rm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects query rm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-query-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects query run
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-query-save" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects query save
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects read
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-rebuild" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects rebuild
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-refresh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects refresh
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects refresh">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-refresh-brief" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects refresh brief
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-refresh-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects refresh record
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-refresh-support-brief" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects refresh support-brief
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-refresh-support-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects refresh support-record
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-reject" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects reject
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-related" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects related
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-revert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects revert
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects review
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects schema
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects schema">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-schema-new" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects schema new
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-schema-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects schema show
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-schema-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects schema test
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects scope
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects scope">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-scope-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects scope add
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-scope-channel-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects scope channel add
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-scope-channel-from-pack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects scope channel from-pack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-scope-channel-rm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects scope channel rm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-scope-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects scope list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-scope-rm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects scope rm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-scope-share" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects scope share
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-scope-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects scope show
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-serve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects serve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects sql
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-sweep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects sweep
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects sweep">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-sweep-brief" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects sweep brief
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-sweep-claim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects sweep claim
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-sweep-import-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects sweep import-list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-sweep-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects sweep plan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-sweep-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects sweep record
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-sweep-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects sweep release
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-trace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects trace
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-truth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects truth
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-unmerge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects unmerge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects usage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects usage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-usage-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects usage add
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-usage-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects usage read
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-views" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects views
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects views">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-views-browse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects views browse
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-views-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects views export
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-watch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects watch
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects watch">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-watch-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects watch add
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-watch-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects watch list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-watch-rm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects watch rm
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-whoami" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects whoami
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-write" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects write
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../packs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/backlog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backlog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/history/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    History
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#analects-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects add
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects add">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-add-claim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects add claim
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-add-entity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects add entity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-add-event" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects add event
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-add-relation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects add relation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects answer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-ask" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects ask
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects audit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-brief" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects brief
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-bundle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects bundle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects bundle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-bundle-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects bundle export
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-bundle-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects bundle list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-bundle-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects bundle show
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-bundle-verify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects bundle verify
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-candidate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects candidate
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects candidate">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-candidate-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects candidate list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-candidate-resolve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects candidate resolve
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-changeset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects changeset
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects changeset">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-changeset-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects changeset list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-changeset-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects changeset start
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects check
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-contributor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects contributor
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects contributor">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-contributor-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects contributor add
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-contributor-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects contributor agent
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects coverage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects coverage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-coverage-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects coverage add
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects dataset
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects dataset">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-dataset-init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects dataset init
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-dataset-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects dataset show
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-defer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects defer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-dupes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects dupes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-find" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects find
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-footprint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects footprint
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-gaps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects gaps
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects gaps">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-gaps-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects gaps coverage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-gaps-dismiss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects gaps dismiss
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-gaps-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects gaps rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-get" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects get
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-help" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects help
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects history
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-import" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects import
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects init
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-keep-local" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects keep-local
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects keys
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects keys">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-keys-init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects keys init
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects log
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects mcp
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-merge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects merge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-merge-entities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects merge-entities
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-not-same" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects not-same
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects path
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-peer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects peer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects peer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-peer-login" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects peer login
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-peer-logout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects peer logout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-peer-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects peer status
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-pull" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects pull
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-query" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects query
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects query">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-query-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects query list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-query-rm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects query rm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-query-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects query run
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-query-save" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects query save
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects read
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-rebuild" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects rebuild
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-refresh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects refresh
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects refresh">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-refresh-brief" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects refresh brief
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-refresh-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects refresh record
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-refresh-support-brief" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects refresh support-brief
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-refresh-support-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects refresh support-record
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-reject" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects reject
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-related" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects related
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-revert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects revert
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects review
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects schema
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects schema">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-schema-new" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects schema new
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-schema-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects schema show
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-schema-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects schema test
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects scope
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects scope">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-scope-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects scope add
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-scope-channel-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects scope channel add
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-scope-channel-from-pack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects scope channel from-pack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-scope-channel-rm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects scope channel rm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-scope-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects scope list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-scope-rm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects scope rm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-scope-share" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects scope share
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-scope-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects scope show
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-serve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects serve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects sql
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-sweep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects sweep
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects sweep">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-sweep-brief" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects sweep brief
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-sweep-claim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects sweep claim
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-sweep-import-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects sweep import-list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-sweep-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects sweep plan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-sweep-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects sweep record
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-sweep-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects sweep release
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-trace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects trace
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-truth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects truth
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-unmerge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects unmerge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects usage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects usage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-usage-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects usage add
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-usage-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects usage read
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-views" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects views
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects views">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-views-browse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects views browse
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-views-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects views export
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-watch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects watch
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analects watch">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#analects-watch-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects watch add
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-watch-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects watch list
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analects-watch-rm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects watch rm
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-whoami" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects whoami
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analects-write" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analects write
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="cli-reference">CLI reference<a class="headerlink" href="#cli-reference" title="Permanent link">&para;</a></h1>
+<p>Every <code>analects</code> command, generated from the CLI itself by <code>scripts/cli_reference.py</code>. <code>analects &lt;command&gt; --help</code> says the same, and <code>analects help --agent</code> gives the command surface as JSON for an agent.</p>
+<h2 id="analects-add"><code>analects add</code><a class="headerlink" href="#analects-add" title="Permanent link">&para;</a></h2>
+<h3 id="analects-add-claim"><code>analects add claim</code><a class="headerlink" href="#analects-add-claim" title="Permanent link">&para;</a></h3>
+<p>Stage a claim: one property value, citing one event.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>entity</code></td>
+<td>entity id or exact name</td>
+</tr>
+<tr>
+<td><code>assignment</code></td>
+<td>property=value</td>
+</tr>
+<tr>
+<td><code>--from</code></td>
+<td>event id</td>
+</tr>
+<tr>
+<td><code>--kind</code></td>
+<td>stated | projection | derived | rumoured</td>
+</tr>
+<tr>
+<td><code>--method</code></td>
+<td>derived claims</td>
+</tr>
+<tr>
+<td><code>--inputs</code></td>
+<td>derived claims: input claim ids</td>
+</tr>
+<tr>
+<td><code>--low</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--high</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--retract</code></td>
+<td>the source withdrew this value</td>
+</tr>
+<tr>
+<td><code>--valid-from</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--valid-to</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--period</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--on</code></td>
+<td>date an EVENT happened</td>
+</tr>
+<tr>
+<td><code>--ended-on</code></td>
+<td>the value stopped being true on this date</td>
+</tr>
+<tr>
+<td><code>--ended-by</code></td>
+<td>the value had stopped by this date</td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-add-entity"><code>analects add entity</code><a class="headerlink" href="#analects-add-entity" title="Permanent link">&para;</a></h3>
+<p>Stage a new entity, plus a claim per field and a relation per edge.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type_name</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--fields</code>, <code>-f</code></td>
+<td>key=value</td>
+</tr>
+<tr>
+<td><code>--edge</code>, <code>-e</code></td>
+<td>edge=<entity id or name></td>
+</tr>
+<tr>
+<td><code>--from</code></td>
+<td>event id</td>
+</tr>
+<tr>
+<td><code>--rejected-candidates</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-add-event"><code>analects add event</code><a class="headerlink" href="#analects-add-event" title="Permanent link">&para;</a></h3>
+<p>Stage an event: one observation inside one document.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--source</code></td>
+<td>URL of the document</td>
+</tr>
+<tr>
+<td><code>--type</code></td>
+<td>source type</td>
+</tr>
+<tr>
+<td><code>--locator</code></td>
+<td>p.76, ¶3, t=12:34, row 12</td>
+</tr>
+<tr>
+<td><code>--quote</code></td>
+<td>the exact words</td>
+</tr>
+<tr>
+<td><code>--text-file</code></td>
+<td>the page text you read; the quote is checked against it</td>
+</tr>
+<tr>
+<td><code>--text</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--fetch</code></td>
+<td>read --source over the network and check the quote against it (needs fetch: on)</td>
+</tr>
+<tr>
+<td><code>--published-at</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--publisher</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--observed-at</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-add-relation"><code>analects add relation</code><a class="headerlink" href="#analects-add-relation" title="Permanent link">&para;</a></h3>
+<p>Stage a relation: <code>&lt;subject&gt; --edge--&gt; &lt;object&gt;</code>, citing one event.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>subject</code></td>
+<td>entity id or exact name</td>
+</tr>
+<tr>
+<td><code>object</code></td>
+<td>entity id or exact name</td>
+</tr>
+<tr>
+<td><code>--edge</code></td>
+<td>edge name, or an inverse alias</td>
+</tr>
+<tr>
+<td><code>--from</code></td>
+<td>event id</td>
+</tr>
+<tr>
+<td><code>--kind</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--attr</code></td>
+<td>key=value on the relation</td>
+</tr>
+<tr>
+<td><code>--method</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--retract</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--valid-from</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--valid-to</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--on</code></td>
+<td>date an EVENT happened</td>
+</tr>
+<tr>
+<td><code>--ended-on</code></td>
+<td>the relation stopped on this date</td>
+</tr>
+<tr>
+<td><code>--ended-by</code></td>
+<td>the relation had stopped by this date</td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-answer"><code>analects answer</code><a class="headerlink" href="#analects-answer" title="Permanent link">&para;</a></h2>
+<p>Close an open question: answered from an event, or dropped.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>question</code></td>
+<td>qn_… id</td>
+</tr>
+<tr>
+<td><code>--from</code></td>
+<td>the event that answers it</td>
+</tr>
+<tr>
+<td><code>--drop</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--why</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-ask"><code>analects ask</code><a class="headerlink" href="#analects-ask" title="Permanent link">&para;</a></h2>
+<p>Stage an open question on an entity.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>entity</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>question</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-audit"><code>analects audit</code><a class="headerlink" href="#analects-audit" title="Permanent link">&para;</a></h2>
+<p>Re-check every stored quote against the archive it cites.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--source</code></td>
+<td>audit one source URL</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-brief"><code>analects brief</code><a class="headerlink" href="#analects-brief" title="Permanent link">&para;</a></h2>
+<p>Read before researching: what needs attention on an entity, or a set.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>entity</code></td>
+<td>entity id or name</td>
+</tr>
+<tr>
+<td><code>--full</code></td>
+<td>every value, both timelines</td>
+</tr>
+<tr>
+<td><code>--set</code></td>
+<td>brief a watchlist</td>
+</tr>
+<tr>
+<td><code>--deferred</code></td>
+<td>deferred items attached to no entity</td>
+</tr>
+<tr>
+<td><code>--props</code></td>
+<td>narrow to these properties (a sweep)</td>
+</tr>
+<tr>
+<td><code>--since</code></td>
+<td>--full: only timeline entries from this date</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-bundle"><code>analects bundle</code><a class="headerlink" href="#analects-bundle" title="Permanent link">&para;</a></h2>
+<h3 id="analects-bundle-export"><code>analects bundle export</code><a class="headerlink" href="#analects-bundle-export" title="Permanent link">&para;</a></h3>
+<p>Write what the dataset does not hold yet. Exporting seals a changeset: it takes no more writes, and your next write opens a new one.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--changeset</code></td>
+<td>one changeset (default: all)</td>
+</tr>
+<tr>
+<td><code>--dataset</code></td>
+<td>the dataset (default $ANALECTS_DATASET, else <code>dataset:</code> in analects.yaml)</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-bundle-list"><code>analects bundle list</code><a class="headerlink" href="#analects-bundle-list" title="Permanent link">&para;</a></h3>
+<p>Every bundle in the dataset, oldest first.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--dataset</code></td>
+<td>the dataset (default $ANALECTS_DATASET, else <code>dataset:</code> in analects.yaml)</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-bundle-show"><code>analects bundle show</code><a class="headerlink" href="#analects-bundle-show" title="Permanent link">&para;</a></h3>
+<p>One bundle: whose, what it holds, and which readings it did not share.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ref</code></td>
+<td>a bundle id (or its prefix)</td>
+</tr>
+<tr>
+<td><code>--dataset</code></td>
+<td>the dataset (default $ANALECTS_DATASET, else <code>dataset:</code> in analects.yaml)</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-bundle-verify"><code>analects bundle verify</code><a class="headerlink" href="#analects-bundle-verify" title="Permanent link">&para;</a></h3>
+<p>Check bundles before a person looks: intact, signed by a listed contributor, within the rules, and the dataset still rebuilds (D47i). Exits 1 on failure.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ids</code></td>
+<td>bundle ids (default: all)</td>
+</tr>
+<tr>
+<td><code>--since</code></td>
+<td>only bundles a git ref lacks, e.g. origin/main</td>
+</tr>
+<tr>
+<td><code>--dataset</code></td>
+<td>the dataset (default $ANALECTS_DATASET, else <code>dataset:</code> in analects.yaml)</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-candidate"><code>analects candidate</code><a class="headerlink" href="#analects-candidate" title="Permanent link">&para;</a></h2>
+<h3 id="analects-candidate-list"><code>analects candidate list</code><a class="headerlink" href="#analects-candidate-list" title="Permanent link">&para;</a></h3>
+<p>Candidates for a scope and their latest disposition.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scope</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--open</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-candidate-resolve"><code>analects candidate resolve</code><a class="headerlink" href="#analects-candidate-resolve" title="Permanent link">&para;</a></h3>
+<p>Decide a candidate. Each decision is kept; the latest counts.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>candidate</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>matched|added|excluded|unsourced|duplicate|open</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--entity</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--rule</code></td>
+<td>the scope exclusion it falls under</td>
+</tr>
+<tr>
+<td><code>--why</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--by</code></td>
+<td>who is deciding (declared, not verified; default $ANALECTS_ACTOR, else unknown)</td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-changeset"><code>analects changeset</code><a class="headerlink" href="#analects-changeset" title="Permanent link">&para;</a></h2>
+<h3 id="analects-changeset-list"><code>analects changeset list</code><a class="headerlink" href="#analects-changeset-list" title="Permanent link">&para;</a></h3>
+<p>Every changeset: who owns it, what it is for, and what became of its rows.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--open</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--from</code></td>
+<td>one contributor's work: ada, ada/tdlr, or /tdlr (D47b)</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-changeset-start"><code>analects changeset start</code><a class="headerlink" href="#analects-changeset-start" title="Permanent link">&para;</a></h3>
+<p>Say what your open changeset is for, opening one if you have none.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--intent</code></td>
+<td>what this piece of work is for</td>
+</tr>
+<tr>
+<td><code>--scope</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-check"><code>analects check</code><a class="headerlink" href="#analects-check" title="Permanent link">&para;</a></h2>
+<p>Triage a document, or a research run's report, against the graph. Writes nothing to the graph.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>document</code></td>
+<td>the document you read; omit it with --fetch</td>
+</tr>
+<tr>
+<td><code>--source</code></td>
+<td>URL of the document</td>
+</tr>
+<tr>
+<td><code>--type</code></td>
+<td>source type</td>
+</tr>
+<tr>
+<td><code>--mentions</code></td>
+<td>JSON: one object per fact</td>
+</tr>
+<tr>
+<td><code>--report</code></td>
+<td>a research run's report: read every page it cites, check its quotes against them, and write a results skeleton (D56)</td>
+</tr>
+<tr>
+<td><code>--scope</code></td>
+<td>with --report: the scope it is for</td>
+</tr>
+<tr>
+<td><code>--out</code></td>
+<td>with --report: save the pages and results.json here</td>
+</tr>
+<tr>
+<td><code>--published-at</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--publisher</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--ops-out</code></td>
+<td>write the staged-ready batch here</td>
+</tr>
+<tr>
+<td><code>--fetch</code></td>
+<td>read --source over the network instead of passing a file</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-contributor"><code>analects contributor</code><a class="headerlink" href="#analects-contributor" title="Permanent link">&para;</a></h2>
+<h3 id="analects-contributor-add"><code>analects contributor add</code><a class="headerlink" href="#analects-contributor-add" title="Permanent link">&para;</a></h3>
+<p>List a person in the dataset's contributors.yaml.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>handle</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--role</code></td>
+<td>maintainer | researcher</td>
+</tr>
+<tr>
+<td><code>--key</code></td>
+<td>a .pub file or key line</td>
+</tr>
+<tr>
+<td><code>--dataset</code></td>
+<td>the dataset (default $ANALECTS_DATASET, else <code>dataset:</code> in analects.yaml)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-contributor-agent"><code>analects contributor agent</code><a class="headerlink" href="#analects-contributor-agent" title="Permanent link">&para;</a></h3>
+<p>List an agent under a person, with where it may work; pause or resume it.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spec</code></td>
+<td>handle/agent</td>
+</tr>
+<tr>
+<td><code>--scope</code></td>
+<td>a scope it may work in; * for any</td>
+</tr>
+<tr>
+<td><code>--pause</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--resume</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--dataset</code></td>
+<td>the dataset (default $ANALECTS_DATASET, else <code>dataset:</code> in analects.yaml)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-coverage"><code>analects coverage</code><a class="headerlink" href="#analects-coverage" title="Permanent link">&para;</a></h2>
+<h3 id="analects-coverage-add"><code>analects coverage add</code><a class="headerlink" href="#analects-coverage-add" title="Permanent link">&para;</a></h3>
+<p>Stage a cited statement of how many members the scope should have (D45b).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scope</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--from</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--qualifier</code></td>
+<td>what was counted, in the source's words</td>
+</tr>
+<tr>
+<td><code>--as-of</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-dataset"><code>analects dataset</code><a class="headerlink" href="#analects-dataset" title="Permanent link">&para;</a></h2>
+<h3 id="analects-dataset-init"><code>analects dataset init</code><a class="headerlink" href="#analects-dataset-init" title="Permanent link">&para;</a></h3>
+<p>Make a dataset carrying the settings in force now, so nothing changes value.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>path</code></td>
+<td>directory to make a dataset</td>
+</tr>
+<tr>
+<td><code>--ci</code></td>
+<td>also write the GitHub Actions check</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-dataset-show"><code>analects dataset show</code><a class="headerlink" href="#analects-dataset-show" title="Permanent link">&para;</a></h3>
+<p>Its packs, shared settings, bundles and captures — and any of your analects.yaml settings it overrides (D47e).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--dataset</code></td>
+<td>the dataset (default $ANALECTS_DATASET, else <code>dataset:</code> in analects.yaml)</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-defer"><code>analects defer</code><a class="headerlink" href="#analects-defer" title="Permanent link">&para;</a></h2>
+<p>Park what you cannot place — or close a parked item.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>args</code></td>
+<td>"<text>" | resolve <id> | drop <id></td>
+</tr>
+<tr>
+<td><code>--reason</code></td>
+<td>no_site | unsourced | ambiguous_entity | out_of_scope</td>
+</tr>
+<tr>
+<td><code>--source</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--entity</code></td>
+<td>the entity it belongs near</td>
+</tr>
+<tr>
+<td><code>--into</code></td>
+<td>resolve: claim or entity id</td>
+</tr>
+<tr>
+<td><code>--why</code></td>
+<td>drop: why</td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-dupes"><code>analects dupes</code><a class="headerlink" href="#analects-dupes" title="Permanent link">&para;</a></h2>
+<p>Entities that look like the same thing. Read-only unless --stage.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--type</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--stage</code></td>
+<td>stage each pair as a merge awaiting confirmation</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-find"><code>analects find</code><a class="headerlink" href="#analects-find" title="Permanent link">&para;</a></h2>
+<p>Is this an entity we already have? Candidates, with the layer that matched.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>text</code></td>
+<td>a name, an alias, or an external id</td>
+</tr>
+<tr>
+<td><code>--type</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--fields</code>, <code>-f</code></td>
+<td>k=v context: country, operator, ids…</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-footprint"><code>analects footprint</code><a class="headerlink" href="#analects-footprint" title="Permanent link">&para;</a></h2>
+<p>What making a scope's data cost: energy, CO2e and water, as ranges, from what each run disclosed. Estimated on every read, never stored (D60).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scope</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--zone</code></td>
+<td>count every run on this grid (GBR, SWE, WOR …) instead of its provider's</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-gaps"><code>analects gaps</code><a class="headerlink" href="#analects-gaps" title="Permanent link">&para;</a></h2>
+<h3 id="analects-gaps-coverage"><code>analects gaps coverage</code><a class="headerlink" href="#analects-gaps-coverage" title="Permanent link">&para;</a></h3>
+<p>A grid of groups against properties: how many hold each (D48b).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--by</code></td>
+<td>a property or an edge</td>
+</tr>
+<tr>
+<td><code>--scope</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--set</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--type</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--props</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-gaps-dismiss"><code>analects gaps dismiss</code><a class="headerlink" href="#analects-gaps-dismiss" title="Permanent link">&para;</a></h3>
+<p>Say a finding does not apply here, and why. It comes back when the entity changes (D48c).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>entity</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>rule</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--property</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--why</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-gaps-rules"><code>analects gaps rules</code><a class="headerlink" href="#analects-gaps-rules" title="Permanent link">&para;</a></h3>
+<p>What each type expects, and what else is checked (D48).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--type</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-get"><code>analects get</code><a class="headerlink" href="#analects-get" title="Permanent link">&para;</a></h2>
+<p>Show an entity's current template, with confidence.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>entity</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--include-staged</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--as-of</code></td>
+<td>what was true on this date</td>
+</tr>
+<tr>
+<td><code>--known-at</code></td>
+<td>what we believed on this date</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-help"><code>analects help</code><a class="headerlink" href="#analects-help" title="Permanent link">&para;</a></h2>
+<p>Print the command surface an agent can rely on (D28).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--agent</code></td>
+<td>print the live command surface as JSON</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-history"><code>analects history</code><a class="headerlink" href="#analects-history" title="Permanent link">&para;</a></h2>
+<p>Every claim ever made for one property, newest first.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>entity</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>property</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-import"><code>analects import</code><a class="headerlink" href="#analects-import" title="Permanent link">&para;</a></h2>
+<p>Import a dataset: one event per record, resolved against what we hold.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>importer name</td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td>file or directory</td>
+</tr>
+<tr>
+<td><code>--list</code></td>
+<td>list importers</td>
+</tr>
+<tr>
+<td><code>--limit</code></td>
+<td>stop after N records</td>
+</tr>
+<tr>
+<td><code>--stage</code></td>
+<td>leave it staged for review</td>
+</tr>
+<tr>
+<td><code>--dry-run</code></td>
+<td>say what it would do; write nothing</td>
+</tr>
+<tr>
+<td><code>--published-at</code></td>
+<td>the date this copy was published</td>
+</tr>
+<tr>
+<td><code>--new</code></td>
+<td>a deferred subject you have checked and confirmed is its own entity (repeatable)</td>
+</tr>
+<tr>
+<td><code>--refresh</code></td>
+<td>read pages again even if read in the last refresh_hours (an importer that reads the web)</td>
+</tr>
+<tr>
+<td><code>--verbose</code>, <code>-v</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-init"><code>analects init</code><a class="headerlink" href="#analects-init" title="Permanent link">&para;</a></h2>
+<p>Create the database and a default analects.yaml, and record what the graph is: the packs it is built on, its title and what it is about. Run again to change them.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+<tr>
+<td><code>--me</code></td>
+<td>your handle, written to analects.yaml as <code>me:</code> (D47b)</td>
+</tr>
+<tr>
+<td><code>--pack</code></td>
+<td>a pack this graph is built on; repeat for more. Recorded in the graph, with what each imports; without any, every pack loads (D68)</td>
+</tr>
+<tr>
+<td><code>--title</code></td>
+<td>what this graph is called, recorded in it (D68)</td>
+</tr>
+<tr>
+<td><code>--about</code></td>
+<td>one sentence on what it holds, recorded in it (D68)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-keep-local"><code>analects keep-local</code><a class="headerlink" href="#analects-keep-local" title="Permanent link">&para;</a></h2>
+<p>Never write these rows — or anything depending on them — to a dataset (D47f).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ids</code></td>
+<td>rows to keep in this graph</td>
+</tr>
+<tr>
+<td><code>--why</code></td>
+<td>why they may not leave</td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-keys"><code>analects keys</code><a class="headerlink" href="#analects-keys" title="Permanent link">&para;</a></h2>
+<h3 id="analects-keys-init"><code>analects keys init</code><a class="headerlink" href="#analects-keys-init" title="Permanent link">&para;</a></h3>
+<p>Make a signing key (ed25519, kept apart from git), and use it for exports.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--path</code></td>
+<td>default ~/.analects/signing_key</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-log"><code>analects log</code><a class="headerlink" href="#analects-log" title="Permanent link">&para;</a></h2>
+<p>Who contributed what: changesets and what became of them, decisions, sweeps and candidates, per contributor and agent (D47p).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--scope</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--by</code></td>
+<td>ada, ada/tdlr or /tdlr</td>
+</tr>
+<tr>
+<td><code>--since</code></td>
+<td>YYYY-MM-DD</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-mcp"><code>analects mcp</code><a class="headerlink" href="#analects-mcp" title="Permanent link">&para;</a></h2>
+<p>Run the MCP server on stdio (read / check / write / review).</p>
+<h2 id="analects-merge"><code>analects merge</code><a class="headerlink" href="#analects-merge" title="Permanent link">&para;</a></h2>
+<p>Apply staged changes to the main graph. Every row merged is logged (D44).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ids</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--all</code></td>
+<td>every waiting row in the graph, from every changeset and contributor; never with --changeset or --from (D33g)</td>
+</tr>
+<tr>
+<td><code>--changeset</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--from</code></td>
+<td>one contributor's work: ada, ada/tdlr, or /tdlr (D47b)</td>
+</tr>
+<tr>
+<td><code>--confirm</code></td>
+<td>an op you have reviewed and accept in bulk, e.g. entity</td>
+</tr>
+<tr>
+<td><code>--by</code></td>
+<td>who is deciding (declared, not verified; default $ANALECTS_ACTOR, else unknown)</td>
+</tr>
+<tr>
+<td><code>--why</code></td>
+<td>the instruction or reason this merge acts on</td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-merge-entities"><code>analects merge-entities</code><a class="headerlink" href="#analects-merge-entities" title="Permanent link">&para;</a></h2>
+<p>Stage a merge of A into B. It waits for <code>analects merge &lt;id&gt;</code> (hard rule 4).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a</code></td>
+<td>merged away</td>
+</tr>
+<tr>
+<td><code>b</code></td>
+<td>kept</td>
+</tr>
+<tr>
+<td><code>--from</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--why</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-not-same"><code>analects not-same</code><a class="headerlink" href="#analects-not-same" title="Permanent link">&para;</a></h2>
+<p>Record that two entities are different, so they are never proposed again.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>b</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--why</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-path"><code>analects path</code><a class="headerlink" href="#analects-path" title="Permanent link">&para;</a></h2>
+<p>How two entities are connected — every hop, with the weakest one named.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>from</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>to</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--max-hops</code></td>
+<td>how far to look</td>
+</tr>
+<tr>
+<td><code>--limit</code></td>
+<td>routes to show, when several tie</td>
+</tr>
+<tr>
+<td><code>--as-of</code></td>
+<td>how they were connected on this date</td>
+</tr>
+<tr>
+<td><code>--known-at</code></td>
+<td>what we believed on this date</td>
+</tr>
+<tr>
+<td><code>--include-rumoured</code></td>
+<td>walk rumoured edges too, and mark them</td>
+</tr>
+<tr>
+<td><code>--max-visits</code></td>
+<td>give up after this many entities</td>
+</tr>
+<tr>
+<td><code>--max-degree</code></td>
+<td>refuse to route through a node reaching more than this many entities</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-peer"><code>analects peer</code><a class="headerlink" href="#analects-peer" title="Permanent link">&para;</a></h2>
+<h3 id="analects-peer-login"><code>analects peer login</code><a class="headerlink" href="#analects-peer-login" title="Permanent link">&para;</a></h3>
+<p>Sign in to the peer with GitHub, in your browser.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--url</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-peer-logout"><code>analects peer logout</code><a class="headerlink" href="#analects-peer-logout" title="Permanent link">&para;</a></h3>
+<p>Forget the sign-in, and tell the peer to revoke it.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--url</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-peer-status"><code>analects peer status</code><a class="headerlink" href="#analects-peer-status" title="Permanent link">&para;</a></h3>
+<p>Who the peer knows you as.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--url</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-pull"><code>analects pull</code><a class="headerlink" href="#analects-pull" title="Permanent link">&para;</a></h2>
+<p>Bring the dataset's new bundles into this graph, keeping everything local.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--dataset</code></td>
+<td>the dataset (default $ANALECTS_DATASET, else <code>dataset:</code> in analects.yaml)</td>
+</tr>
+<tr>
+<td><code>--stage</code></td>
+<td>propose possible duplicates as merges</td>
+</tr>
+<tr>
+<td><code>--no-git</code></td>
+<td>do not run git pull</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-query"><code>analects query</code><a class="headerlink" href="#analects-query" title="Permanent link">&para;</a></h2>
+<h3 id="analects-query-list"><code>analects query list</code><a class="headerlink" href="#analects-query-list" title="Permanent link">&para;</a></h3>
+<p>Every saved query: the packs' diagnostics, and this graph's own (D50b).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-query-rm"><code>analects query rm</code><a class="headerlink" href="#analects-query-rm" title="Permanent link">&para;</a></h3>
+<p>Forget a query saved in this graph.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-query-run"><code>analects query run</code><a class="headerlink" href="#analects-query-run" title="Permanent link">&para;</a></h3>
+<p>Run a saved query by name.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--param</code></td>
+<td>name=value</td>
+</tr>
+<tr>
+<td><code>--limit</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--csv</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-query-save"><code>analects query save</code><a class="headerlink" href="#analects-query-save" title="Permanent link">&para;</a></h3>
+<p>Save a SELECT in this graph under a name. Never exported.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--sql</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--description</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-read"><code>analects read</code><a class="headerlink" href="#analects-read" title="Permanent link">&para;</a></h2>
+<p>Read a page through analects' own reader and save its text, for a quote to be checked against (<code>text_file</code>). It reads as a person's browser would and no further: the site's own cookies for this run, the listing before its document, a server's pace and refusals kept, a disclaimer agreed only if analects.yaml allows (D64c). It writes nothing to the graph.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>url</code></td>
+<td>the page or document to read</td>
+</tr>
+<tr>
+<td><code>--out</code></td>
+<td>where to save its text</td>
+</tr>
+<tr>
+<td><code>--via</code></td>
+<td>the page that lists it, opened first, as a browser would (a portal's documents tab)</td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-rebuild"><code>analects rebuild</code><a class="headerlink" href="#analects-rebuild" title="Permanent link">&para;</a></h2>
+<p>Build a new graph from a dataset. It never writes over a graph unless told to.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dataset</code></td>
+<td>the dataset to rebuild from</td>
+</tr>
+<tr>
+<td><code>--into</code></td>
+<td>the new graph file</td>
+</tr>
+<tr>
+<td><code>--force</code></td>
+<td>move an existing file to .bak first</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-refresh"><code>analects refresh</code><a class="headerlink" href="#analects-refresh" title="Permanent link">&para;</a></h2>
+<h3 id="analects-refresh-brief"><code>analects refresh brief</code><a class="headerlink" href="#analects-refresh-brief" title="Permanent link">&para;</a></h3>
+<p>The research tasks a set's gaps make: what we hold, why it needs work, and the JSON to hand back (D49).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--scope</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--set</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--type</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--ids</code></td>
+<td>comma-separated</td>
+</tr>
+<tr>
+<td><code>--props</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--rule</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--limit</code></td>
+<td>at most this many tasks</td>
+</tr>
+<tr>
+<td><code>--split</code></td>
+<td>deal the tasks into this many briefs</td>
+</tr>
+<tr>
+<td><code>--out</code></td>
+<td>write one brief per part into this directory</td>
+</tr>
+<tr>
+<td><code>--retry</code></td>
+<td>send tasks searched recently anyway</td>
+</tr>
+<tr>
+<td><code>--researcher</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--claim</code></td>
+<td>take a lease on each task handed out</td>
+</tr>
+<tr>
+<td><code>--hours</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-refresh-record"><code>analects refresh record</code><a class="headerlink" href="#analects-refresh-record" title="Permanent link">&para;</a></h3>
+<p>Record what a refresh researcher returned: documents through <code>analects check</code> into one changeset, and an outcome per task (D49).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--results</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-refresh-support-brief"><code>analects refresh support-brief</code><a class="headerlink" href="#analects-refresh-support-brief" title="Permanent link">&para;</a></h3>
+<p>Proposals whose quote the rules could not read against the value, for a checker agent (D49b).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--changeset</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--from</code></td>
+<td>one contributor's work: ada, ada/tdlr, or /tdlr (D47b)</td>
+</tr>
+<tr>
+<td><code>--include-not-supported</code></td>
+<td>send what the rules found against, too</td>
+</tr>
+<tr>
+<td><code>--researcher</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-refresh-support-record"><code>analects refresh support-record</code><a class="headerlink" href="#analects-refresh-support-record" title="Permanent link">&para;</a></h3>
+<p>Record a checker's judgements, beside the rules' (D49b). Nothing merges.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--results</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-reject"><code>analects reject</code><a class="headerlink" href="#analects-reject" title="Permanent link">&para;</a></h2>
+<p>Reject a staged row and everything depending on it — or, with --from, all of one contributor's staged work. Nothing is deleted, and the reason is kept with the decision (D44).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id_</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--why</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--from</code></td>
+<td>one contributor's work: ada, ada/tdlr, or /tdlr (D47b)</td>
+</tr>
+<tr>
+<td><code>--by</code></td>
+<td>who is deciding (declared, not verified; default $ANALECTS_ACTOR, else unknown)</td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-related"><code>analects related</code><a class="headerlink" href="#analects-related" title="Permanent link">&para;</a></h2>
+<p>What sits closest to an entity over the relations we believe, ranked, each with the route that makes it related. Computed, never evidence (D50c).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>entity</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--limit</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--edges</code></td>
+<td>walk only these edges</td>
+</tr>
+<tr>
+<td><code>--type</code></td>
+<td>rank only this type</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-revert"><code>analects revert</code><a class="headerlink" href="#analects-revert" title="Permanent link">&para;</a></h2>
+<p>Undo merged work: stage a revert of a changeset, which waits for a person (<code>analects merge &lt;dc_id&gt;</code>) and then rejects everything the changeset merged (D49e).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>target</code></td>
+<td>a changeset, or a bundle that carried one</td>
+</tr>
+<tr>
+<td><code>--why</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-review"><code>analects review</code><a class="headerlink" href="#analects-review" title="Permanent link">&para;</a></h2>
+<p>Staged work, grouped by entity, with what it would change and what waits. With --queue: one item per proposal, decided one key at a time or in bulk.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--changeset</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--from</code></td>
+<td>one contributor's work: ada, ada/tdlr, or /tdlr (D47b)</td>
+</tr>
+<tr>
+<td><code>--bundle</code></td>
+<td>the changeset a pulled bundle carried</td>
+</tr>
+<tr>
+<td><code>--diff</code></td>
+<td>what a changeset already changed</td>
+</tr>
+<tr>
+<td><code>--verbose</code>, <code>-v</code></td>
+<td>every row in full, not its diff</td>
+</tr>
+<tr>
+<td><code>--queue</code></td>
+<td>one item per proposal: old, new, quote, support (D49c)</td>
+</tr>
+<tr>
+<td><code>--interactive</code>, <code>-i</code></td>
+<td>decide the queue one key at a time</td>
+</tr>
+<tr>
+<td><code>--accept</code></td>
+<td>accept every item the filters select</td>
+</tr>
+<tr>
+<td><code>--reject</code></td>
+<td>reject every item the filters select</td>
+</tr>
+<tr>
+<td><code>--yes</code></td>
+<td>apply --accept/--reject</td>
+</tr>
+<tr>
+<td><code>--html</code></td>
+<td>write the queue as a page that saves decisions</td>
+</tr>
+<tr>
+<td><code>--apply</code></td>
+<td>apply a decisions file from the page</td>
+</tr>
+<tr>
+<td><code>--advice</code></td>
+<td>an agent's advice, shaped like a decisions file, shown on each item for you to take or overrule (D49f)</td>
+</tr>
+<tr>
+<td><code>--scope</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--set</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--type</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--props</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--support</code></td>
+<td>supported, unclear, not_supported (comma-separated)</td>
+</tr>
+<tr>
+<td><code>--source</code></td>
+<td>part of the source URL</td>
+</tr>
+<tr>
+<td><code>--change</code></td>
+<td>missing, changed, corroborates, alongside, withdrawn</td>
+</tr>
+<tr>
+<td><code>--group</code></td>
+<td>source or entity</td>
+</tr>
+<tr>
+<td><code>--why</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--by</code></td>
+<td>who is deciding (declared, not verified; default $ANALECTS_ACTOR, else unknown)</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-schema"><code>analects schema</code><a class="headerlink" href="#analects-schema" title="Permanent link">&para;</a></h2>
+<h3 id="analects-schema-new"><code>analects schema new</code><a class="headerlink" href="#analects-schema-new" title="Permanent link">&para;</a></h3>
+<p>Start a pack for a domain analects does not ship: a working pack.yaml whose every block says what to change, in this project's packs/ (D68b). Fill it in, then <code>analects schema test</code>, then <code>analects init --pack &lt;name&gt;@0.1</code>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pack</code></td>
+<td>the new pack's name, e.g. birds</td>
+</tr>
+<tr>
+<td><code>--type</code></td>
+<td>its first entity type, e.g. colony</td>
+</tr>
+<tr>
+<td><code>--about</code></td>
+<td>one sentence on what the pack tracks</td>
+</tr>
+<tr>
+<td><code>--into</code></td>
+<td>the packs folder (default: $ANALECTS_PACKS, else this project's packs/)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-schema-show"><code>analects schema show</code><a class="headerlink" href="#analects-schema-show" title="Permanent link">&para;</a></h3>
+<p>Show a type's properties, edges, identity rules and resolution notes.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type_name</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-schema-test"><code>analects schema test</code><a class="headerlink" href="#analects-schema-test" title="Permanent link">&para;</a></h3>
+<p>Validate the packs, and every fixture's fields: a project's own packs with what they import, else every pack (D68b). A fixture's fields are checked here, not its verdict: whether it resolves as it says is run by the test suite, for the packs Analects ships (D12).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-scope"><code>analects scope</code><a class="headerlink" href="#analects-scope" title="Permanent link">&para;</a></h2>
+<h3 id="analects-scope-add"><code>analects scope add</code><a class="headerlink" href="#analects-scope-add" title="Permanent link">&para;</a></h3>
+<p>Define a population: its membership rule, criteria and exclusions.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--type</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--where</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--ids</code></td>
+<td>comma-separated entity ids or names</td>
+</tr>
+<tr>
+<td><code>--anchor</code></td>
+<td>members hold a current edge to this entity</td>
+</tr>
+<tr>
+<td><code>--anchor-edges</code></td>
+<td>which edges, e.g. developer,operator</td>
+</tr>
+<tr>
+<td><code>--criteria</code></td>
+<td>who belongs, in words, for new candidates</td>
+</tr>
+<tr>
+<td><code>--exclude</code></td>
+<td>a named exclusion: <code>country!=US</code> is checked by machine; any other text is a judgement rule</td>
+</tr>
+<tr>
+<td><code>--props</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-scope-channel-add"><code>analects scope channel add</code><a class="headerlink" href="#analects-scope-channel-add" title="Permanent link">&para;</a></h3>
+<p>Add a place to look.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scope</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--kind</code></td>
+<td>newsroom|tracker|register|press|importer|query|list</td>
+</tr>
+<tr>
+<td><code>--how</code></td>
+<td>a URL, a query, an importer name</td>
+</tr>
+<tr>
+<td><code>--role</code></td>
+<td>discovery (points at things) | evidence</td>
+</tr>
+<tr>
+<td><code>--cadence</code></td>
+<td>days between checks</td>
+</tr>
+<tr>
+<td><code>--local-only</code></td>
+<td>private source: its candidates are kept here and never exported</td>
+</tr>
+<tr>
+<td><code>--note</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-scope-channel-from-pack"><code>analects scope channel from-pack</code><a class="headerlink" href="#analects-scope-channel-from-pack" title="Permanent link">&para;</a></h3>
+<p>Add the pack's standard places to look for this type, filled in with the scope's anchor and its members' counties. Re-run to refresh them.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scope</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-scope-channel-rm"><code>analects scope channel rm</code><a class="headerlink" href="#analects-scope-channel-rm" title="Permanent link">&para;</a></h3>
+<p>Remove a channel. Past sweeps that checked it are kept.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scope</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-scope-list"><code>analects scope list</code><a class="headerlink" href="#analects-scope-list" title="Permanent link">&para;</a></h3>
+<p>List scopes and watchlists.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-scope-rm"><code>analects scope rm</code><a class="headerlink" href="#analects-scope-rm" title="Permanent link">&para;</a></h3>
+<p>Remove a scope. Its sweeps and candidates are kept.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-scope-share"><code>analects scope share</code><a class="headerlink" href="#analects-scope-share" title="Permanent link">&para;</a></h3>
+<p>Write a scope into the dataset so others can work in it. From then on the file is its definition; local-only channels stay here (D47l).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--dataset</code></td>
+<td>the dataset (default $ANALECTS_DATASET, else <code>dataset:</code> in analects.yaml)</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-scope-show"><code>analects scope show</code><a class="headerlink" href="#analects-scope-show" title="Permanent link">&para;</a></h3>
+<p>The scope and where its sweep stands (the same as <code>analects sweep plan</code>).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-serve"><code>analects serve</code><a class="headerlink" href="#analects-serve" title="Permanent link">&para;</a></h2>
+<p>Run a hosted peer: the MCP tools over HTTP, for people who sign in with GitHub and are listed in the dataset's contributors.yaml (D51).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--config</code></td>
+<td>default analects-serve.yaml, else an old kg-serve.yaml (D69)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-sql"><code>analects sql</code><a class="headerlink" href="#analects-sql" title="Permanent link">&para;</a></h2>
+<p>Read-only SQL over what we believe: <code>current_values</code>, one <code>v_&lt;type&gt;</code> view per type, and every table. A row cites claims; an answer is a pointer, not evidence (D50).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sql</code></td>
+<td>one SELECT</td>
+</tr>
+<tr>
+<td><code>--schema</code></td>
+<td>the tables and views you can read</td>
+</tr>
+<tr>
+<td><code>--param</code></td>
+<td>name=value for :name</td>
+</tr>
+<tr>
+<td><code>--limit</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--csv</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-sweep"><code>analects sweep</code><a class="headerlink" href="#analects-sweep" title="Permanent link">&para;</a></h2>
+<h3 id="analects-sweep-brief"><code>analects sweep brief</code><a class="headerlink" href="#analects-sweep-brief" title="Permanent link">&para;</a></h3>
+<p>The prompt for a research run over a scope: what we hold, what to find, where to look and what was tried — to hand to any researcher, who answers with an ordinary report (D55). With --channel or --due, one brief per channel (D46b).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scope</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--channel</code></td>
+<td>one channel's brief, for work split by channel; without it, one prompt for a research run over the scope</td>
+</tr>
+<tr>
+<td><code>--due</code></td>
+<td>a brief for every channel that is due</td>
+</tr>
+<tr>
+<td><code>--limit</code></td>
+<td>the prompt: at most this many gaps to find</td>
+</tr>
+<tr>
+<td><code>--out</code></td>
+<td>write the prompt to this file, or one brief per channel into this directory</td>
+</tr>
+<tr>
+<td><code>--claim</code></td>
+<td>claim each channel for its researcher first, so nothing else in this graph sweeps it (D47n)</td>
+</tr>
+<tr>
+<td><code>--hours</code></td>
+<td>how long a claim holds</td>
+</tr>
+<tr>
+<td><code>--researcher</code></td>
+<td>the agent that sweeps (default: one named for each channel); in a shared dataset, one it lists</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-sweep-claim"><code>analects sweep claim</code><a class="headerlink" href="#analects-sweep-claim" title="Permanent link">&para;</a></h3>
+<p>Say you are sweeping a channel, so nothing else in this graph does. It runs out on its own; recording the sweep gives it back (D47n). When the dataset names a peer, the claim is held there, for everyone (D51c).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scope</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>channel</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--hours</code></td>
+<td>how long it holds (default 4)</td>
+</tr>
+<tr>
+<td><code>--researcher</code></td>
+<td>the agent sweeping it (default: the channel's name, as its brief names the researcher)</td>
+</tr>
+<tr>
+<td><code>--lease</code></td>
+<td>renew this lease</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-sweep-import-list"><code>analects sweep import-list</code><a class="headerlink" href="#analects-sweep-import-list" title="Permanent link">&para;</a></h3>
+<p>Record another organisation's list as candidates on a channel of its own, matched against the scope, and compared where you say (D67c). A list points; it is never evidence.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scope</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--channel</code></td>
+<td>the list's own channel</td>
+</tr>
+<tr>
+<td><code>--file</code></td>
+<td>CSV, or TSV when it ends .tsv, with a header row</td>
+</tr>
+<tr>
+<td><code>--name</code></td>
+<td>the column holding each name</td>
+</tr>
+<tr>
+<td><code>--field</code></td>
+<td>COLUMN=property: carried into the candidate, for the scope's exclusions</td>
+</tr>
+<tr>
+<td><code>--compare</code></td>
+<td>COLUMN=property: checked against what we hold for a matched member; a difference is kept as a lead</td>
+</tr>
+<tr>
+<td><code>--url</code></td>
+<td>where the list is published</td>
+</tr>
+<tr>
+<td><code>--how</code></td>
+<td>what the list is, for a new channel</td>
+</tr>
+<tr>
+<td><code>--by</code></td>
+<td>who is deciding (declared, not verified; default $ANALECTS_ACTOR, else unknown)</td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-sweep-plan"><code>analects sweep plan</code><a class="headerlink" href="#analects-sweep-plan" title="Permanent link">&para;</a></h3>
+<p>Everything a researcher needs for one sweep: criteria, members, due channels, open candidates, coverage gaps and the evidence rules (D45d).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scope</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-sweep-record"><code>analects sweep record</code><a class="headerlink" href="#analects-sweep-record" title="Permanent link">&para;</a></h3>
+<p>Record one sweep or research run: where it looked, what it found, the pages it cites (fetched under <code>fetch: record</code>), and what it taught (D55).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scope</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--results</code></td>
+<td>JSON: channels checked, candidates, documents, and what a research run tried, left and learnt (outcomes, leads, lessons)</td>
+</tr>
+<tr>
+<td><code>--by</code></td>
+<td>who is deciding (declared, not verified; default $ANALECTS_ACTOR, else unknown)</td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-sweep-release"><code>analects sweep release</code><a class="headerlink" href="#analects-sweep-release" title="Permanent link">&para;</a></h3>
+<p>Give a claim back before it runs out.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scope</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>channel</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--lease</code></td>
+<td>needed to release someone else's claim</td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-trace"><code>analects trace</code><a class="headerlink" href="#analects-trace" title="Permanent link">&para;</a></h2>
+<p>Where every value came from, and who let it in (D44b). Every claim about the entity, rejected ones included: the source, the exact words, the saved capture they were checked against, and each decision that merged or rejected it — who (declared), through what, how, and why.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>entity</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--property</code></td>
+<td>trace one property only</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-truth"><code>analects truth</code><a class="headerlink" href="#analects-truth" title="Permanent link">&para;</a></h2>
+<p>Stage compiled truth: an analyst's current view. Inference, never evidence.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>entity</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--set</code></td>
+<td>2-6 sentences</td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-unmerge"><code>analects unmerge</code><a class="headerlink" href="#analects-unmerge" title="Permanent link">&para;</a></h2>
+<p>Stage the undoing of an entity merge. It waits for <code>analects merge &lt;id&gt;</code>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>decision</code></td>
+<td>the dc_… id of the merge</td>
+</tr>
+<tr>
+<td><code>--why</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-usage"><code>analects usage</code><a class="headerlink" href="#analects-usage" title="Permanent link">&para;</a></h2>
+<h3 id="analects-usage-add"><code>analects usage add</code><a class="headerlink" href="#analects-usage-add" title="Permanent link">&para;</a></h3>
+<p>Disclose what a run used, after it was recorded: counts and how they are known, "not known" included. It travels with the dataset like a sweep (D60).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scope</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--usage</code></td>
+<td>the disclosure: JSON, one entry per model (see <code>analects usage read</code>)</td>
+</tr>
+<tr>
+<td><code>--read</code></td>
+<td>or read it from a tool's log: claude-code | gemini-cli | api</td>
+</tr>
+<tr>
+<td><code>--file</code></td>
+<td>the log, with --read</td>
+</tr>
+<tr>
+<td><code>--since</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--until</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--sweep</code></td>
+<td>the run it describes</td>
+</tr>
+<tr>
+<td><code>--changeset</code></td>
+<td>or the work it paid for</td>
+</tr>
+<tr>
+<td><code>--label</code></td>
+<td>what the run was, in a few words</td>
+</tr>
+<tr>
+<td><code>--part</code></td>
+<td>research (default), or tooling: a session mostly spent building the tool, shown apart</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-usage-read"><code>analects usage read</code><a class="headerlink" href="#analects-usage-read" title="Permanent link">&para;</a></h3>
+<p>Read what a run used out of a tool's own log, as the disclosure <code>analects usage add</code> takes. Counts only. Check it before recording it.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reader</code></td>
+<td>claude-code | gemini-cli | api</td>
+</tr>
+<tr>
+<td><code>files</code></td>
+<td>the tool's log file(s)</td>
+</tr>
+<tr>
+<td><code>--since</code></td>
+<td>from this time (ISO)</td>
+</tr>
+<tr>
+<td><code>--until</code></td>
+<td>before this time (ISO)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-views"><code>analects views</code><a class="headerlink" href="#analects-views" title="Permanent link">&para;</a></h2>
+<h3 id="analects-views-browse"><code>analects views browse</code><a class="headerlink" href="#analects-views-browse" title="Permanent link">&para;</a></h3>
+<p>Browse what the graph believes in Datasette, on this machine only (127.0.0.1): a page per type, every value with its standing, and each entity's values with the quotes behind them (D54). Needs the <code>serve</code> extra.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--port</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-views-export"><code>analects views export</code><a class="headerlink" href="#analects-views-export" title="Permanent link">&para;</a></h3>
+<p>Write current values, a table per type and the saved queries to a standalone SQLite file, with metadata.json for Datasette. It may hold local-only rows: keep it on this machine. With --site, write a public read-only site for one scope instead, built only from what a dataset may carry.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dest</code></td>
+<td>a new .db file, or with --site a folder for the pages</td>
+</tr>
+<tr>
+<td><code>--force</code></td>
+<td>replace an earlier export</td>
+</tr>
+<tr>
+<td><code>--site</code></td>
+<td>a public read-only site for one scope: static pages, nothing kept local, no one who wrote in named (D57)</td>
+</tr>
+<tr>
+<td><code>--scope</code></td>
+<td>with --site: what it publishes</td>
+</tr>
+<tr>
+<td><code>--contact</code></td>
+<td>with --site: where a reader sends a correction, an email address or a web page (D66g)</td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-watch"><code>analects watch</code><a class="headerlink" href="#analects-watch" title="Permanent link">&para;</a></h2>
+<h3 id="analects-watch-add"><code>analects watch add</code><a class="headerlink" href="#analects-watch-add" title="Permanent link">&para;</a></h3>
+<p>Save a watchlist: a query (re-run each time) and/or fixed entities.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--type</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--where</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--ids</code></td>
+<td>comma-separated entity ids or names</td>
+</tr>
+<tr>
+<td><code>--props</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-watch-list"><code>analects watch list</code><a class="headerlink" href="#analects-watch-list" title="Permanent link">&para;</a></h3>
+<p>List watchlists.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="analects-watch-rm"><code>analects watch rm</code><a class="headerlink" href="#analects-watch-rm" title="Permanent link">&para;</a></h3>
+<p>Remove a watchlist.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-whoami"><code>analects whoami</code><a class="headerlink" href="#analects-whoami" title="Permanent link">&para;</a></h2>
+<p>Who you are writing as, this database's instance id, and your open changeset.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="analects-write"><code>analects write</code><a class="headerlink" href="#analects-write" title="Permanent link">&para;</a></h2>
+<p>Stage a batch of writes from a file. All of it lands, or none of it does.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--ops</code></td>
+<td>JSON: a list of ops, or {"ops": [...]}</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>--db</code></td>
+<td>Database file (default: ./graph.db)</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

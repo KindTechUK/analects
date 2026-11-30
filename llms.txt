@@ -1,0 +1,31 @@
+# Analects
+
+> A research knowledge graph where every value cites a quoted, captured source.
+
+analects is a research knowledge graph where every stored value cites a quoted, captured source. A person and their agents research entities (data centres, companies, permits, politicians), stage writes for review, and publish datasets and static sites. It runs as a CLI and an MCP server.
+
+
+## Start here
+
+- [Home](https://kindtechuk.github.io/analects/index.md): What analects is, its six rules, and who it is for
+- [Install](https://kindtechuk.github.io/analects/getting-started/install/index.md): Install analects as a tool
+- [Configure](https://kindtechuk.github.io/analects/getting-started/configure/index.md): analects.yaml, where the graph lives, policies
+- [Your first research run](https://kindtechuk.github.io/analects/getting-started/first-research-run/index.md): A first research loop on the examples
+
+## Guides
+
+- [Research with an agent](https://kindtechuk.github.io/analects/guides/research-with-an-agent/index.md): The research loop for an agent, with the skill
+- [Connect an MCP client](https://kindtechuk.github.io/analects/guides/connect-mcp/index.md): Claude Code, Claude Desktop, claude.ai and other MCP clients
+- [Import public sources](https://kindtechuk.github.io/analects/guides/import-sources/index.md): The importers and the public sources they read
+- [Publish a site](https://kindtechuk.github.io/analects/guides/publish-a-site/index.md): A static public site for a scope
+- [Share a dataset](https://kindtechuk.github.io/analects/guides/share-a-dataset/index.md): Datasets as signed bundles in git
+- [Host a peer](https://kindtechuk.github.io/analects/guides/host-a-peer/index.md): A hosted peer people sign in to
+- [Write a pack](https://kindtechuk.github.io/analects/guides/write-a-pack/index.md): Types, properties, identity rules and channels
+
+## Reference
+
+- [CLI](https://kindtechuk.github.io/analects/reference/cli/index.md): Every analects command and option
+- [MCP tools](https://kindtechuk.github.io/analects/reference/mcp/index.md): The four MCP tools and their ops
+- [Packs](https://kindtechuk.github.io/analects/reference/packs/index.md): The pack format
+- [Design](https://kindtechuk.github.io/analects/reference/design/index.md): The design as it is now
+

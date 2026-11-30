@@ -1,0 +1,3260 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A research knowledge graph where every value cites a quoted, captured source.">
+      
+      
+      
+        <link rel="canonical" href="https://kindtechuk.github.io/analects/reference/design/">
+      
+      
+        <link rel="prev" href="../packs/">
+      
+      
+        <link rel="next" href="../../decisions/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Design - Analects</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#analects-design" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Analects" class="md-header__button md-logo" aria-label="Analects" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Analects
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Design
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/KindTechUK/analects" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Analects" class="md-nav__button md-logo" aria-label="Analects" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Analects
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/KindTechUK/analects" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/configure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/first-research-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your first research run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/research-with-an-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research with an agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/connect-mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connect an MCP client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/import-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Import public sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/publish-a-site/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Publish a site
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/share-a-dataset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Share a dataset
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/host-a-peer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host a peer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/write-a-pack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write a pack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../packs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-engines-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The engine's rules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Storage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-claims" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Claims
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Time
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-what-is-current" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. What is current
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-relations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Relations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-reading-the-brief-and-wide-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Reading: the brief and wide mode
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-identity-the-resolver-merges-and-duplicates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Identity: the resolver, merges and duplicates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-packs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Packs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-batches-and-imports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Batches and imports
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-writing-review-and-the-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Writing, review and the policy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-checking-a-document" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Checking a document
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-surfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Surfaces
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Verification
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-default-analectsyaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Default analects.yaml
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-the-log-datasets-bundles-rebuild" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. The log: datasets, bundles, rebuild
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-contributing-keys-verify-pull-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Contributing: keys, verify, pull, review
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-coordination-shared-scopes-the-sweep-log-claims-analects-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Coordination: shared scopes, the sweep log, claims, analects log
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-gaps-what-a-set-lacks-by-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. Gaps: what a set lacks, by rule
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#20-refresh-and-the-review-queue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. Refresh and the review queue
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21-asking-questions-of-the-whole-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. Asking questions of the whole graph
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-a-hosted-peer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. A hosted peer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-a-research-run-one-prompt-out-one-report-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23. A research run: one prompt out, one report in
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-scottish-planning-and-a-public-site" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24. Scottish planning, and a public site
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-where-each-site-is-and-what-the-developer-says" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        25. Where each site is, and what the developer says
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-how-much-of-an-outside-list-we-hold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26. How much of an outside list we hold
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#27-what-it-cost-to-make-this" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        27. What it cost to make this
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#28-who-is-behind-a-company" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        28. Who is behind a company
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#29-how-their-representatives-voted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29. How their representatives voted
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#30-england-and-wales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30. England and Wales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#31-a-public-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        31. A public release
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-the-data-products" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        32. The data products
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../decisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/backlog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backlog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/history/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    History
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-engines-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The engine's rules
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Storage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-claims" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Claims
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Time
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-what-is-current" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. What is current
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-relations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Relations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-reading-the-brief-and-wide-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Reading: the brief and wide mode
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-identity-the-resolver-merges-and-duplicates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Identity: the resolver, merges and duplicates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-packs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Packs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-batches-and-imports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Batches and imports
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-writing-review-and-the-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Writing, review and the policy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-checking-a-document" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Checking a document
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-surfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Surfaces
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Verification
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-default-analectsyaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Default analects.yaml
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-the-log-datasets-bundles-rebuild" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. The log: datasets, bundles, rebuild
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-contributing-keys-verify-pull-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Contributing: keys, verify, pull, review
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-coordination-shared-scopes-the-sweep-log-claims-analects-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Coordination: shared scopes, the sweep log, claims, analects log
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-gaps-what-a-set-lacks-by-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. Gaps: what a set lacks, by rule
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#20-refresh-and-the-review-queue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. Refresh and the review queue
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21-asking-questions-of-the-whole-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. Asking questions of the whole graph
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-a-hosted-peer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. A hosted peer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-a-research-run-one-prompt-out-one-report-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23. A research run: one prompt out, one report in
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-scottish-planning-and-a-public-site" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24. Scottish planning, and a public site
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-where-each-site-is-and-what-the-developer-says" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        25. Where each site is, and what the developer says
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-how-much-of-an-outside-list-we-hold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26. How much of an outside list we hold
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#27-what-it-cost-to-make-this" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        27. What it cost to make this
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#28-who-is-behind-a-company" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        28. Who is behind a company
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#29-how-their-representatives-voted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29. How their representatives voted
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#30-england-and-wales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30. England and Wales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#31-a-public-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        31. A public release
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-the-data-products" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        32. The data products
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="analects-design">Analects — design<a class="headerlink" href="#analects-design" title="Permanent link">&para;</a></h1>
+<p>What is true <strong>now</strong>. Every section links the decisions behind it; the reasoning
+and the history (including decisions later reversed) live in
+<a href="../../decisions/"><code>adr/</code></a>. When a slice changes the design, this file is corrected
+in the same commit and the change gets an ADR.</p>
+<p>Analects is an open research record: what a person and their agents find about the
+world is kept per entity, in the source's own words, with every change on file. It
+was called kg until D69; the old command, <code>$KG_…</code> settings, <code>~/.kg/kg.yaml</code> and
+<code>kg-serve.yaml</code> still work, and the signed formats keep their <code>kg-</code> names
+(<a href="../../decisions/D69-kg-is-renamed-analects-and-the-old-names-keep-working/">D69</a>).
+<code>analects</code> is local-first, and every stored value cites
+a source. It is built for an agent (Claude Code, or Claude Desktop, over MCP on
+stdio) doing entity research, and for the human reviewing what it writes.</p>
+<p><strong>Shared through a dataset, today.</strong> Each graph is one SQLite file; every
+changeset has an owner — a person, or an agent acting for them. A graph is written
+out as a dataset of signed bundles, contributions are checked in CI and pulled into
+each person's graph, and only maintainers decide what the dataset asserts (§16,
+§17), and a scope shared into a dataset travels as a file of its own (§18). A
+hosted peer serves the same tools over HTTP to people who sign in with GitHub,
+holds leases for everyone and sends their work back by pull request (§22). How
+several people and their agents share one dataset — a git log of signed bundles,
+with SQLite rebuilt from it — is <a href="../../decisions/D47-the-dataset-is-a-log-of-signed-bundles/">D47</a>,
+built in slices 21–24 and 28. Slice 29 made what an agent resumes from
+honest: dates by their span, endings, and identity decisions that are kept.
+Slice 30 lets any research agent, without Analects, run from a prompt the graph
+writes, and records its report so the next run starts where it stopped; slice
+31 checks the report first and accounts for every page it cites (§23). Slice 32
+reads Scottish planning from the councils' own pages, and publishes a scope as a
+public read-only site (§24).</p>
+<hr />
+<h2 id="1-the-engines-rules">1. The engine's rules<a class="headerlink" href="#1-the-engines-rules" title="Permanent link">&para;</a></h2>
+<p>The engine knows nothing about data centers or politicians. It enforces six hard
+rules; everything a pack declares is an optional hint that warns and never
+refuses (<a href="../../decisions/D13b-the-engine-has-six-hard-rules-everything-else-in-a-pack-is-a/">D13b</a>).</p>
+<ol>
+<li>Every claim cites an event; every event has a source, a locator and a quote.</li>
+<li>Append-only: a correction is a new claim, a withdrawal is a retraction claim.</li>
+<li>Every write is staged into a changeset before it is merged.</li>
+<li>A fuzzy match, an entity merge and a split always wait for a human.</li>
+<li>Creating an entity runs the resolver; a match or a proposal must be used, or
+   named as rejected (<a href="../../decisions/D13g-hard-rule-5-creation-runs-the-resolver/">D13g</a>).</li>
+<li>A quote not present in the supplied source text is refused — and so is one
+   too generic to point at a passage (<a href="../../decisions/D42-a-quote-has-to-point-at-a-passage/">D42</a>).</li>
+</ol>
+<h2 id="2-storage">2. Storage<a class="headerlink" href="#2-storage" title="Permanent link">&para;</a></h2>
+<p>SQLite, one file in the repo (<code>graph.db</code>, git-ignored), behind a store module so
+the backend can move later (<a href="../../decisions/D02-local-first-single-user-storage-behind-a-repository-interfac/">D2</a>,
+<a href="../../decisions/D27-sqlite-not-a-graph-database/">D27</a>). The log is the truth; any graph
+view is a projection of it.</p>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sources</code></td>
+<td>one document per normalised URL, with a compressed text snapshot (<a href="../../decisions/D15-source-and-event-are-separate/">D15</a>)</td>
+</tr>
+<tr>
+<td><code>captures</code></td>
+<td>every distinct text ever supplied for a source, append-only (<a href="../../decisions/D41-every-reading-of-a-source-is-kept/">D41</a>); a reading a dataset did not share is a <code>withheld</code> stub: its sha, no text (<a href="../../decisions/D47d-page-texts-travel-only-for-official-and-open-sources/">D47d</a>)</td>
+</tr>
+<tr>
+<td><code>kept_local</code></td>
+<td>rows this graph never exports, with why (<a href="../../decisions/D47f-a-row-can-be-kept-local/">D47f</a>)</td>
+</tr>
+<tr>
+<td><code>bundles</code></td>
+<td>which bundles a rebuilt graph was built from (<a href="../../decisions/D47c-a-changeset-is-written-out-as-a-bundle/">D47c</a>)</td>
+</tr>
+<tr>
+<td><code>events</code></td>
+<td>source + locator + quote, and the capture the quote was checked against; reused when repeated</td>
+</tr>
+<tr>
+<td><code>entities</code></td>
+<td>id, type, pack version</td>
+</tr>
+<tr>
+<td><code>claims</code></td>
+<td>every value and every relation, with kind, time and evidence</td>
+</tr>
+<tr>
+<td><code>changesets</code></td>
+<td>one owner's session of staged work: handle, agent, mode, intent, scope, instance (<a href="../../decisions/D04-staged-rows-carry-a-status-with-automatic-changesets/">D4</a>, <a href="../../decisions/D47b-every-changeset-has-an-owner/">D47b</a>)</td>
+</tr>
+<tr>
+<td><code>truths</code></td>
+<td>compiled truth: an analyst's view, labelled inference, never evidence</td>
+</tr>
+<tr>
+<td><code>deferred</code></td>
+<td>what could not be placed, with a reason</td>
+</tr>
+<tr>
+<td><code>questions</code></td>
+<td>open questions on an entity</td>
+</tr>
+<tr>
+<td><code>closures</code></td>
+<td>a deferred item resolved or dropped, a question answered or dropped (<a href="../../decisions/D14g-notes-are-staged-and-closed-by-new-rows/">D14g</a>)</td>
+</tr>
+<tr>
+<td><code>watchlists</code></td>
+<td>saved sets and scopes (anchor, criteria, exclusions) — not graph data, not staged (<a href="../../decisions/D45-a-scope-is-a-population-with-written-rules/">D45</a>)</td>
+</tr>
+<tr>
+<td><code>decisions</code></td>
+<td>entity merges (<code>same_as</code>, <code>unmerge</code>) and <code>different_from</code> (<a href="../../decisions/D20b-entity-merges-wait-and-reads-follow-them/">D20b</a>)</td>
+</tr>
+<tr>
+<td><code>reviews</code></td>
+<td>every merge and rejection: who (handle/agent) and in what role (declared), surface, how the row was chosen, and why — append-only (<a href="../../decisions/D44-every-merge-and-rejection-is-logged/">D44</a>, <a href="../../decisions/D47b-every-changeset-has-an-owner/">D47b</a>)</td>
+</tr>
+<tr>
+<td><code>coverage</code></td>
+<td>"the scope is N", cited and staged (<a href="../../decisions/D45b-coverage-is-a-cited-count/">D45b</a>)</td>
+</tr>
+<tr>
+<td><code>channels</code>, <code>sweeps</code>, <code>candidates</code>, <code>dispositions</code></td>
+<td>where a scope's members show up, when each was last looked at, what it pointed at and what became of it — working state, not graph data (<a href="../../decisions/D45c-channels-sweeps-and-candidates/">D45c</a>); a channel keeps the lessons runs learnt about it, and a sweep the report it came from (schema 14, <a href="../../decisions/D55-a-research-run-starts-from-one-prompt-and-leaves-what-it-learnt/">D55</a>)</td>
+</tr>
+<tr>
+<td><code>reads</code></td>
+<td>every request made of someone else's server (by host and by the address it resolved to), whether it was answered, and what the reader kept of it (only the rows it reads): how a run knows not to ask again, or ask a council that refused. Never exported (schema 15, <a href="../../decisions/D58-read-a-page-once-place-each-site-and-quote-what-the-developer-says/">D58</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>Rows are never updated except <code>status</code> (staged → merged | rejected), and every such
+change writes a <code>reviews</code> row saying who made it and why. <code>meta</code> holds the
+database's <code>instance_id</code>, set once when it is first opened. Ids are
+ULIDs assigned at staging, so staged rows can cite each other. Timestamps are
+stored to the microsecond (<a href="../../decisions/D12c-labels-are-looked-up-when-read-from-the-first-name-field/">D12c</a>).</p>
+<p>A source can be read more than once. Each distinct text is kept as a <strong>capture</strong>,
+and an event records the sha of the capture its quote was checked against
+(<a href="../../decisions/D41-every-reading-of-a-source-is-kept/">D41</a>). Where no text is supplied,
+the quote is checked against the captures already held, newest reading first, and
+binds to whichever contains it — so a page that changed does not invalidate a
+quote taken before it changed. A second, differing capture warns; it is not an
+error, because a changed page and a register queried twice are both legitimate.</p>
+<p>This was found by probing, not by a test. Two of 335 imported events quoted words
+that were nowhere in the archive: NESO's register is one endpoint, two queries
+normalise to one URL, and the old code stored text only when a source had none —
+verifying the second response and then discarding it.</p>
+<p>A quote must also <strong>locate</strong> something. One shorter than 25 characters that
+appears more than twice in the text is refused, and the message gives the count
+(<a href="../../decisions/D42-a-quote-has-to-point-at-a-passage/">D42</a>). Longer quotes may repeat —
+a full sentence is the source's own words and the locator says which occurrence.
+The thresholds are measured, not chosen: across the 428 quotes this repo holds,
+the shortest is 18 characters, every imported one is at least 101, and none is
+both short and repeated. On the builder's page slice 12 reads, "Abilene" appears
+11 times and "the" 39. What the rule cannot do is check that the quote <em>supports</em>
+the value; that stays a judgement for the agent and the reviewer.</p>
+<p><code>analects audit [--source URL]</code> re-runs both checks over everything written and reports
+what the archive can no longer produce, and what no longer locates anything,
+separately from sources read more than once and from events that never had text
+to check (<a href="../../decisions/D41b-the-graph-can-be-asked-to-prove-itself/">D41b</a>). It exits
+non-zero only on the first.</p>
+<h2 id="3-claims">3. Claims<a class="headerlink" href="#3-claims" title="Permanent link">&para;</a></h2>
+<p>A <strong>claim</strong> is one value for one property of one entity, citing one event.</p>
+<p><strong>Kinds</strong> (<a href="../../decisions/D07-four-claim-kinds-stated-default-projection-derived-rumoured/">D7</a>):
+<code>stated</code> (default) · <code>projection</code> (about the future; never contests a fact) ·
+<code>derived</code> (<code>--method</code>, <code>--inputs</code>; worth its weakest input, or its own source if
+it names none — <a href="../../decisions/D07b-a-derived-claim-cites-one-event-and-names-its-inputs-separat/">D7b</a>,
+<a href="../../decisions/D07c-a-derived-claim-with-no-inputs-stands-on-its-own-source/">D7c</a>) ·
+<code>rumoured</code> (anonymous sourcing; never becomes current on its own). There is no
+<code>estimate</code>: guesses are deferred.</p>
+<p><strong>Values</strong> (<a href="../../decisions/D19-values-units-normalised-on-write-money-never-converted/">D19</a>,
+<a href="../../decisions/D19b-sources-may-be-quoted-as-they-write/">D19b</a>): units normalise on write
+(<code>1.2 GW</code> → 1200 MW); <code>~200</code>, <code>up to 5 GW</code>, <code>at least 96</code> and <code>96-100</code> become
+approximations and ranges; money keeps its currency and never converts. Equality
+is exact after normalisation (96 ≠ 100 MW), except that approximations tolerate
+±5% and a range agrees with a point it contains.</p>
+<p><strong>Retraction</strong> (<a href="../../decisions/D08-multi-true-properties-hold-sets-and-are-never-contested/">D8</a>):
+an evidenced claim that a value was withdrawn. The value leaves the current view;
+both claims stay in <code>history</code>.</p>
+<h2 id="4-time">4. Time<a class="headerlink" href="#4-time" title="Permanent link">&para;</a></h2>
+<p>Every property and edge declares one of four temporal kinds.</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Means</th>
+<th>Example</th>
+<th>In an as-of view</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>static</code></td>
+<td>timeless</td>
+<td>a name, a member id</td>
+<td>always (<a href="../../decisions/D18c-static-facts-are-timeless/">D18c</a>)</td>
+</tr>
+<tr>
+<td><code>valid_range</code></td>
+<td>holds over an interval</td>
+<td>a party, an operator</td>
+<td>if the interval covers the date</td>
+</tr>
+<tr>
+<td><code>period</code></td>
+<td>about one period</td>
+<td>a majority at an election</td>
+<td>per period, never "current"</td>
+</tr>
+<tr>
+<td><code>event</code></td>
+<td>happened on a date</td>
+<td>a vote cast, a statement made</td>
+<td>on or after its date; never current or expired</td>
+</tr>
+</tbody>
+</table>
+<p>Two clocks (<a href="../../decisions/D18-two-timelines/">D18</a>): <strong>valid time</strong> (when the fact is true)
+and <strong>record time</strong> (when a source told us). <code>--as-of D</code> asks what was true on D;
+<code>--known-at D</code> asks what we believed on D. An undated <code>valid_range</code> claim counts
+from its record date, so it is never evidence about the past
+(<a href="../../decisions/D18b-an-undated-claim-says-nothing-about-the-past/">D18b</a>). Dates may be
+partial (<code>2026</code>, <code>2026-H2</code>, <code>2026-Q3</code>, <code>2026-06</code>), and compare as the span they
+name: <code>valid_to: 2026</code> holds through December
+(<a href="../../decisions/D52-time-you-can-resume-from/">D52</a>).</p>
+<p>A value can <strong>end</strong>, which is not the same as being withdrawn: <code>--ended-on D</code>, or
+<code>--ended-by D</code> when a source gives only an upper bound ("left months before
+June"). The ending closes the value from then on and is history, never current;
+read at a date before an <code>--ended-by</code> bound, the value still holds, marked "may
+have ended by D". <code>--retract</code> keeps its meaning, that the source withdrew the
+value (<a href="../../decisions/D52-time-you-can-resume-from/">D52</a>).</p>
+<h2 id="5-what-is-current">5. What is current<a class="headerlink" href="#5-what-is-current" title="Permanent link">&para;</a></h2>
+<p>Confidence (<a href="../../decisions/D06-confidence-is-computed-on-read-never-stored/">D6</a>) is computed
+on read, never stored:</p>
+<pre><code>weight = domain trust, else source-type weight
+         × 0.7 if the quote was never checked
+         × 0.5 if rumoured
+         × weakest input if derived
+score  = 1 − ∏(1 − weight)   over independent sources
+</code></pre>
+<p>Sources are independent only if their domains differ <strong>and</strong> their quotes are not
+near-duplicates, so an AI rewrite of one story counts once. <strong>Age does not lower
+confidence</strong>: a value past its <code>max_age</code> is flagged stale for re-checking
+(<a href="../../decisions/D06e-age-is-staleness-not-disbelief-reverses-the-fading-part-of-d/">D6e</a>),
+counted from the source's date, not from when the fact began
+(<a href="../../decisions/D18d-staleness-counts-from-when-we-learned-a-fact-not-when-it-bec/">D18d</a>).</p>
+<p>Choosing the current value (<a href="../../decisions/D06a-recency-must-earn-its-place/">D6a</a>):</p>
+<ol>
+<li>Group claims that agree <strong>and</strong> overlap in time; the same value in two periods
+   is two facts (<a href="../../decisions/D06g-the-same-value-in-two-periods-is-two-facts/">D6g</a>).</li>
+<li>Drop values whose validity has ended, or has not yet begun, as at the date
+   read (<a href="../../decisions/D32-a-value-dated-forward-is-not-current/">D32</a>) — a building
+   operational from 2027 does not make a site operational today.</li>
+<li>Rank by <strong>record time</strong> — what we learned most recently about now — with valid
+   time as the tie-break (<a href="../../decisions/D06d-current-is-ranked-by-record-time-not-valid-time/">D6d</a>),
+   counting only the dates sources gave (<a href="../../decisions/D52-time-you-can-resume-from/">D52</a>).
+   An undated stage a source recounts on its way to a dated later one ("announced
+   last July, now under construction") is history, where the pack's status
+   machine says the one leads to the other: it stays in the timeline and is left
+   out of what is current.</li>
+<li>A value becomes current only if its non-rumoured evidence scores ≥ 0.6 or comes
+   from two independent sources (<a href="../../decisions/D06f-rumoured-evidence-never-helps-a-value-qualify/">D6f</a>).
+   A newer value that does not qualify is an <strong>unverified update</strong>; if nothing
+   qualifies, the least-bad value is shown flagged and nothing is hidden
+   (<a href="../../decisions/D06c-a-value-never-silently-disappears/">D6c</a>).</li>
+<li>Other values overlapping the current one are <strong>contested</strong> — an unverified
+   update is a contested value that happens to be newer
+   (<a href="../../decisions/D06b-an-unverified-update-is-a-contested-value-not-a-separate-thi/">D6b</a>) —
+   except an earlier open-ended value closed by the current one's start date,
+   which is a transition, not a dispute (<a href="../../decisions/D13d-a-transition-is-not-a-dispute/">D13d</a>).</li>
+</ol>
+<p>Sets (<code>multi: true</code>) hold every member above the floor whose validity has begun
+and not ended, and are never contested (<a href="../../decisions/D08b-sets-drop-members-whose-validity-has-ended/">D8b</a>,
+<a href="../../decisions/D32-a-value-dated-forward-is-not-current/">D32</a>).
+Events are never current; two conflicting accounts of one event are contested.</p>
+<h2 id="6-relations">6. Relations<a class="headerlink" href="#6-relations" title="Permanent link">&para;</a></h2>
+<p>An edge is a claim whose value is an entity, so relations get everything above
+for free (<a href="../../decisions/D09b-an-edge-is-a-claim-whose-value-is-an-entity/">D9b</a>). Each
+relationship is stored once, in its canonical direction; an <code>inverse_of</code> alias
+writes the same row with subject and object swapped. Both ends read it: incoming
+relations are always a set, grouped by the other entity
+(<a href="../../decisions/D09c-incoming-relations-group-by-the-other-entity/">D9c</a>,
+<a href="../../decisions/D09d-incoming-edges-are-always-a-set/">D9d</a>). Edge <code>attributes</code>
+(<code>decision=aye</code>) are part of the value. Entities are named by their pack's first
+name field, looked up when read (<a href="../../decisions/D12b-entities-are-named-by-their-pack-s-name-fields/">D12b</a>).</p>
+<p><code>analects path A B</code> walks those edges: the shortest routes between two entities, every
+route of that length, up to <code>--limit</code>. It expands each node through
+<code>relation_state</code> — the same function <code>analects get</code> renders relations from — so it
+inherits merged identity, retraction, expiry and both clocks rather than
+reimplementing any of them.</p>
+<p>A path's confidence is <strong>the minimum over its hops</strong>, and that hop is named
+(<a href="../../decisions/D40-a-path-is-as-strong-as-its-weakest-hop/">D40</a>). Hop scores are never
+multiplied: the product is a number nobody can check, and it would rank five
+documented filings below one aggregator row seen twice.</p>
+<p>The walk crosses an edge only if the graph currently believes it
+(<a href="../../decisions/D40b-a-path-walks-what-the-graph-currently-believes/">D40b</a>). Retracted,
+expired, not-yet-begun, rumoured and projected edges are skipped; <code>--as-of</code> walks
+the graph as it stood on a date and <code>--include-rumoured</code> opts rumours back in,
+marked. A <strong>dated</strong> edge — a vote cast, an interest declared — is walked like any
+other, because those live under <code>events</code> rather than <code>values</code> (D18e).</p>
+<p>"No path" reports how many entities it visited, within how many hops, and what it
+deliberately did not walk
+(<a href="../../decisions/D40c-no-path-is-an-answer/">D40c</a>); a walk stopped by <code>--max-visits</code>
+says it gave up rather than that nothing is there.</p>
+<p>Where an intermediate node reaches more than twelve entities, the route says so —
+<em>N others reach it the same way</em> — and tells the reader it is shared
+participation rather than a link
+(<a href="../../decisions/D40d-a-path-through-a-crowded-node-is-not-a-connection/">D40d</a>). Eighty-
+three MPs voting in one division connects any two of them in two hops; every hop
+is true and the route means nothing. <code>--max-degree</code> refuses to route through such
+a node at all.</p>
+<h2 id="7-reading-the-brief-and-wide-mode">7. Reading: the brief and wide mode<a class="headerlink" href="#7-reading-the-brief-and-wide-mode" title="Permanent link">&para;</a></h2>
+<p><code>analects brief &lt;entity&gt;</code> is how every session starts
+(<a href="../../decisions/D14f-the-brief-compact-by-default-attention-only/">D14f</a>): a header, the
+current status, the compiled truth, then only what needs attention — <strong>verify</strong>
+(<a href="../../decisions/D14h-what-needs-verifying/">D14h</a>), <strong>contested</strong>, <strong>stale</strong>
+(<a href="../../decisions/D13f-staleness-rules-as-built/">D13f</a>), <strong>rumours</strong>, a one-line relation
+summary, <strong>deferred</strong>, <strong>questions</strong>, <strong>pending</strong> — capped near 400 tokens.
+<code>--full</code> adds every current value, the status timeline and the entity timeline;
+<code>--since</code> limits the timeline to a period. Timelines take a step only from evidence
+that could stand alone; weaker claims appear labelled unverified
+(<a href="../../decisions/D13e-timelines-take-a-step-only-from-firm-evidence/">D13e</a>).</p>
+<p>An entity's name is cut to 90 characters wherever it labels <strong>somebody else's</strong>
+line — a relation, a <code>query</code> listing, an MCP query result — because a <code>statement</code>
+is named by the words that were said and a minister's answer runs to fifteen
+hundred characters (<a href="../../decisions/D38b-a-name-is-cut-when-it-labels-somebody-elses-line/">D38b</a>).
+Reading the entity itself still returns every word.</p>
+<p>A current value whose every supporting claim is <code>derived</code> is marked <code>[derived]</code>
+on the page, not only in <code>analects history</code>
+(<a href="../../decisions/D35d-a-value-we-worked-out-says-so-on-the-page/">D35d</a>). A division's
+<code>result</code> is arithmetic on counts the API published and must not read like a count
+the API published; one stated source among the evidence and the mark is dropped.</p>
+<p>Verify reports disagreements one by one, but says <em>thin sourcing</em> once: where
+three or more properties rest on one weak source — the normal state after a bulk
+import — that is one fact about the entity, not one per property
+(<a href="../../decisions/D32c-thin-sourcing-is-one-fact-about-an-entity/">D32c</a>). Several
+forecasts of the same value print once
+(<a href="../../decisions/D32e-identical-forecasts-print-once/">D32e</a>).</p>
+<p>Notes — compiled truth, deferred items, questions — are staged like claims and
+closed by new rows, never edited
+(<a href="../../decisions/D14g-notes-are-staged-and-closed-by-new-rows/">D14g</a>).</p>
+<p>Wide mode (<a href="../../decisions/D23b-wide-mode-as-built/">D23b</a>): <code>analects query</code> matches current
+values, relation labels included; a watchlist saves a query (re-run each time),
+fixed ids, and the props a sweep is about; <code>analects brief --set</code> prints a line per
+entity and a worklist ranked by attention (3 × verify + 2 × contested + 2 × stale
++ questions + deferred). A finding that 70% or more of the set shares is hoisted
+into <strong>true of the whole set</strong> and dropped from the ranking: what is true of
+everything is no reason to look at anything, and when nothing distinguishes the
+entities the worklist says so instead of inventing an order
+(<a href="../../decisions/D32d-what-is-true-of-a-whole-set-is-not-a-ranking/">D32d</a>).</p>
+<p><strong>Scopes and sweeps</strong> answer the question a brief cannot: <em>have we found all of
+them?</em> A <strong>scope</strong> is a watchlist with written rules
+(<a href="../../decisions/D45-a-scope-is-a-population-with-written-rules/">D45</a>): members hold a
+current edge of named kinds to an <strong>anchor</strong>, in either direction (a developer's
+sites, a party's MPs), plus clauses and fixed ids; <strong>criteria</strong> say in words who
+belongs; <strong>exclusions</strong> are named — a clause (<code>country!=US</code>) holds members and
+candidates out by machine and says which rule, any other text is a rule a
+judgement must cite. <strong>Coverage</strong> is a cited, staged "the set is N"
+(<a href="../../decisions/D45b-coverage-is-a-cited-count/">D45b</a>); the plan shows it against members
+and those held out by a rule. <strong>Channels</strong> say where members show up — a pack
+declares templates per type under <code>discovery:</code> and a scope fills in its anchor and
+its members' counties — and each <strong>sweep</strong> records which were looked at and when,
+which makes them due again by cadence. A <strong>candidate</strong> is a name a channel pointed
+at; its disposition (matched, added, excluded under a named rule, unsourced) is
+appended, never overwritten, and a name seen again is the same candidate
+(<a href="../../decisions/D45c-channels-sweeps-and-candidates/">D45c</a>). <code>analects sweep plan</code> is all of it
+as data for whatever runs the research, and <code>analects sweep record</code> takes back what it
+found; new members still arrive through <code>check</code> and <code>write</code>, under the policy
+(<a href="../../decisions/D45d-the-sweep-plan-is-runner-neutral/">D45d</a>).</p>
+<p>A channel template also carries the <strong>playbook</strong> for working it — how to query it,
+what goes wrong, what counts as evidence there — and an <code>applies_when</code> clause, so a
+jurisdictional register is only offered while a member or candidate is in that
+jurisdiction, and a skipped channel says why
+(<a href="../../decisions/D46-a-channels-playbook-belongs-to-the-pack/">D46</a>). <code>analects sweep brief</code> turns
+all of it into the researcher's prompt, one per channel, so a sweep is planned,
+briefed, run and recorded without anyone writing a prompt
+(<a href="../../decisions/D46b-the-brief-is-the-prompt-generated/">D46b</a>); without <code>--channel</code> it
+is one prompt for a research run over the whole scope (§23). A result may carry
+<strong>documents</strong> — the text read and the mentions it supports — which <code>sweep record</code>
+puts through <code>check</code> and stages, one batch per document, so updates to members
+arrive under the same rules as everything else
+(<a href="../../decisions/D46c-a-sweep-result-carries-documents/">D46c</a>).</p>
+<h2 id="8-identity-the-resolver-merges-and-duplicates">8. Identity: the resolver, merges and duplicates<a class="headerlink" href="#8-identity-the-resolver-merges-and-duplicates" title="Permanent link">&para;</a></h2>
+<p><code>analects find</code> (<a href="../../decisions/D11b-the-resolver-as-built/">D11b</a>) tries three layers — a
+shared <strong>external id</strong>, an <strong>alias</strong> (names equal once folded, filler dropped and
+the pack's <code>strip_fields</code> values removed), then <strong>fuzzy</strong> name similarity within a
+block — after <strong>discriminator vetoes</strong>, which compare every value each side has
+ever held. A near-miss name is proposed when two independent context fields agree.
+For a type whose pack names <code>qualifiers</code>, a name whose words all sit inside the
+other's, with any word left over that is neither a qualifier nor the place, is a
+near miss at most (<a href="../../decisions/D67e-a-subset-name-is-not-a-proposal-on-its-own/">D67e</a>).
+Results are <code>match</code>, <code>ambiguous</code>, <code>propose</code> or <code>near_miss</code>; a find also surfaces
+deferred items that mention the name.</p>
+<p>Creating an entity runs the same resolver (hard rule 5,
+<a href="../../decisions/D13g-hard-rule-5-creation-runs-the-resolver/">D13g</a>). <code>analects dupes</code> looks for
+duplicates among existing entities, and <code>analects merge</code> checks each newly merged entity
+(<a href="../../decisions/D21b-duplicates-as-built/">D21b</a>). An entity merge is held back from bulk
+merges until a human merges it by id; afterwards the kept entity reads as the
+union of its members, and the merged-away name becomes an alias
+(<a href="../../decisions/D20b-entity-merges-wait-and-reads-follow-them/">D20b</a>,
+<a href="../../decisions/D20c-a-merged-name-becomes-an-alias/">D20c</a>). <code>analects not-same</code> records a pair
+that must never be proposed or merged; naming a candidate in
+<code>--rejected-candidates</code> at creation records the same decision, so it is not asked
+again, and review still shows the pair to a person until that decision is merged
+(<a href="../../decisions/D53-identity-decisions-are-kept-and-place-counts-against-a-match/">D53</a>).
+Every pack fixture is executed
+(<a href="../../decisions/D12d-fixtures-execute-and-pass-for-their-stated-reason/">D12d</a>).</p>
+<p>A company's <strong>previous names are aliases</strong>, because a renamed company is the
+same company and the register dates every change
+(<a href="../../decisions/D37-the-company-register-is-what-turns-a-name-into-a-node/">D37</a>). Its
+<strong>registered office is not</strong> — never a discriminator, never grounds a merge,
+never context agreement: one serviced-office postcode carries over nine hundred
+companies, so grouping on it would invent a corporate structure and make it look
+like a finding (<a href="../../decisions/D37b-a-shared-registered-office-is-not-a-relationship/">D37b</a>).</p>
+<p>Two names that both carry a <strong>bare number</strong>, and whose numbers differ, are two
+things (<a href="../../decisions/D36b-two-names-numbered-differently-are-two-things/">D36b</a>). Only
+bare numbers count: <code>200MW</code> is a measurement, and a project whose capacity is
+revised must not split in two. Found twice on real data — <code>Colossus 1</code> proposed
+as <code>Colossus 2</code>, and four <code>Apatura Project NN Ltd</code> companies proposed as each
+other — and it only ever keeps things apart, so being wrong costs a duplicate
+rather than a silent merge.</p>
+<p>A pack that knows how its names are ordered says so with
+<code>normalisation.name_order</code>, and the resolver then splits a two-word name into a
+given name and a surname <strong>on the record it is comparing</strong> — never as a stored
+claim, and never across a comma, which is the source saying it used another order
+(<a href="../../decisions/D35-a-name-is-split-to-compare-it-never-to-store-it/">D35</a>). A derived
+part can only ever produce a veto, so "Charlie Elphicke" is ruled out of being
+Natalie rather than proposed as her.</p>
+<p>Context only counts when it is surprising: a <code>(field, value)</code> held by more than
+<code>resolver.common_value_share</code> of a type's entities is ignored, since <code>country=US</code>
+in a graph of US sites is the background, not evidence
+(<a href="../../decisions/D32f-a-value-most-of-a-type-shares-is-not-evidence/">D32f</a>). Below ten
+entities of a type there is nothing to measure, so every agreement counts.</p>
+<p>A pack's <strong>separators</strong> (<code>identity.separators</code>; datacenter: <code>locality</code>, <code>county</code>)
+count against a match without ruling it out: when both sides hold one and the
+values never overlapped, the pair is never promoted or proposed — a near miss,
+saying why — and ranks after candidates that do not differ. A place the query's
+own name contains counts as the query's. It is not a veto, because one source's
+suburb and another's city can be one site. A sweep candidate close to an earlier
+one is returned with <code>looks_like</code>, for the researcher to fold in with <code>same_as</code>
+(<a href="../../decisions/D53-identity-decisions-are-kept-and-place-counts-against-a-match/">D53</a>).</p>
+<h2 id="9-packs">9. Packs<a class="headerlink" href="#9-packs" title="Permanent link">&para;</a></h2>
+<p>A pack is YAML: entity types, properties, edges, identity rules, and optional
+hints (<code>create_requires</code>, <code>discriminators</code>, <code>blocking</code>, <code>status_machine</code>,
+<code>stale_rules</code>, <code>required</code>, <code>inverse_of</code>, <code>normalisation</code>). The format is
+documented at the top of <code>src/analects/packs/builtin/_shared@0.1/pack.yaml</code>; a project may keep its own in a <code>packs/</code> folder (<a href="../../decisions/D65-kg-is-published-as-an-installable-tool-with-public-docs-and-nothing-private/">D65</a>). External ids are stored
+as ordinary claims (<a href="../../decisions/D10b-external-ids-are-implicit-properties/">D10b</a>).
+Two packs ship: <code>datacenter@0.1</code> (global) and <code>politician-uk@0.1</code>, and both run
+through every slice (<a href="../../decisions/D25b-both-packs-run-through-every-slice/">D25b</a>).</p>
+<p>An entity type may also carry <code>discovery:</code> channel templates — where members of
+that type show up (a newsroom, a register, local press, an importer) — each with a
+cadence, a <code>playbook</code>, <code>traps</code>, what counts as <code>evidence</code> there, and an optional
+<code>applies_when</code> clause. Scopes instantiate them and sweep briefs quote them (§7,
+<a href="../../decisions/D46-a-channels-playbook-belongs-to-the-pack/">D46</a>).</p>
+<p>What a real source forced — a register with no category for data centers, a
+chair's "Order." in Hansard — is recorded as a <strong>finding</strong> ADR and summarised in
+each pack's <code>FINDINGS.md</code>.</p>
+<h2 id="10-batches-and-imports">10. Batches and imports<a class="headerlink" href="#10-batches-and-imports" title="Permanent link">&para;</a></h2>
+<p>A <strong>batch</strong> is a list of write operations applied as one unit: all of it lands or
+none of it does (<a href="../../decisions/D31-an-ops-batch-is-one-unit-of-work/">D31</a>), since
+append-only rows leave nothing to tidy up a half-applied batch with. An op names
+what it creates with <code>"as": "$site"</code>, and later ops use <code>$site</code> where an entity id
+would go. A <code>$name</code> is read as a reference only in an argument that takes one, so
+<code>$3.4bn</code> in a value and <code>$M</code> in a quote are left alone
+(<a href="../../decisions/D31b-a-reference-is-only-read-where-a-reference-belongs/">D31b</a>,
+<a href="../../decisions/D04b-reference-placeholders-are-identifiers/">D4b</a>). <code>core/ops.py</code> is the
+one write dispatcher behind the CLI, the MCP <code>write</code> tool and every importer.</p>
+<p>An <strong>importer</strong> turns a dataset into one batch per record and knows nothing about
+storage (<a href="../../decisions/D22-importers-are-packs-of-code-not-engine-features/">D22</a>); it
+can write nothing a person could not have written by hand. Three rules hold for
+all of them:</p>
+<ul>
+<li><strong>One event per record, not per value</strong>
+  (<a href="../../decisions/D25a-bulk-machine-readable-records-get-one-event-per-batch-not-pe/">D25a</a>).
+  A record is what the source treats as one row of truth: a CSV row, an API
+  object. Its quote is its own text, checked against the source like any other
+  quote; machine-readable sources are snapshotted canonically — CSV verbatim,
+  JSON pretty-printed — so a record can quote itself
+  (<a href="../../decisions/D31c-a-machine-readable-source-is-snapshotted-canonically/">D31c</a>).</li>
+<li><strong>Re-running one changes nothing.</strong> The same claim, relation or open question
+  from the same event is stored once
+  (<a href="../../decisions/D31d-the-same-claim-from-the-same-event-is-stored-once/">D31d</a>).</li>
+<li><strong>It never decides a close call.</strong> An exact match is used, so an import of what
+  we hold updates it. Anything weaker is deferred for a person, with a supporting
+  entity left out rather than blocking the record, and <code>analects import --new</code> recording
+  the answer once it is given
+  (<a href="../../decisions/D31g-an-importer-defers-what-it-cannot-decide/">D31g</a>).</li>
+</ul>
+<p>Dated series arrive as ranges: each observation ends where the next begins
+(<a href="../../decisions/D31f-an-observation-holds-until-the-next-one-replaces-it/">D31f</a>), and a
+row dated after its source was published is a <code>projection</code>
+(<a href="../../decisions/D31e-a-record-dated-after-publication-is-a-projection/">D31e</a>). Import
+changesets may merge themselves; entity merges and proposed duplicates still wait.</p>
+<p><code>--fetch</code> reads a source over the network and uses what comes back as the text
+a quote is checked against. It is <strong>off by default</strong>, every surface reaches the
+one gate in <code>core/fetch.py</code>, and the refusal names the setting and the
+alternative (<a href="../../decisions/D39-fetching-is-off-until-the-user-says-otherwise/">D39</a>).
+What it returns is a page, not an article — navigation, banners and footers come
+with it — so it is something to check a quote <em>against</em>, never a source of
+claims on its own
+(<a href="../../decisions/D39b-a-fetch-gives-you-a-page-not-an-article/">D39b</a>). Hard rule 6 is
+unchanged by the text having arrived over a wire.</p>
+<p>An aggregator's own citations are parked rather than dropped: each Epoch site
+carries a note listing the primary documents Epoch names and nobody has read,
+attached to the site so it sits beside the Verify line
+(<a href="../../decisions/D39c-an-aggregators-citation-is-parked-not-dropped/">D39c</a>). Following
+one of them took a site's <code>locality</code> from <code>(0.40, 1 source) [unverified]</code> to
+<code>(0.79, 2 sources)</code>.</p>
+<p>An importer may also decline a row it can read perfectly well. <code>Record.skip</code>
+carries the reason and the count is reported like any other outcome, because a
+source that holds rows we will not store must say so — <code>created 0</code> is
+indistinguishable from an empty search
+(<a href="../../decisions/D38-an-utterance-is-not-always-a-statement/">D38</a>). Hansard attributes
+every utterance to a member, including the ones made from the Chair, and
+"Order." is not a view about farming.</p>
+<p>Records are not sealed off from each other. A record may <strong>use</strong> an entity an
+earlier record in the same import created, by id rather than by name — two
+Commons divisions a year are both called "Closure motion", so matching on a title
+would attach a vote to the wrong division
+(<a href="../../decisions/D35c-an-entity-one-record-created-can-be-used-by-the-next/">D35c</a>). A
+record may also be allowed to <strong>look an entity up without being allowed to create
+it</strong>: where a document names a member by id and never says who they are, the
+record waits and says which import would fix it, rather than filing a person
+nobody named
+(<a href="../../decisions/D35b-a-record-may-look-an-entity-up-without-being-allowed-to-cr/">D35b</a>).</p>
+<p>An importer that reads the web is a <code>WebImporter</code> and reads through one polite
+reader, <code>polite.Visit.read</code>: a reading kept within the window is reused (only when
+kept for the same question), a server that refused is left alone, each page is
+logged once with only its rows kept, and a missing page can read as empty. It reads
+what the graph already holds through the engine (<code>read.held_values</code>, which counts
+merged entities, retractions and staged work), and its finishing report is worded by
+<code>report_line</code>, the same for the CLI and the goldens
+(<a href="../../decisions/D63-one-polite-reader-for-every-web-importer-and-current-values-from-the-engine/">D63</a>).</p>
+<p>Thirteen importers ship:</p>
+<table>
+<thead>
+<tr>
+<th>Importer</th>
+<th>Source</th>
+<th>What it makes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>epoch-data-centers</code></td>
+<td>Epoch AI's AI Data Centers dataset (CC-BY)</td>
+<td>sites, plus a dated buildout timeline</td>
+</tr>
+<tr>
+<td><code>parliament-member</code></td>
+<td>Members API, one MP or peer</td>
+<td>the person, with every party, seat, House, office and committee spell dated</td>
+</tr>
+<tr>
+<td><code>parliament-interests</code></td>
+<td>Interests API, one member's register</td>
+<td>one entity per register entry, company donors resolved by Companies House id, individual donors left as text</td>
+</tr>
+<tr>
+<td><code>parliament-votes</code></td>
+<td>Commons Votes API</td>
+<td>a division and the votes cast in it — per member, or per division with everyone who voted</td>
+</tr>
+<tr>
+<td><code>neso-tec</code></td>
+<td>NESO's Transmission Entry Capacity register</td>
+<td>one GB grid connection per row, with the company holding it</td>
+</tr>
+<tr>
+<td><code>companies-house</code></td>
+<td>Companies House free bulk product</td>
+<td>one UK company per row: number, registered office, status, and every previous name as an alias</td>
+</tr>
+<tr>
+<td><code>hansard</code></td>
+<td>Hansard API, by topic or by member</td>
+<td>one contribution per <code>statement</code>, attributed to the member who made it</td>
+</tr>
+<tr>
+<td><code>planning</code> (also <code>scottish-planning</code>)</td>
+<td>councils' portals in Scotland, England and Wales (Idox, Atrium, Agile, Ocella) and the DPEA, the Planning Inspectorate, the national infrastructure register and PEDW, by URL; PlanIt's search, into candidates</td>
+<td>a permit per application or case — stage, deadlines dated by reading, counts, decision, who decides, the <code>follows</code> chain — attached to a site research already holds; never who wrote in (<a href="../../decisions/D57-scottish-planning-from-the-councils-own-pages-and-a-public-site/">D57</a>, <a href="../../decisions/D64-one-planning-importer-reads-every-portal-and-casework-service-and-a-search-finds-candidates/">D64</a>)</td>
+</tr>
+<tr>
+<td><code>companies-house-api</code></td>
+<td>Companies House API (a free key, from the environment)</td>
+<td>each company behind a scope's sites, its chain of controlling companies and its family's siblings confirmed by control; individuals counted, never named (<a href="../../decisions/D61-who-is-behind-a-company-is-its-chain-of-controlling-companies/">D61</a>)</td>
+</tr>
+<tr>
+<td><code>holyrood</code></td>
+<td>The Scottish Parliament's open data (no key)</td>
+<td>every MSP with their party and seat dated, every member's vote on the motions listed, and the questions and motions that mention data centres, with their answers (<a href="../../decisions/D62-an-elected-representative-is-named-for-what-they-did-in-office/">D62</a>)</td>
+</tr>
+<tr>
+<td><code>areas</code></td>
+<td>MapIt, from a site's point</td>
+<td>the ward, Holyrood constituency and region a site lies in, each with its GSS code, derived from the point</td>
+</tr>
+<tr>
+<td><code>councillors</code></td>
+<td>Democracy Club</td>
+<td>the councillors elected for a scope's councils, by ward, since the 2022 elections</td>
+</tr>
+<tr>
+<td><code>committee-votes</code></td>
+<td>A council committee's minute, transcribed and checked</td>
+<td>the committee's vote on an application — motion, amendment, who voted for each — and who decided it (<a href="../../decisions/D62-an-elected-representative-is-named-for-what-they-did-in-office/">D62</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="11-writing-review-and-the-policy">11. Writing, review and the policy<a class="headerlink" href="#11-writing-review-and-the-policy" title="Permanent link">&para;</a></h2>
+<p>Every write is staged (hard rule 3). What differs between an import of three
+thousand rows and one claim that contradicts a filing is not whether they are
+staged, but whether anyone has to look first. Each staged row gets a verdict,
+<code>auto</code> or <code>confirm</code>, from three things in order
+(<a href="../../decisions/D05-write-policy-confirm-by-default-one-global-switch-first-per/">D5</a>,
+<a href="../../decisions/D33-the-write-policy-as-built/">D33</a>):</p>
+<ol>
+<li><strong>Rules nothing relaxes</strong> — an entity merge or unmerge always waits.</li>
+<li><strong>The policy for its operation.</strong> <code>analects.yaml</code> may name one per operation;
+   otherwise <code>write_policy</code> decides. <code>auto</code> is auto for everything. <code>confirm</code>
+   lets evidence land (an event asserts nothing by itself) and holds judgements
+   (a new entity, a compiled truth).</li>
+<li><strong>Escalations</strong> — a row whose operation is <code>auto</code> still waits when it would
+   contradict a value we hold, rest on an unchecked quote, create an entity the
+   pack calls incomplete, or add an entity that looks like one we have.
+   Escalations refine <code>confirm</code> and <strong>never override <code>auto</code></strong>.</li>
+</ol>
+<p>A claim cannot land before the entity it describes, and confirming an entity
+brings its claims with it
+(<a href="../../decisions/D33d-a-claim-moves-with-the-entity-it-describes/">D33d</a>). <code>analects merge &lt;id&gt;</code>
+is a person acting. <code>analects merge --all</code> applies the policy. <code>analects merge --confirm
+entity</code> accepts a whole kind at once. <code>analects import</code> merges itself and reports what
+a stricter policy would have asked instead
+(<a href="../../decisions/D33e-an-import-merges-itself-and-says-what-it-skipped/">D33e</a>).</p>
+<p><strong>Every changeset has an owner</strong>
+(<a href="../../decisions/D47b-every-changeset-has-an-owner/">D47b</a>): a handle (<code>analects --as</code>, <code>$ANALECTS_AS</code>,
+analects.yaml <code>me:</code>, else <code>$USER</code>), optionally an agent acting for it (<code>ada/tdlr</code>, or
+<code>ANALECTS_AS=/tdlr</code>), and a mode (<code>human</code>, <code>assisted</code>, <code>autonomous</code>). Each owner stages
+into its own open changeset, which closes once nothing in it is left staged; an
+import and a sweep's documents get changesets of their own, and a sweep's belongs
+to the researcher its results name. <code>analects review --from</code>, <code>analects merge --from</code> and
+<code>analects reject --from</code> act on one contributor's work: the merge under the same
+verdicts as any bulk merge, bringing along events its rows cite from another
+changeset; the rejection cascading as any does, and counting what it took from
+other contributors. Names are declared, not verified, until signing (D47).</p>
+<p>Every merge and rejection is logged
+(<a href="../../decisions/D44-every-merge-and-rejection-is-logged/">D44</a>): the <strong>actor</strong> is declared by
+the caller (<code>--by user|agent</code>, <code>$ANALECTS_ACTOR</code>, MCP defaults to <code>agent</code>) and never
+verified, since a person and an agent run the same CLI; the <strong>surface</strong> (<code>cli</code>,
+<code>mcp</code>, <code>api</code>) is recorded by the code; <strong>via</strong> says how the row was chosen — named
+by id, let through by the policy, released with its confirmed entity, or merged by
+an import; and <strong>why</strong> keeps the reason for a rejection or the instruction a merge
+acted on, and <strong>who</strong> names the handle and agent that decided. An agent merging
+on the user's say-so writes <code>--by agent --why "user: &lt;their words&gt;"</code>. Decisions made before schema 5 were not recorded, and the trace
+says so rather than attributing them.</p>
+<p><code>analects review</code> is organised around entities, not rows: each claim against the value
+we hold, a new entity's fields on its own line, evidence counted rather than
+listed, one question per change however many sources propose it, and a flag on a
+new entity that resembles one we already have. <code>--diff</code> reads merged rows
+instead, answering "what did this session change"
+(<a href="../../decisions/D33c-review-groups-by-entity-and-asks-once-per-change/">D33c</a>).</p>
+<p>A pack's completeness hints (<code>create_requires</code>, <code>required</code>) are read <strong>here</strong>,
+over the whole changeset, not at write time: at the moment of creation an entity
+is always incomplete
+(<a href="../../decisions/D33b-pack-completeness-is-checked-at-review/">D33b</a>).</p>
+<h2 id="12-checking-a-document">12. Checking a document<a class="headerlink" href="#12-checking-a-document" title="Permanent link">&para;</a></h2>
+<p><code>analects check &lt;document&gt; --source URL --type T --mentions &lt;file&gt;</code> takes a document
+and a list of what an agent says it read, and returns a verdict per mention plus
+an <code>ops</code> batch. It writes nothing (<a href="../../decisions/D16-kg-check-takes-structured-mentions-from-the-agent-and-is-oth/">D16</a>,
+<a href="../../decisions/D34-check-as-built/">D34</a>). A mention is
+<code>{entity_text, type, property|edge, value, quote, locator}</code> plus the optional
+shape a claim already has. With <code>--report</code>, it checks a research run's report
+instead: the pages it cites, and its quotations against them (§23).</p>
+<p>Checks run in order, and the first failure settles it: <strong>the quote</strong> (hard rule 6,
+before anything else, so an invented sentence is refused for being invented),
+<strong>the shape</strong> (known type, known property, a value that parses), <strong>the entity</strong>
+(the resolver decides — an exact match is used, a close call waits for a person,
+an unmatched name becomes an entity op carrying only that name,
+<a href="../../decisions/D34b-a-new-entity-from-a-document-carries-only-its-name/">D34b</a>), then
+<strong>the difference</strong> against what we hold.</p>
+<table>
+<thead>
+<tr>
+<th>Verdict</th>
+<th>Means</th>
+<th>Op?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>refused</code></td>
+<td>the document does not support this</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>unmatchable</code></td>
+<td>which entity this is needs a person</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>new</code></td>
+<td>would create an entity; read it first</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>stale</code></td>
+<td>disagrees with a value we hold</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>missing</code></td>
+<td>we hold nothing for this</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>alongside</code></td>
+<td>a forecast or rumour; it does not displace what we hold</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>corroborates</code></td>
+<td>a publisher we had not heard it from</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>unchanged</code></td>
+<td>already on record from this publisher</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<p>A dated mention is compared against the graph <strong>as of its own date</strong>, not today
+(<a href="../../decisions/D34d-a-dated-mention-is-checked-against-its-own-date/">D34d</a>), and a value
+already held from the same domain is <code>unchanged</code> rather than corroboration,
+because independence is by domain
+(<a href="../../decisions/D34c-a-second-page-from-one-publisher-changes-nothing/">D34c</a>).</p>
+<p>The ops go to <code>analects write --ops</code>, where every quote is checked again at staging and
+the write policy sorts them one more time.</p>
+<h2 id="13-surfaces">13. Surfaces<a class="headerlink" href="#13-surfaces" title="Permanent link">&para;</a></h2>
+<p>One core, two thin surfaces (<a href="../../decisions/D17-mcp-mapping/">D17</a>,
+<a href="../../decisions/D17b-the-mcp-sdk-is-a-core-dependency-on-v2/">D17b</a>): the <code>analects</code> CLI, and an
+MCP server (<code>analects mcp</code>, SDK v2) with four tools — <code>read</code>, <code>check</code>, <code>write</code>,
+<code>review</code> — all four now built. <code>analects help --agent</code> prints the live command surface.</p>
+<table>
+<thead>
+<tr>
+<th>MCP tool</th>
+<th>Ops</th>
+<th>CLI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>read</code></td>
+<td><code>brief</code>, <code>get</code>, <code>history</code>, <code>query</code>, <code>find</code>, <code>path</code>, <code>schema</code>, <code>deferred</code>, <code>questions</code>, <code>watchlists</code>, <code>dupes</code>, <code>importers</code>, <code>audit</code>, <code>trace</code>, <code>scope</code>/<code>sweep_plan</code>, <code>sweep_brief</code>, <code>candidates</code>, <code>whoami</code>, <code>changesets</code>, <code>dataset</code>, <code>bundles</code>, <code>verify</code>, <code>contributors</code>, <code>gaps</code>, <code>coverage</code>, <code>gap_rules</code>, <code>log</code>, <code>refresh_brief</code>, <code>support_brief</code>, <code>sql</code>, <code>sql_schema</code>, <code>queries</code>, <code>query_run</code>, <code>related</code></td>
+<td><code>analects brief</code>, <code>get</code>, <code>history</code>, <code>query</code>, <code>find</code>, <code>path</code>, <code>schema show</code>, <code>dupes</code>, <code>import --list</code>, <code>audit</code>, <code>trace</code>, <code>scope show</code>, <code>sweep plan</code>, <code>sweep brief</code>, <code>candidate list</code>, <code>whoami</code>, <code>changeset list</code>, <code>dataset show</code>, <code>bundle list</code>/<code>show</code>/<code>verify</code>, <code>gaps</code>, <code>gaps coverage</code>, <code>gaps rules</code>, <code>log</code>, <code>refresh brief</code>, <code>refresh support-brief</code>, <code>sql</code>, <code>query list</code>/<code>run</code>, <code>related</code>, <code>views export</code></td>
+</tr>
+<tr>
+<td><code>check</code></td>
+<td>a document plus structured mentions</td>
+<td><code>analects check</code></td>
+</tr>
+<tr>
+<td><code>write</code></td>
+<td><code>event</code>, <code>claim</code>, <code>relation</code>, <code>entity</code>, <code>truth</code>, <code>defer</code>, <code>ask</code>, <code>answer</code>, … , <code>ops</code> (a batch), <code>import</code>, <code>scope_add</code>, <code>channel_add</code>, <code>channels_from_pack</code>, <code>sweep_record</code>, <code>candidate_resolve</code>, <code>coverage</code>, <code>changeset_start</code>, <code>bundle_export</code>, <code>rebuild</code>, <code>keep_local</code>, <code>pull</code>, <code>gap_dismiss</code>, <code>refresh_record</code>, <code>support_record</code>, <code>revert</code>, <code>query_save</code>, <code>query_rm</code>, <code>refresh_claim</code>, <code>task_claim</code>, <code>publish</code> (hosted)</td>
+<td><code>analects add …</code>, <code>truth</code>, <code>defer</code>, <code>ask</code>, <code>answer</code>, <code>write --ops</code>, <code>import</code>, <code>scope …</code>, <code>sweep record</code>, <code>candidate resolve</code>, <code>coverage add</code>, <code>changeset start</code>, <code>dataset init</code>, <code>bundle export</code>, <code>rebuild</code>, <code>keep-local</code>, <code>pull</code>, <code>keys init</code>, <code>contributor add</code>/<code>agent</code>, <code>gaps dismiss</code>, <code>refresh record</code>, <code>refresh support-record</code>, <code>revert</code>, <code>query save</code>/<code>rm</code></td>
+</tr>
+<tr>
+<td><code>review</code></td>
+<td><code>list</code>, <code>diff</code>, <code>merge</code>, <code>reject</code>, <code>confirm_match</code> — each may take <code>staged_by</code> — and <code>queue</code>, <code>decide</code></td>
+<td><code>analects review</code>, <code>merge</code>, <code>reject</code> (each with <code>--from</code>), <code>merge-entities</code>, <code>unmerge</code>, <code>not-same</code>; <code>analects review --queue</code> (<code>-i</code>, <code>--accept</code>/<code>--reject</code>, <code>--html</code>, <code>--advice</code>, <code>--apply</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Every tool takes <code>who</code> to act as a handle or <code>handle/agent</code>; the CLI takes
+<code>--as</code> and <code>--mode</code> before the command. On a hosted peer the handle is whoever
+signed in, and <code>who</code> may only name their agent (§22). <code>analects serve</code> runs a peer;
+<code>analects peer login | status | logout</code> signs in to one.</p>
+<p>A channel added with <code>--local-only</code> (a source the user may not share) keeps its
+candidates in this graph only; every member still needs a public primary
+document (<a href="../../decisions/D45c-channels-sweeps-and-candidates/">D45c</a>).</p>
+<p><code>analects trace &lt;entity&gt;</code> (MCP <code>read op=trace</code>) is the audit view
+(<a href="../../decisions/D44b-kg-trace-is-the-audit-view/">D44b</a>): every claim, rejected ones
+included, with its source, exact words, capture and each decision about it. It
+flags a name or reference its own quote does not contain — a quote that locates a
+passage without stating the value — as a hint, never a refusal
+(<a href="../../decisions/D44c-a-value-its-quote-does-not-contain-is-flagged/">D44c</a>). <code>skills/analects/SKILL.md</code> documents only commands that exist, guarded by a
+drift test against <code>analects help --agent</code> (<a href="../../decisions/D28-skill-md-is-updated-in-the-slice-that-changes-it-and-documen/">D28</a>,
+<a href="../../decisions/D26b-the-skill-is-guarded-by-a-drift-test/">D26b</a>). <code>help --agent</code> reads each command's options
+from the CLI itself, so it lists every one (<a href="../../decisions/D71-before-the-public-repository-the-agent-surface-is-read-from-the-cli-and-fixtures-keep-only-what-is-read/">D71</a>).</p>
+<h2 id="14-verification">14. Verification<a class="headerlink" href="#14-verification" title="Permanent link">&para;</a></h2>
+<p>A slice is done when (<a href="../../decisions/D26-repo-layout-install-and-test-strategy/">D26</a>,
+<a href="../../decisions/D26c-a-golden-session-is-not-enough-on-its-own/">D26c</a>):</p>
+<ul>
+<li>unit tests and pack fixtures pass, stable over repeated runs;</li>
+<li>a <strong>golden session per pack</strong> covers it — replayed into an empty database with a
+  pinned date and a pinned clock, output diffed against a snapshot and <strong>read</strong>,
+  not just re-approved (<a href="../../decisions/D26d-a-golden-session-pins-its-own-date/">D26d</a>,
+  <a href="../../decisions/D26f-golden-sessions-pin-the-clock-too/">D26f</a>,
+  <a href="../../decisions/D26g-a-pinned-clock-pins-the-date-too/">D26g</a>);</li>
+<li>an <strong>end-to-end sweep on both packs</strong> through the real CLI and the live MCP
+  server passes;</li>
+<li>the two <strong>examples</strong> in <code>examples/</code> — one investigation per pack, driving the real
+  CLI on captured data — still run, and every beat their narration promises
+  still happens (<a href="../../decisions/D43-a-demo-is-an-investigation-run-through-the-real-cli/">D43</a>).</li>
+</ul>
+<p>Real people appear in test data only through captured real sources, quoted
+verbatim (<code>tests/golden/sources/</code>); invented scenarios use fictional people
+(<a href="../../decisions/D29b-real-people-only-through-real-sources/">D29b</a>).</p>
+<h2 id="15-default-analectsyaml">15. Default <code>analects.yaml</code><a class="headerlink" href="#15-default-analectsyaml" title="Permanent link">&para;</a></h2>
+<p>With a dataset (<code>dataset: &lt;dir&gt;</code>, <code>$ANALECTS_DATASET</code> or <code>--dataset</code>), <code>source_weights</code>,
+<code>domains</code>, <code>scoring</code>, <code>resolver</code> and <code>captures</code> come from its <code>dataset.yaml</code> and
+the copies below are ignored — and reported — so everyone reading one dataset
+computes the same values (<a href="../../decisions/D47e-computed-settings-belong-to-the-dataset/">D47e</a>).</p>
+<div class="highlight"><pre><span></span><code><span class="nt">me</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ada</span><span class="w">                      </span><span class="c1"># D47b: your handle (default: $USER)</span>
+<span class="nt">write_policy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">confirm</span><span class="w">          </span><span class="c1"># D5, D33: ask about judgements, let evidence land</span>
+<span class="nt">policy</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w">                     </span><span class="c1"># per-operation overrides: {entity: auto, ...}</span>
+<span class="nt">escalate</span><span class="p">:</span><span class="w">                      </span><span class="c1"># conditions that hold an `auto` row back</span>
+<span class="w">  </span><span class="nt">contradicts_current</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">    </span><span class="c1">#   it disagrees with a value we hold</span>
+<span class="w">  </span><span class="nt">unverified_quote</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">       </span><span class="c1">#   nobody checked the quote</span>
+<span class="w">  </span><span class="nt">incomplete_entity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">      </span><span class="c1">#   the pack calls the entity thin</span>
+<span class="w">  </span><span class="nt">possible_duplicate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">     </span><span class="c1">#   it looks like an entity we have</span>
+<span class="nt">fetch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">off</span><span class="w">                     </span><span class="c1"># D39; `record`: only while a research run is recorded (D55)</span>
+<span class="nt">signing_key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">~/.analects/signing_key</span><span class="w"> </span><span class="c1"># D47g: made by `analects keys init`; signs your bundles</span>
+<span class="nt">private_terms</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span><span class="w">              </span><span class="c1"># D47f: words that must never leave in an export</span>
+
+<span class="nt">source_weights</span><span class="p">:</span><span class="w">                </span><span class="c1"># D6</span>
+<span class="w">  </span><span class="nt">primary_filing</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.90</span>
+<span class="w">  </span><span class="nt">official_record</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.85</span>
+<span class="w">  </span><span class="nt">press_release</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.70</span>
+<span class="w">  </span><span class="nt">satellite_or_sensor</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.70</span>
+<span class="w">  </span><span class="nt">management_statement</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.65</span>
+<span class="w">  </span><span class="nt">reporting</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.45</span>
+<span class="w">  </span><span class="nt">aggregator</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.40</span>
+<span class="w">  </span><span class="nt">llm_inference</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.30</span>
+
+<span class="nt">domains</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span><span class="w">                    </span><span class="c1"># per-publisher trust, overrides the above</span>
+
+<span class="nt">scoring</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">supersede_threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.60</span><span class="w">    </span><span class="c1"># or two independent sources</span>
+<span class="w">  </span><span class="nt">contested_floor</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.30</span>
+<span class="w">  </span><span class="nt">unverified_quote_factor</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.70</span>
+<span class="w">  </span><span class="nt">rumoured_factor</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.50</span>
+<span class="w">  </span><span class="nt">echo_similarity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.90</span>
+<span class="w">  </span><span class="nt">approx_tolerance</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.05</span>
+
+<span class="nt">resolver</span><span class="p">:</span><span class="w">                      </span><span class="c1"># D11b</span>
+<span class="w">  </span><span class="nt">propose_threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.85</span>
+<span class="w">  </span><span class="nt">near_miss_threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.60</span>
+<span class="w">  </span><span class="nt">common_value_share</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.50</span><span class="w">     </span><span class="c1"># D32f: a value most of a type shares is not evidence</span>
+
+<span class="nt">captures</span><span class="p">:</span><span class="w">                      </span><span class="c1"># D47d: which page texts a bundle carries</span>
+<span class="w">  </span><span class="nt">share_source_types</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">official_record</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">primary_filing</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">share_domains</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">parliament.uk</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">gov.uk</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"*.gov"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">companieshouse.gov.uk</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">neso.energy</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">epoch.ai</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+<h2 id="16-the-log-datasets-bundles-rebuild">16. The log: datasets, bundles, rebuild<a class="headerlink" href="#16-the-log-datasets-bundles-rebuild" title="Permanent link">&para;</a></h2>
+<p>A <strong>dataset</strong> is a directory: <code>dataset.yaml</code> (the packs it is written in, and the
+computed settings), <code>bundles/</code> and <code>captures/</code> (<a href="../../decisions/D47c-a-changeset-is-written-out-as-a-bundle/">D47c</a>).
+<code>analects bundle export</code> writes each changeset the dataset does not yet hold as a
+<strong>bundle</strong> — its rows verbatim, the sources and capture rows they cite, the
+reviews so far, and a manifest of whose it is — and decisions made since on rows
+it already holds as a <strong>decisions</strong> bundle. It reads the dataset to know what is
+there, so a second export writes nothing. Exporting <strong>seals</strong> a changeset: it takes
+no more writes, and its staged rows wait for decisions; the writer's next change
+opens a new one.</p>
+<p><code>analects rebuild &lt;dataset&gt; --into &lt;file&gt;</code> builds a new graph — never over an existing
+one without <code>--force</code> — restoring each table in <code>(created_at, id)</code> order, matching
+sources on their URL, and replaying reviews for status; it refuses a bundle whose
+rows no longer match its manifest, a dangling reference, or packs not loaded.
+Every golden session, exported and rebuilt, reads identically.</p>
+<p>Page texts travel for official records and open sources only; the rest go as the
+quote and the sha of the reading, and a rebuilt graph's audit lists them as <strong>not
+held here</strong>, which supplying the page fills back in
+(<a href="../../decisions/D47d-page-texts-travel-only-for-official-and-open-sources/">D47d</a>). Scopes
+travel as files and the sweep log in bundles (§18).</p>
+<p>Some rows must never travel: a note that repeats what a proprietary source said.
+<code>analects keep-local &lt;id&gt; --why</code> keeps a row — and whatever cannot stand without it —
+out of every export, and <code>private_terms:</code> in the personal analects.yaml makes an export
+that would carry a listed word refuse, naming the row, before anything is written
+(<a href="../../decisions/D47f-a-row-can-be-kept-local/">D47f</a>).</p>
+<h2 id="17-contributing-keys-verify-pull-review">17. Contributing: keys, verify, pull, review<a class="headerlink" href="#17-contributing-keys-verify-pull-review" title="Permanent link">&para;</a></h2>
+<p>A dataset's <code>contributors.yaml</code> lists who may contribute: each person's role
+(<code>maintainer</code> or <code>researcher</code>), their ssh public keys, and their agents with the
+scopes each may work in (<a href="../../decisions/D47g-contributors-are-listed-and-bundles-are-signed/">D47g</a>).
+<code>analects keys init</code> makes a signing key and export signs every bundle's manifest with
+it. <strong>Only maintainers decide</strong>: a researcher's or agent's rows arrive staged
+upstream whatever they did in their own graph, and only a maintainer's signed
+decisions change status in the log
+(<a href="../../decisions/D47h-only-maintainers-decide/">D47h</a>).</p>
+<p><code>analects bundle verify</code> — run in CI on every pull request (<code>analects dataset init --ci</code>) —
+fails a bundle that is not intact, not signed by a listed contributor, owned by
+someone other than its signer, from an agent not listed, paused or out of scope,
+a decisions bundle not signed by a maintainer, or one whose quotes are missing
+from the dataset's shared captures; work built on an older state is warned about,
+not failed (<a href="../../decisions/D47i-verify-is-the-ci-gate/">D47i</a>). <code>analects rebuild</code> refuses a
+dataset holding a bundle that fails those checks.</p>
+<p><code>analects pull</code> fetches, checks each new bundle, and loads what passes <strong>into the working
+graph</strong> — kept-local rows, scopes and unexported work stay
+(<a href="../../decisions/D47j-pull-loads-into-the-working-graph/">D47j</a>). Review then scales with
+who sent the work: an unlisted contributor's rows wait; a researcher's judgements
+wait for a maintainer even under <code>write_policy: auto</code>; an agent's rows wait while
+it is on probation in the scope (until a maintainer has accepted <code>probation_rows</code>
+of them there) and always while it is paused
+(<a href="../../decisions/D47k-review-scales-with-the-contributor/">D47k</a>). <code>analects review --bundle</code>
+shows one pulled contribution.</p>
+<h2 id="18-coordination-shared-scopes-the-sweep-log-claims-analects-log">18. Coordination: shared scopes, the sweep log, claims, <code>analects log</code><a class="headerlink" href="#18-coordination-shared-scopes-the-sweep-log-claims-analects-log" title="Permanent link">&para;</a></h2>
+<p>A scope is shared when someone runs <code>analects scope share</code>: it becomes
+<code>scopes/&lt;scope&gt;.yaml</code> in the dataset (the definition, and every channel that is
+not local-only), and from then on the file is its definition. Changes made
+locally are written through to the file for a pull request; <code>analects pull</code> and
+<code>analects rebuild</code> read the files back, leaving local-only channels alone. Sharing
+refuses a private term or a kept-local anchor
+(<a href="../../decisions/D47l-a-scope-is-shared-as-a-dataset-file/">D47l</a>).</p>
+<p>Every recorded sweep opens its researcher's changeset, and its sweeps, candidates
+and dispositions (schema 9 gives them a <code>changeset_id</code>) travel in that bundle,
+signed, and load as they are. They record where someone looked, not what is
+true. Local-only sweeps and candidates, and everything about an unshared scope,
+stay home; a sweep over both kinds of channel is two records. Verify fails a
+sweep of a scope the dataset does not share, and an agent's outside its scopes
+(<a href="../../decisions/D47m-the-sweep-log-travels-with-the-sweep/">D47m</a>).</p>
+<p><code>analects sweep claim</code> (or <code>analects sweep brief --claim</code>) takes a lease on a channel for a
+few hours, held by the researcher its brief names. A live lease refuses every
+other claim, the same person's included; recording the sweep gives it back. The
+plan shows who holds what, and <code>--due</code> skips it. Leases are local to a graph
+(<a href="../../decisions/D47n-a-lease-is-local-until-there-is-a-server/">D47n</a>), unless the dataset
+names a hosted peer, which then holds them for everyone (§22).</p>
+<p>A compiled truth says which merged claims its writer had not seen: those that
+reached the graph after it was written, or, for a truth that arrived by pull,
+those past its bundle's <code>base</code>. A bundle's <code>base</code> is set per changeset, from when
+its last row was written. <code>analects review</code> marks a contribution that others' work on
+the same entities overtook before it was sent
+(<a href="../../decisions/D47o-a-reader-is-told-what-a-writer-had-not-seen/">D47o</a>).</p>
+<p><code>analects log</code> reports, per contributor and agent: changesets and what became of their
+rows, decisions on others' rows, sweeps by channel, candidates by disposition,
+and who is sweeping what now (<a href="../../decisions/D47p-kg-log-says-who-contributed-what/">D47p</a>).
+Every golden session, exported with its scopes shared and rebuilt, reads the
+same, including each scope's sweep plan and the log.</p>
+<h2 id="19-gaps-what-a-set-lacks-by-rule">19. Gaps: what a set lacks, by rule<a class="headerlink" href="#19-gaps-what-a-set-lacks-by-rule" title="Permanent link">&para;</a></h2>
+<p>A pack lists <strong>expectations</strong> per type, next to its staleness rules: a field
+required in given statuses (a US site's county once it is permitted), at least one
+of some edges (an operator, developer or owner), a number's plausible range, and
+freshness by status, which replaces <code>max_age</code> on the status property. <code>required:
+true</code> is checked as one too. None of them refuses a write; each is a finding with
+a rule id and a severity
+(<a href="../../decisions/D48-a-pack-says-what-every-entity-should-have/">D48</a>).</p>
+<p>Every finding the engine makes now carries a rule id (<code>stale.*</code>, <code>verify.*</code>,
+<code>contested</code>, <code>expect.*</code>). <code>analects gaps</code> runs them over a scope, a watchlist, a type or
+a list, and reports counts per rule, most serious first, then a worklist ranked by
+severity. It adds <code>completeness</code>, what at least 60% of a set's peers hold and one
+lacks, and <code>analects gaps coverage --by F</code> lays the set out as a grid of groups against
+properties. <code>--save</code> keeps a worklist as a watchlist. The brief shows expectation
+findings under "gaps" and ranks by their severity, and a sweep plan opens with its
+scope's counts (<a href="../../decisions/D48b-kg-gaps-reports-a-whole-set-by-rule/">D48b</a>).</p>
+<p><code>analects gaps dismiss</code> records that a finding does not apply, with a reason. It is
+hidden until the entity changes, then returns, marked. Dismissals (schema 10) ride
+their writer's changeset and travel in its bundle
+(<a href="../../decisions/D48c-a-dismissal-lasts-until-the-entity-changes/">D48c</a>).</p>
+<h2 id="20-refresh-and-the-review-queue">20. Refresh and the review queue<a class="headerlink" href="#20-refresh-and-the-review-queue" title="Permanent link">&para;</a></h2>
+<p><code>analects refresh brief</code> turns a set's gaps into research tasks, one per entity and
+property: what we hold and from where, the findings behind it, and an ask
+written for the property (a status asks for the date it happened). <code>--split K</code>
+deals the tasks into K briefs by entity, one per agent. Each brief carries the
+rules and the exact JSON to return. <code>analects refresh record</code> stages what comes back
+as one changeset, each document through <code>check</code>, and logs an outcome per task:
+updated, confirmed, nothing newer, or unreachable. A finding searched with
+nothing newer, confirmed as held, or unreadable, and nothing merged since
+(<a href="../../decisions/D56-a-report-is-checked-before-it-is-recorded-and-every-url-accounted-for/">D56</a>),
+is marked in the report and brief,
+stops adding to its entity's rank, and is held back from the next refresh for
+30 days. Runs and attempts (schema 11) ride the researcher's changeset like the
+sweep log (<a href="../../decisions/D49-a-sets-gaps-become-research-tasks/">D49</a>).</p>
+<p>Every staged claim is sorted by whether its own quote supports it: <code>supported</code>,
+<code>unclear</code> or <code>not_supported</code>. Rules decide what is mechanical: figures in the
+property's unit, money with its currency, dates at the claim's precision, and a
+pack's <code>value_phrases</code> for enum values. A status with no date is unclear. A
+value an authority's own page shows as it stands, such as a count or a deadline, is dated
+by the day it was read, and that date is not looked for in the quote
+(<a href="../../decisions/D49g-a-value-an-authoritys-page-shows-as-it-stands-is-dated-by-its-reading/">D49g</a>). What
+the rules leave unclear goes to a checker agent (<code>analects refresh support-brief</code>,
+<code>support-record</code>), whose judgement is kept beside the rule's, as its own. Support
+sorts and filters; it never merges or refuses
+(<a href="../../decisions/D49b-support-is-sorted-by-rules-then-a-checker/">D49b</a>).</p>
+<p><code>analects review --queue</code> shows each staged claim as one item: old against new, the
+change, the quote and source, and its support. It is grouped by source and
+filtered by changeset, contributor, set, property, support, source or change.
+A person accepts, rejects, edits (the proposal is rejected and their own reading
+of the same quote is merged instead) or skips. They do it one key at a time
+(<code>-i</code>, applied only at the end, so undo is free), in bulk over a filter
+(<code>--accept</code>/<code>--reject --yes</code>), or through a local HTML page whose decisions file
+<code>--apply</code> reads (<a href="../../decisions/D49c-the-review-queue-decides-one-proposal-at-a-time-or-by-filter/">D49c</a>).</p>
+<p>The page is for deciding without opening each source. It groups items under
+their entity. Each entity's header shows what we hold for status (dated), every
+MW property, developer, operator and planning authority. Each item shows the
+capture around its quote, about 600 characters either side, with the quote
+highlighted. A capture a dataset withheld is never shown. The item also shows
+the rule's reason and the checker's, and the source as a link. The page filters
+by support, property and change, and takes a reject's reason or an edit in
+fields on the item. It counts decisions by action. It is one self-contained file:
+no network, and data only ever set as text. <code>--advice FILE</code> (and <code>advice</code> on the
+MCP queue op) puts an agent's suggestions on their items. The file is shaped like
+a decisions file, with <code>why</code> and <code>confidence</code>. An id not in the queue, or an
+action that isn't one of the four, is refused. On the page, <code>t</code> or <strong>Take all
+advice</strong> turns advice into ordinary decisions the person can still change, and
+the saved file applies unchanged
+(<a href="../../decisions/D49f-the-review-page-shows-each-quote-in-its-capture-and-an-agents-advice/">D49f</a>).</p>
+<p>A status is a dated milestone. The brief shows the stages reached, dated by when
+they happened, and those expected, and <code>status_dated</code> finds a status known only
+from when a source mentioned it
+(<a href="../../decisions/D49d-a-status-is-a-dated-milestone/">D49d</a>). <code>analects revert &lt;changeset&gt;</code> undoes
+merged work: a decision that waits for a person, then rejects every row the
+changeset merged, each logged via the revert. It is refused while other work
+rests on them (<a href="../../decisions/D49e-merged-work-is-undone-by-a-revert-decision/">D49e</a>).</p>
+<h2 id="21-asking-questions-of-the-whole-graph">21. Asking questions of the whole graph<a class="headerlink" href="#21-asking-questions-of-the-whole-graph" title="Permanent link">&para;</a></h2>
+<p>What we believe is kept as a derived table, <code>current_values</code>: one row per value,
+relation and incoming relation, with its <code>standing</code> (<code>current</code>, or an update
+waiting, a dispute, a forecast or a rumour), score, sources and <strong>the claim ids
+behind it</strong>. It is computed by the same code as <code>analects get</code>, rebuilt whenever a
+decision, the day or a pack has changed, and never staged or exported. A view per
+type, <code>v_&lt;type&gt;</code>, turns it into one row per entity with a column per property and
+edge. <code>analects sql</code> (MCP <code>read op=sql</code>) runs one read-only SELECT over these and every
+table, on a read-only connection whose authorizer allows nothing but reading,
+with a row and a time limit. <code>analects query</code> gains columns with their claims, sort,
+limit, CSV and <code>--as-of</code>. <code>analects views export</code> writes the table and views to a file
+Datasette can open (<a href="../../decisions/D50-what-we-believe-is-a-table-read-with-read-only-sql/">D50</a>).</p>
+<p>A pack ships named questions (<code>queries:</code>), checked by <code>analects schema test</code>; a graph
+may save its own, which stay in it. <code>analects query run &lt;name&gt;</code> answers either
+(<a href="../../decisions/D50b-a-pack-ships-named-questions/">D50b</a>). <code>analects related &lt;entity&gt;</code> ranks what
+sits closest over current relations — a personalised PageRank with hubs
+discounted — and gives each result the route that relates it. It is computed,
+labelled as not evidence, and never stored
+(<a href="../../decisions/D50c-related-to-x-is-computed-never-stored/">D50c</a>).</p>
+<h2 id="22-a-hosted-peer">22. A hosted peer<a class="headerlink" href="#22-a-hosted-peer" title="Permanent link">&para;</a></h2>
+<p><code>analects serve</code> serves the four tools over streamable HTTP, to people who sign in with
+GitHub; claude.ai reaches it as a custom connector. It is a peer, not the
+database of record: it keeps its own graph, pulls the dataset, and sends work back
+by pull request (<a href="../../decisions/D51-a-hosted-server-is-a-peer-over-http/">D51</a>). A hosted
+call may not name a file on the host, rebuild a graph, or — unless the caller is
+a maintainer — touch the host's copy of the dataset. See
+<a href="../../guides/host-a-peer/"><code>docs/guides/host-a-peer.md</code></a>.</p>
+<p>The peer is its own OAuth server and asks GitHub who is signing in; the login
+must be listed under <code>github:</code> in <code>contributors.yaml</code>. The token's subject is the
+Analects handle and is who writes: <code>who</code> may only name an agent under it, and with none
+it is <code>&lt;handle&gt;/claude</code>. Removing someone from the dataset signs them out
+(<a href="../../decisions/D51b-github-sign-in-and-the-token-is-the-identity/">D51b</a>).</p>
+<p>A lease is taken under one write lock and records the signed-in client. Refresh
+tasks are leased like sweep channels. When <code>dataset.yaml</code> names a <code>peer:</code>, every
+command line claims through it, so two people never take the same channel or
+task (<a href="../../decisions/D51c-the-peer-holds-the-leases/">D51c</a>).</p>
+<p>The peer exports one person at a time and signs for them with its own key,
+naming itself and the person in the manifest; <code>contributors.yaml</code> lists it under
+<code>peers:</code>. Verify checks the peer's signature, then holds the person to their own
+role and agents: a peer is never a maintainer. <code>publish</code> sends a branch and pull
+request per person, decisions on others' work after that work
+(<a href="../../decisions/D51d-a-peer-signs-for-the-people-it-authenticated/">D51d</a>).</p>
+<p>With the <code>serve</code> extra, the peer shows what it holds in Datasette at <code>/data</code>,
+read-only, behind the same GitHub sign-in (a session cookie for the browser). The
+<code>v_&lt;type&gt;</code> views are kept in the graph file for it, and in <code>current_values</code> an
+incoming relation is named by its edge (<code>owner</code>), with its <code>← data_center.owner</code>
+reading in <code>label</code> (<a href="../../decisions/D51e-datasette-at-data-behind-the-same-sign-in/">D51e</a>).</p>
+<p>The pages say what they show (<a href="../../decisions/D54-the-data-pages-say-what-they-show/">D54</a>):
+a front page with what the graph is about (<code>title:</code>/<code>about:</code> in analects.yaml or
+dataset.yaml, else the packs' own words), what it holds by type — counts,
+status and place, totals, the most connected — how well it is sourced, the
+scopes tracked, and how to read <code>standing</code>; empty types hidden; each type's view,
+<code>current_values</code> and the evidence tables listed, the internals hidden; column
+descriptions; ids as links to an entity page that lists every value with the
+quote and source behind it. <code>analects views browse</code> serves the same pages over a local
+graph on 127.0.0.1.</p>
+<h2 id="23-a-research-run-one-prompt-out-one-report-in">23. A research run: one prompt out, one report in<a class="headerlink" href="#23-a-research-run-one-prompt-out-one-report-in" title="Permanent link">&para;</a></h2>
+<p>A research run over a scope is done by whatever researches best, without Analects; the
+graph writes the prompt that starts it and records the report that comes back
+(<a href="../../decisions/D55-a-research-run-starts-from-one-prompt-and-leaves-what-it-learnt/">D55</a>).</p>
+<p><code>analects sweep brief &lt;scope&gt;</code> with no <code>--channel</code> is that prompt, as one page:
+- the topic;
+- what we hold, and what is settled;
+- what to find, ranked: the refresh tasks with the findings behind them and a
+  plain question; what an earlier run found that waits for review (its gap held
+  back); then open candidates, leads and open questions;
+- where to look: each channel's playbook, the lessons runs added, and what the
+  last run said of it;
+- what was already tried and came up empty;
+- how to answer: a normal cited report ending in WHERE I LOOKED.</p>
+<p>Each list is capped. MCP <code>read op=sweep_brief</code> without a channel gives the same
+prompt.</p>
+<p>Nothing kept local is in any brief: rows kept local and their dependents,
+local-only channels and their candidates. The finished prompt is refused if it
+mentions a private term. A local-only channel's own brief keeps its rows and is
+headed LOCAL ONLY, and its lease never goes to a peer.</p>
+<p>The recorder reads the report and records it with <code>analects sweep record</code>:
+- <strong>documents:</strong> the pages it cites, each fetched under <code>fetch: record</code> when
+  given without text, and checked against the page, never the report;
+- <strong>outcomes:</strong> searches that found nothing newer or could not read a page, as
+  a refresh logs them. A cited page that cannot be fetched becomes one;
+- <strong>leads:</strong> what the run did not follow, deferred as <code>unread_source</code>;
+- <strong>lessons:</strong> what the run learnt about a channel, kept on the channel and
+  carried by a shared scope's file;
+- <strong>new channels;</strong>
+- <strong>the report itself,</strong> kept with the sweep as discovery, never evidence.</p>
+<p>The entity brief shows what was tried, and the next prompt is built from all of
+it.</p>
+<p>Before recording, <code>analects check --report &lt;file&gt; --scope S --out DIR</code> reads every
+page the report cites once and saves it. It checks each quotation in the report
+against the pages cited beside it (found, not on the page, or no page to check),
+lists the members each page names, and writes a results skeleton with one
+document per page read. When the report is recorded, every URL it cites must
+land somewhere: a document, a candidate, a lead, a note, or <code>skipped</code> with why.
+One that lands nowhere is kept as a lead, so it is followed next time instead of
+lost (<a href="../../decisions/D56-a-report-is-checked-before-it-is-recorded-and-every-url-accounted-for/">D56</a>).</p>
+<h2 id="24-scottish-planning-and-a-public-site">24. Scottish planning, and a public site<a class="headerlink" href="#24-scottish-planning-and-a-public-site" title="Permanent link">&para;</a></h2>
+<p>The datacenter pack models planning as it runs in Scotland:
+- <strong>Stages:</strong> a PAN, EIA screening and scoping, PPP or full permission, then an
+  appeal, a Ministerial recall or an EIA direction at the DPEA. Each is a
+  <code>permit</code>, chained by <code>follows</code>.
+- <strong>Deadlines:</strong> <code>comments_until</code>, the neighbour and advert expiries, and the
+  determination deadline. Each is dated by the day it was read, so one that
+  moves shows as moved.
+- <strong>Counts:</strong> representations, objections and support.
+- <strong>The council:</strong> a GB site is expected to name its <code>planning_authority</code>.</p>
+<p><code>analects import scottish-planning &lt;file&gt;</code> reads each application's summary, dates,
+comments and details tabs on the council's Idox portal, and each DPEA case,
+politely and only under <code>fetch: record</code>. Each page is its own cited record.
+- The site must already be held, from research.
+- The council is claimed only where the page names it.
+- <strong>Never who wrote in.</strong> The capture is only the rows read, and the comments tab
+  is only its counts (<a href="../../decisions/D57-scottish-planning-from-the-councils-own-pages-and-a-public-site/">D57</a>).</p>
+<p>The Scottish channels (the APRS tracker, the council portals, the DPEA, the
+Energy Consents Unit, statutory notices and PlanIt) apply to a scope defined on
+<code>region=Scotland</code> before it has a member. The pack's <code>open_for_comment</code>,
+<code>decisions_due</code> and <code>recent_decisions</code> queries use <code>today()</code>, the graph's own
+clock. An application with no known status counts as open for comment while its
+deadline lasts (<a href="../../decisions/D57b-an-application-with-no-known-status-is-open-while-its-deadline-lasts/">D57b</a>).
+The research prompt opens with what is open for representations.</p>
+<p><code>analects views export &lt;dir&gt; --site --scope S</code> writes a static, read-only site for one
+scope:
+- what is open for comment, and what awaits a decision;
+- a page per site and per application, each value with the one line of its
+  source that says it, and every dated reading of the deadlines;
+- a sources page.</p>
+<p>It carries only what a dataset may (nothing local, press quoted but never
+copied, no private term), under the licence in <code>licence:</code> (CC-BY-4.0 by default).
+A value kept local is left out of every page, download and map even where the
+rest of its entity is shown, and a scope worked only through local-only
+channels is not published (<a href="../../decisions/D66-the-data-products-publish-nothing-kept-local-and-a-site-tells-what-its-scope-holds/">D66</a>).</p>
+<h2 id="25-where-each-site-is-and-what-the-developer-says">25. Where each site is, and what the developer says<a class="headerlink" href="#25-where-each-site-is-and-what-the-developer-says" title="Permanent link">&para;</a></h2>
+<p>A run reads other people's servers as a guest
+(<a href="../../decisions/D58-read-a-page-once-place-each-site-and-quote-what-the-developer-says/">D58</a>).
+The <code>reads</code> table remembers every request:
+- a page read within <code>refresh_hours</code> (20) is not read again, and what was kept
+  of it is used, dated by when it was read;
+- one server is asked for at most <code>daily_pages</code> (60) a day;
+- a server that refused is not asked again within the window; one that said
+  when to come back (<code>Retry-After</code>) is asked again then, waited out in the run
+  when that is five minutes or less, and one that only did not answer in time is
+  asked again after an hour (<a href="../../decisions/D66-the-data-products-publish-nothing-kept-local-and-a-site-tells-what-its-scope-holds/">D66</a>).</p>
+<p>A server is the address a host resolves to, because several councils' portals
+sit behind one Idox front door.</p>
+<p><code>--refresh</code> reads again anyway. The importers, <code>analects check --report</code> and the
+fetch in <code>analects sweep record</code> all behave the same way.</p>
+<p><code>scottish-planning</code> also reads, for each application:
+- <strong>PlanIt's record</strong> (an aggregator). Its point becomes the permit's
+  <code>coordinates</code>. Only the identifier, the place and the link are kept.
+- <strong>The documents tab.</strong> The planning statement, the design and access
+  statement, the EIA summary and description, technical reviews, and the
+  statutory consultees' responses become <code>unread_source</code> leads on the site.
+  Each lead names the tab that lists it. Nothing a member of the public sent in
+  becomes a lead.</p>
+<p>A site is placed by a <code>derived</code> claim (<code>geo.locate</code>), either from its own grid
+reference (<code>osgb36_to_wgs84</code>) or from its earliest application's point
+(<code>from_application</code>). A placed site is never moved, and a site nobody has
+placed is never geocoded.</p>
+<p><code>fetch</code> reads a PDF's text layer, and refuses a scanned PDF. The recorder quotes
+a developer's statement (<code>management_statement</code>) into:
+- the megawatt properties, <code>floorspace_m2</code>, <code>height_m</code> and <code>acreage</code>;
+- <code>backup_generators</code>, <code>backup_fuel</code> and <code>water_use</code>;
+- <code>heat_reuse</code> and <code>grid_connection</code>;
+- <code>jobs_operational</code> and <code>construction_job_years</code>, as projections;
+- <code>capex</code>.</p>
+<p>The site's pages lead with those figures. A figure the documents leave out reads
+"not stated in the documents read". The site also has:
+- a map (<code>map.html</code>: Leaflet from a CDN, pinned by hash, and OpenStreetMap
+  tiles);
+- <code>sites.geojson</code> and <code>applications.csv</code>.</p>
+<p>Every page reads without JavaScript.</p>
+<h2 id="26-how-much-of-an-outside-list-we-hold">26. How much of an outside list we hold<a class="headerlink" href="#26-how-much-of-an-outside-list-we-hold" title="Permanent link">&para;</a></h2>
+<p>An outside list (a newsroom's map, a campaign's tracker) is a discovery channel
+of its own
+(<a href="../../decisions/D59-an-outside-list-is-a-channel-and-how-much-of-it-we-hold-is-a-count/">D59</a>).
+Each name becomes a candidate through <code>analects sweep record</code>. It is only a pointer:
+the list's own coordinates and phases are never stored.</p>
+<p>Each candidate ends in a disposition. <code>list_recall</code> counts, per channel:
+- <strong>held:</strong> matched or added;
+- <strong>in scope:</strong> every name except those excluded by a rule or found to be
+  duplicates.</p>
+<p><code>analects sweep plan</code> shows it, and the research prompt gives one line per shared
+list, with the open names under WHAT TO FIND.</p>
+<p>The Scottish channels now also cover the operators' own site lists, the
+Scottish press and SPICe briefings. The pack's place lists derive a site's
+region from its quoted council or, failing that, from its quoted address's
+postcode. Confirming an entity by id releases the claims waiting on that
+entity only.</p>
+<h2 id="27-what-it-cost-to-make-this">27. What it cost to make this<a class="headerlink" href="#27-what-it-cost-to-make-this" title="Permanent link">&para;</a></h2>
+<p>Whoever ran a research run discloses what it used
+(<a href="../../decisions/D60-a-runs-usage-is-disclosed-by-whoever-ran-it-and-its-footprint-is-a-cited-range/">D60</a>).
+Analects never runs a model, so it cannot measure one.</p>
+<ul>
+<li><strong>The disclosure:</strong> one entry per model: its provider, how the numbers are
+  known (<code>measured</code>, <code>reported</code>, <code>estimated</code> or <code>unknown</code>), and counts.</li>
+<li>The counts are requests, tokens (fresh input, read from a cache, written
+    to one, output, of which reasoning), searches, pages and active time.</li>
+<li>Every count may be null, and nothing but counts is accepted.</li>
+<li>A chat app that shows no counts is disclosed as its model and <code>unknown</code>.</li>
+<li><strong>Where it goes:</strong></li>
+<li>into <code>run.usage</code> in a sweep's results, or through <code>analects usage add</code>
+    (MCP <code>usage_add</code>) afterwards;</li>
+<li><code>analects usage read claude-code | gemini-cli | api</code> turns a tool's own log
+    into the same shape, for the person to check.</li>
+<li><strong>It is stored</strong> in the <code>usage</code> table, a log table beside its sweep, and
+  travels in bundles. <code>disclose_usage</code> (a dataset key: <code>off</code>, <code>asked</code> or
+  <code>required</code>) makes <code>analects bundle verify</code> warn or fail on a sweep that says
+  nothing.</li>
+<li><strong><code>analects footprint &lt;scope&gt;</code></strong> estimates energy, CO2e and water on every read,
+  as low, central and high. It shows two methods apart:</li>
+<li>EcoLogits on output, the floor;</li>
+<li>analects' own input term, from the cited figures in <code>footprint.yaml</code>.</li>
+</ul>
+<p>It also shows coverage (runs not known are counted, never given numbers),
+  work later rejected, and what is not counted. <code>analects sweep plan</code> gives it one
+  line, and the public site gives it a page, <code>methods.html</code>.</p>
+<h2 id="28-who-is-behind-a-company">28. Who is behind a company<a class="headerlink" href="#28-who-is-behind-a-company" title="Permanent link">&para;</a></h2>
+<p>A planning application names a company, often an SPV. <code>analects import
+companies-house-api</code> reads the Companies House API for every organisation
+behind a scope's sites: applicants on their permits, and their developers,
+operators and owners
+(<a href="../../decisions/D61-who-is-behind-a-company-is-its-chain-of-controlling-companies/">D61</a>).</p>
+<ul>
+<li><strong>The chain.</strong> A company that controls another becomes a <code>controlled_by</code>
+  edge, dated and saying what control (<code>shares</code>, <code>votes</code>,
+  <code>appoints_directors</code>, <code>significant_influence</code>). It is followed up through
+  controllers on the register, and ends at one registered elsewhere, saying
+  where.</li>
+<li><strong>A family is confirmed by control.</strong> Its name is searched for, and a
+  company joins only when its own control record names a company already in
+  the chain. A sibling with no site is kept as a lead.</li>
+<li><strong>People are counted, never named.</strong> Individuals with significant control
+  and directors become counts, and each individual's control in the register's
+  words. Names are dropped as each response is read, so no claim, capture or
+  log holds one. The site links to the register, which names them.</li>
+<li><strong>Only exact matches.</strong> A name is matched to a company number exactly, or it
+  is kept as a lead.</li>
+<li><strong>Reading politely.</strong> The key comes from <code>COMPANIES_HOUSE_API_KEY</code>, in the
+  environment or in <code>~/.analects/.env</code>, and is sent to that host alone. The API has its own pause and daily cap (<code>HOST_LIMITS</code>).</li>
+<li><strong>Where it shows.</strong> <code>analects path</code> walks a site to the top of its chain. The site
+  gains "Who is behind them" (<code>companies.html</code>) and a line on each site page.
+  <code>controlled_by</code> replaced the unused <code>subsidiary_of</code>, the one canonical edge
+  between organisations (D9).</li>
+</ul>
+<h2 id="29-how-their-representatives-voted">29. How their representatives voted<a class="headerlink" href="#29-how-their-representatives-voted" title="Permanent link">&para;</a></h2>
+<p>An elected representative is named for what they did in office, from the
+official record; nobody else is (<a href="../../decisions/D62-an-elected-representative-is-named-for-what-they-did-in-office/">D62</a>).</p>
+<ul>
+<li><strong>Who is named.</strong> An office holder is a person held with an elected <code>house</code>
+  (<code>scottish_parliament</code>, <code>council</code>, <code>commons</code>, <code>lords</code>) and an official
+  record's or a listed register's id. What is published about them is an act of
+  office, quoted: a vote, a question, a motion, an answer. Residents,
+  officers, agents and people with significant control stay unnamed.</li>
+<li><strong>MSPs.</strong> <code>analects import holyrood</code> reads the Scottish Parliament's open data:
+  each MSP's party and seat as dated spells, each division on the motions
+  listed (its words, counts and stated result, one <code>cast</code> per member who
+  voted), and the questions and motions that mention data centres. A
+  question's answer is a statement of its own that <code>answers</code> it.</li>
+<li><strong>Houses and seats.</strong> <code>house</code> is a set, each member dated to its seat spell,
+  so a councillor who is also an MSP holds both. A surname is expected of an
+  MP, a peer or an MSP, not of a councillor (<a href="../../decisions/D66-the-data-products-publish-nothing-kept-local-and-a-site-tells-what-its-scope-holds/">D66</a>). Each seat held
+  carries its GSS code (<code>seat_code</code>, one per seat, and the code's prefix says
+  which office each is). <code>analects import areas</code> places each site's point in its
+  ward, Scottish Parliament constituency and region, and UK Parliament
+  constituency (MapIt), as derived claims; where no source names its council,
+  the council its point lies in is derived too. The <code>representatives</code> query joins the two by
+  code, because names differ between sources.</li>
+<li><strong>Councillors.</strong> <code>analects import councillors</code> reads Democracy Club's record of the
+  2022 elections and each by-election since. It says who was elected, not who
+  sits now, and a by-election does not say whose seat it filled. For a council
+  on ModernGov (<code>lists:</code>), the council's own list ends the seat of a councillor
+  it no longer shows, in a ward a by-election has filled since their election,
+  by that date and citing the list; nothing else is ended. A councillor named
+  like someone already held from another register is set aside as a question,
+  never joined by the name.</li>
+<li><strong>Committee votes.</strong> <code>analects import committee-votes</code> takes a transcription of a
+  minute and checks it against the minute: the quote must be in it, every
+  field in the quote, and every name exactly one councillor of that council.
+  The minute is never kept. The permit gets <code>decided_in</code> and its
+  <code>decision_level</code>, which the planning importer also reads from the portal.
+  A DPEA recall sets <code>ministers</code>.</li>
+<li><strong>Where it shows.</strong> The site's "How their representatives voted"
+  (<code>representatives.html</code>) has each division in the order taken, what it was
+  on, and each member's vote, plus the questions and each committee vote. A
+  site page says who represents it, and an application page who decides it.
+  The titled-person check steps over the names of the office holders held,
+  and nothing else; a statement whose words name someone else by title is
+  linked, and its words withheld.</li>
+</ul>
+<h2 id="30-england-and-wales">30. England and Wales<a class="headerlink" href="#30-england-and-wales" title="Permanent link">&para;</a></h2>
+<p><code>analects import planning</code> (<code>scottish-planning</code> is the same importer under its old
+name) reads every nation's planning (<a href="../../decisions/D64-one-planning-importer-reads-every-portal-and-casework-service-and-a-search-finds-candidates/">D64</a>):
+- <strong>Council portals</strong>, a reader per product: Idox, Atrium registers (three
+  skins, and a disclaimer the reader agrees to once per council, and says so),
+  Agile Applications (its JSON record, asked with the council in headers) and
+  Ocella. Each keeps a whitelist of rows and quotes its own labels. An
+  application on any other product (Arcus, NEC, Tascomi, Acolnet) is said to
+  have no reader.
+- <strong>Casework</strong>: the DPEA; the Planning Inspectorate's appeals on the Appeals
+  Casework Portal and on the new service (<code>inspector</code>, or the
+  <code>secretary_of_state</code> for a recovered appeal or a call-in); the national
+  infrastructure register (a data centre directed in by section 35 is a <code>dco</code>
+  with its <code>nsip_stage</code>); and PEDW (<code>dns</code>, decided by <code>welsh_ministers</code>). An
+  interested party's deadline, and the window to register to have your say,
+  are <code>comments_until</code>; an inquiry's day is <code>hearing_at</code>.
+- <strong>Where</strong>: an application's own easting and northing, where it publishes
+  one, else PlanIt's point; the site is placed at its earliest application's
+  point (<code>geo.locate</code>).
+- <strong>Finding</strong>: a <code>search: planit</code> entry reads PlanIt's search and records each
+  hit as a candidate of its nation's scope — matched when its application is
+  held, excluded by the scope's declared rule when it is plainly not a proposal,
+  open otherwise. <code>candidate_add</code> and <code>sweep_record</code> take <code>excluded: {rule,
+  why}</code> for what a finder can tell and a scope's fields cannot.</p>
+<p>The pack's <code>places:</code> and <code>postcodes:</code> cover England and Wales, and its channel
+templates for them apply to a scope on <code>region=England</code> or <code>region=Wales</code>. A
+site built for one speaks of its own government — the Planning Inspectorate or
+PEDW, the Secretary of State or Welsh Ministers — and its representatives page
+says MPs, English councillors and the Senedd are not read yet. What each
+source turned out to be is <a href="../../decisions/D64b-england-and-wales-planning-is-a-handful-of-portal-products-and-three-casework-services/">D64b</a>.</p>
+<h2 id="31-a-public-release">31. A public release<a class="headerlink" href="#31-a-public-release" title="Permanent link">&para;</a></h2>
+<p>Analects installs as a tool: the packs ship inside the package (<code>analects/packs/builtin</code>), and
+are found in order from <code>--packs</code>, <code>$ANALECTS_PACKS</code>, a project's own <code>packs/</code> folder,
+then the ones Analects ships with; with none found it says where it looked. The
+repository holds code (<code>src/analects/</code>), the examples, the docs site (<code>docs/</code>, built
+with MkDocs, with <code>llms.txt</code>), the skill and the tests. Data lives in dataset
+repositories. The code is Apache-2.0 and datasets are CC-BY-4.0. CI runs the
+tests, <code>analects schema test</code>, the generated CLI reference (<code>scripts/cli_reference.py
+--check</code>), a strict docs build and <code>scripts/release_check.py</code>, which fails on a
+home path, a key, a non-placeholder email, a tracked graph, or any of the local
+<code>private_terms</code>. Proprietary or personal material is removed from the published
+tree, and redacted in place in an accepted decision record, marked
+"[redacted — D65]" (<a href="../../decisions/D65-kg-is-published-as-an-installable-tool-with-public-docs-and-nothing-private/">D65</a>).</p>
+<p>The public repository is <code>KindTechUK/analects</code>; the private one keeps the history
+(<a href="../../decisions/D71-before-the-public-repository-the-agent-surface-is-read-from-the-cli-and-fixtures-keep-only-what-is-read/">D71</a>). The package is <code>analects</code> on PyPI. A GitHub release tagged <code>v&lt;version&gt;</code> runs
+<code>.github/workflows/release.yml</code>, which checks that the tag matches <code>pyproject.toml</code>,
+runs the tests and the release check, and publishes by trusted publishing, with no
+stored token (<a href="../../decisions/D70-a-github-release-publishes-analects-to-pypi-by-trusted-publishing/">D70</a>).</p>
+<h2 id="32-the-data-products">32. The data products<a class="headerlink" href="#32-the-data-products" title="Permanent link">&para;</a></h2>
+<p>Three scopes are the launched products: UK data centres (a scope per nation),
+UK politicians, and US data centres (<a href="../../decisions/D66-the-data-products-publish-nothing-kept-local-and-a-site-tells-what-its-scope-holds/">D66</a>).
+The nations' scopes are worked one by one. A scope over all of them is published
+as one site in sections, each section and page in its own nation's words. The
+pack says what the sections are and what each is called; Analects names no place
+(<a href="../../decisions/D66f-a-site-is-sectioned-as-its-pack-says-each-section-speaking-of-its-own-government/">D66f</a>).
+A site shows a forecast size where no current one is held, marked as one; it
+says who accepted its values, in counts from the review log; and it says where to
+send a correction
+(<a href="../../decisions/D66g-a-site-shows-forecasts-who-accepted-each-value-and-where-to-send-a-correction/">D66g</a>).</p>
+<ul>
+<li><strong>A site for a scope with no planning.</strong> The US scope's members hold no
+  applications, so its site tells each from its own sources: who is behind it
+  (developer, operator, owner, tenant, power supplier), then every reading of
+  its status, power, compute, investment and buildings, dated and quoted. Pins
+  are coloured by status. Pages the scope holds nothing for (applications,
+  representatives, companies) are neither written nor linked, and the sources
+  page credits Epoch AI. Every site writes <code>sites.csv</code> beside <code>sites.geojson</code>.</li>
+<li><strong>Nothing kept local.</strong> Each table is read through <code>views.visible</code>, which
+  recomputes or blanks a cell whose every claim is kept local.</li>
+<li><strong>A dataset per product.</strong> Each is a dataset folder (<code>analects dataset init</code>) of its
+  scope's shared work, which <code>analects rebuild</code> reproduces.</li>
+</ul>
+<p>What the sources turned out to be is <a href="../../decisions/D66b-placing-scotland-council-lists-and-the-us-product-what-the-sources-gave/">D66b</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

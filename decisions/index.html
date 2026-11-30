@@ -1,0 +1,2667 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A research knowledge graph where every value cites a quoted, captured source.">
+      
+      
+      
+        <link rel="canonical" href="https://kindtechuk.github.io/analects/decisions/">
+      
+      
+        <link rel="prev" href="../reference/design/">
+      
+      
+        <link rel="next" href="../project/roadmap/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Decisions - Analects</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#architecture-decision-records" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Analects" class="md-header__button md-logo" aria-label="Analects" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Analects
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Decisions
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/KindTechUK/analects" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Analects" class="md-nav__button md-logo" aria-label="Analects" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Analects
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/KindTechUK/analects" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/configure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/first-research-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your first research run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/research-with-an-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research with an agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/connect-mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connect an MCP client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/import-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Import public sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/publish-a-site/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Publish a site
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/share-a-dataset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Share a dataset
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/host-a-peer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host a peer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/write-a-pack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write a pack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/packs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Packs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#foundations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Foundations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#writes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Writes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scoring
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schema
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Identity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evidence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#surfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Surfaces
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Findings
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../project/roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../project/backlog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backlog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../project/history/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    History
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#foundations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Foundations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#writes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Writes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scoring
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schema
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Identity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evidence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#surfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Surfaces
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Findings
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="architecture-decision-records">Architecture Decision Records<a class="headerlink" href="#architecture-decision-records" title="Permanent link">&para;</a></h1>
+<p>One file per decision. The IDs (D6a, D18c, …) are stable: code comments, tests
+and commit messages cite them.</p>
+<p><strong>The rules:</strong></p>
+<ul>
+<li>An accepted ADR's decision is never rewritten. To change it, write a new ADR
+  and mark the old one <code>Superseded by</code> or <code>Amended by</code>; an amended passage may be
+  struck through with a pointer, never deleted. The history stays visible.</li>
+<li>A slice's decisions are written as ADRs in the same commit as the code.</li>
+<li>A large change starts as a PR adding an ADR with <code>Status: Proposed</code>, stating
+  the alternatives it rejects and its open questions. It is accepted, whole or
+  in parts, by the slice that builds it (D47 is the example). See
+  <a href="../../AGENTS.md"><code>../../AGENTS.md</code></a>.</li>
+<li>For what is true <em>now</em>, read <a href="../reference/design/">the design</a>; it links here.</li>
+<li>New ADRs start from <a href="TEMPLATE/"><code>TEMPLATE.md</code></a>. Regenerate this index with
+  <code>uv run python scripts/adr_index.py</code>.</li>
+</ul>
+<h2 id="foundations">Foundations<a class="headerlink" href="#foundations" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Decision</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="D01-skill-md-the-three-packs-are-the-whole-spec/">D1</a></td>
+<td><code>SKILL.md</code> + the three packs are the whole spec</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D02-local-first-single-user-storage-behind-a-repository-interfac/">D2</a></td>
+<td>Local-first, single user, storage behind a repository interface</td>
+<td>Accepted — amended by D51 (the claude.ai path it deferred arrives as a hosted peer over HTTP)</td>
+</tr>
+<tr>
+<td><a href="D03-python-with-uv/">D3</a></td>
+<td>Python with uv</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D27-sqlite-not-a-graph-database/">D27</a></td>
+<td>SQLite, not a graph database</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D27b-multi-hop-paths-kg-path-a-b-are-out-of-scope/">D27b</a></td>
+<td>~~Multi-hop paths (<code>kg path A B</code>) are out of scope~~</td>
+<td>Superseded by D40 (<code>kg path</code> was built in slice 13)</td>
+</tr>
+<tr>
+<td><a href="D47-the-dataset-is-a-log-of-signed-bundles/">D47</a></td>
+<td>The dataset is a log of signed bundles; SQLite is its index</td>
+<td>Accepted — in parts: D47b (slice 21), D47c–f (slice 22), D47g–k (slice 23: contributors, signing, verify, pull, review by contributor), D47l–p (slice 24: shared scopes, the sweep log, local leases, what a writer had not seen, <code>kg log</code>), D49e (slice 26: <code>kg revert</code>) and D51–D51d (slice 28: the hosted peer); amends D2; amended by D57 (a dataset that publishes states its licence: CC-BY-4.0 by default)</td>
+</tr>
+<tr>
+<td><a href="D47c-a-changeset-is-written-out-as-a-bundle/">D47c</a></td>
+<td>A changeset is written out as a bundle, and a graph is rebuilt from bundles</td>
+<td>Accepted — implements D47 (part 2); scopes and the sweep log travel from slice 24 (D47l, D47m)</td>
+</tr>
+<tr>
+<td><a href="D47g-contributors-are-listed-and-bundles-are-signed/">D47g</a></td>
+<td>Contributors are listed in the dataset, and bundles are signed</td>
+<td>Accepted — implements D47 (part 3); verifies D44's declared actor for signed bundles; a listed peer signs for the people it authenticated (D51d)</td>
+</tr>
+<tr>
+<td><a href="D47l-a-scope-is-shared-as-a-dataset-file/">D47l</a></td>
+<td>A scope is shared by choice, as a file in the dataset</td>
+<td>Accepted — implements D47 (part 4); amends D45 (a shared scope's definition is the dataset's)</td>
+</tr>
+<tr>
+<td><a href="D47m-the-sweep-log-travels-with-the-sweep/">D47m</a></td>
+<td>Where someone looked travels with their work</td>
+<td>Accepted — implements D47 (part 4); amends D45c (sweeps, candidates and dispositions belong to a changeset)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="writes">Writes<a class="headerlink" href="#writes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Decision</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="D04-staged-rows-carry-a-status-with-automatic-changesets/">D4</a></td>
+<td>Staged rows carry a status, with automatic changesets</td>
+<td>Accepted — amended by D47b (a changeset per owner, closed when decided)</td>
+</tr>
+<tr>
+<td><a href="D04b-reference-placeholders-are-identifiers/">D4b</a></td>
+<td>Reference placeholders are identifiers</td>
+<td>Accepted — amended by D31b (a reference is only read in a reference position)</td>
+</tr>
+<tr>
+<td><a href="D05-write-policy-confirm-by-default-one-global-switch-first-per/">D5</a></td>
+<td>Write policy: <code>confirm</code> by default; one global switch first, per-operation rules later</td>
+<td>Accepted — completed by D33 (per-operation rules and escalations)</td>
+</tr>
+<tr>
+<td><a href="D24-pack-versions-additive-changes-are-free-breaking-changes-nee/">D24</a></td>
+<td>Pack versions: additive changes are free; breaking changes need a read-time migration</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D31-an-ops-batch-is-one-unit-of-work/">D31</a></td>
+<td>An ops batch is one unit of work: all of it lands, or none of it does</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D31b-a-reference-is-only-read-where-a-reference-belongs/">D31b</a></td>
+<td>A reference is only read where a reference belongs</td>
+<td>Accepted — amends D4b</td>
+</tr>
+<tr>
+<td><a href="D31d-the-same-claim-from-the-same-event-is-stored-once/">D31d</a></td>
+<td>The same claim from the same event is stored once</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D33-the-write-policy-as-built/">D33</a></td>
+<td>The write policy as built: a verdict per row, and escalations that only tighten</td>
+<td>Accepted — completes D5; amended by D33g (<code>--all</code> is never combined with <code>--changeset</code> or <code>--from</code>)</td>
+</tr>
+<tr>
+<td><a href="D33d-a-claim-moves-with-the-entity-it-describes/">D33d</a></td>
+<td>A claim moves with the entity it describes</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D33g-merge-all-is-the-whole-graph-and-never-narrowed/">D33g</a></td>
+<td><code>kg merge --all</code> is the whole graph and is never narrowed</td>
+<td>Accepted — amends D33</td>
+</tr>
+<tr>
+<td><a href="D44-every-merge-and-rejection-is-logged/">D44</a></td>
+<td>Every merge and rejection is logged, and the actor is declared</td>
+<td>Accepted — amended by D47b (a decision also names who made it); the actor on a signed bundle is verified by D47g</td>
+</tr>
+<tr>
+<td><a href="D46c-a-sweep-result-carries-documents/">D46c</a></td>
+<td>A sweep result carries documents, and they go through <code>check</code></td>
+<td>Accepted — amended by D55 (a document may come without text, fetched under <code>fetch: record</code>; a result also carries outcomes, leads, lessons and the report)</td>
+</tr>
+<tr>
+<td><a href="D47b-every-changeset-has-an-owner/">D47b</a></td>
+<td>Every changeset has an owner, and is one owner's session of work</td>
+<td>Accepted — implements D47 (part 1); amends D4 (one changeset per owner, not one global one) and D44 (a decision names who, not only the role)</td>
+</tr>
+<tr>
+<td><a href="D47h-only-maintainers-decide/">D47h</a></td>
+<td>Only maintainers decide</td>
+<td>Accepted — implements D47's review model</td>
+</tr>
+<tr>
+<td><a href="D47j-pull-loads-into-the-working-graph/">D47j</a></td>
+<td><code>kg pull</code> loads the dataset into the working graph, and keeps what is local</td>
+<td>Accepted — implements D47 (part 3); completes D47c's open question on reconciling local work</td>
+</tr>
+<tr>
+<td><a href="D47k-review-scales-with-the-contributor/">D47k</a></td>
+<td>Review scales with who sent the work, and agents serve probation</td>
+<td>Accepted — extends D33 (the write policy); tightens only, like its escalations</td>
+</tr>
+<tr>
+<td><a href="D48c-a-dismissal-lasts-until-the-entity-changes/">D48c</a></td>
+<td>A dismissed gap stays dismissed until the entity changes</td>
+<td>Accepted — its rows travel like the sweep log (D47m)</td>
+</tr>
+<tr>
+<td><a href="D49e-merged-work-is-undone-by-a-revert-decision/">D49e</a></td>
+<td>Merged work is undone by a revert decision that waits for a person</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D51c-the-peer-holds-the-leases/">D51c</a></td>
+<td>The peer holds the leases, for everyone</td>
+<td>Accepted — completes D47n</td>
+</tr>
+<tr>
+<td><a href="D51d-a-peer-signs-for-the-people-it-authenticated/">D51d</a></td>
+<td>A peer signs bundles for the people it authenticated, and holds no role</td>
+<td>Accepted — extends D47g</td>
+</tr>
+</tbody>
+</table>
+<h2 id="scoring">Scoring<a class="headerlink" href="#scoring" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Decision</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="D06-confidence-is-computed-on-read-never-stored/">D6</a></td>
+<td>Confidence is computed on read, never stored</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D06a-recency-must-earn-its-place/">D6a</a></td>
+<td>Recency must earn its place</td>
+<td>Accepted — amended by D6e (the fading rule is retired)</td>
+</tr>
+<tr>
+<td><a href="D06b-an-unverified-update-is-a-contested-value-not-a-separate-thi/">D6b</a></td>
+<td>An unverified update is a contested value, not a separate thing</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D06c-a-value-never-silently-disappears/">D6c</a></td>
+<td>A value never silently disappears</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D06d-current-is-ranked-by-record-time-not-valid-time/">D6d</a></td>
+<td><code>current</code> is ranked by RECORD time, not valid time</td>
+<td>Accepted — amends D6a (ranking uses record time)</td>
+</tr>
+<tr>
+<td><a href="D06e-age-is-staleness-not-disbelief-reverses-the-fading-part-of-d/">D6e</a></td>
+<td>Age is staleness, not disbelief. (Reverses the fading part of D6a.)</td>
+<td>Accepted — amends D6a</td>
+</tr>
+<tr>
+<td><a href="D06f-rumoured-evidence-never-helps-a-value-qualify/">D6f</a></td>
+<td>Rumoured evidence never helps a value qualify</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D06g-the-same-value-in-two-periods-is-two-facts/">D6g</a></td>
+<td>The same value in two periods is two facts</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D07-four-claim-kinds-stated-default-projection-derived-rumoured/">D7</a></td>
+<td>Four claim kinds: <code>stated</code> (default), <code>projection</code>, <code>derived</code>, <code>rumoured</code></td>
+<td>Accepted — amended by D7b (inputs are claims), D7c (no inputs) and D7d (a derivation from its own source)</td>
+</tr>
+<tr>
+<td><a href="D07b-a-derived-claim-cites-one-event-and-names-its-inputs-separat/">D7b</a></td>
+<td>A derived claim cites one event and names its inputs separately</td>
+<td>Accepted — amends D7</td>
+</tr>
+<tr>
+<td><a href="D07c-a-derived-claim-with-no-inputs-stands-on-its-own-source/">D7c</a></td>
+<td>A derived claim with no inputs stands on its own source</td>
+<td>Accepted — amends D7</td>
+</tr>
+<tr>
+<td><a href="D07d-a-derivation-is-not-charged-for-its-own-source-twice/">D7d</a></td>
+<td>A derivation is not charged for its own source twice</td>
+<td>Accepted — amends D7</td>
+</tr>
+<tr>
+<td><a href="D08-multi-true-properties-hold-sets-and-are-never-contested/">D8</a></td>
+<td><code>multi: true</code> properties hold sets and are never contested</td>
+<td>Accepted — amended by D8b (sets drop ended members)</td>
+</tr>
+<tr>
+<td><a href="D08b-sets-drop-members-whose-validity-has-ended/">D8b</a></td>
+<td>Sets drop members whose validity has ended</td>
+<td>Accepted — amends D8</td>
+</tr>
+<tr>
+<td><a href="D19-values-units-normalised-on-write-money-never-converted/">D19</a></td>
+<td>Values: units normalised on write, money never converted</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D19b-sources-may-be-quoted-as-they-write/">D19b</a></td>
+<td>Sources may be quoted as they write</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D47e-computed-settings-belong-to-the-dataset/">D47e</a></td>
+<td>The settings that change a computed value belong to the dataset</td>
+<td>Accepted — implements D47 (part 2); refines where D6's source weights live; amended by D60 (whether each run must say what it used is a dataset key)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="time">Time<a class="headerlink" href="#time" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Decision</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="D18b-an-undated-claim-says-nothing-about-the-past/">D18b</a></td>
+<td>An undated claim says nothing about the past</td>
+<td>Accepted — amended by D18c (static facts are excluded)</td>
+</tr>
+<tr>
+<td><a href="D18c-static-facts-are-timeless/">D18c</a></td>
+<td>Static facts are timeless</td>
+<td>Accepted — amends D18b</td>
+</tr>
+<tr>
+<td><a href="D18d-staleness-counts-from-when-we-learned-a-fact-not-when-it-bec/">D18d</a></td>
+<td>Staleness counts from when we learned a fact, not when it became true</td>
+<td>Accepted — clarified by D33f (how it is worded) — clarifies D18</td>
+</tr>
+<tr>
+<td><a href="D18e-events-happen-on-a-date/">D18e</a></td>
+<td>Events happen on a date: <code>temporal: event</code></td>
+<td>Accepted — extends D18</td>
+</tr>
+<tr>
+<td><a href="D31e-a-record-dated-after-publication-is-a-projection/">D31e</a></td>
+<td>A dated record from after its source was published is a projection</td>
+<td>Accepted — amended by D32b (so is a status read off one)</td>
+</tr>
+<tr>
+<td><a href="D31f-an-observation-holds-until-the-next-one-replaces-it/">D31f</a></td>
+<td>An observation holds until the next observation of the same thing</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D32-a-value-dated-forward-is-not-current/">D32</a></td>
+<td>A value whose validity has not begun is not current</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D34d-a-dated-mention-is-checked-against-its-own-date/">D34d</a></td>
+<td>A dated mention is checked against its own date</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D49d-a-status-is-a-dated-milestone/">D49d</a></td>
+<td>A status is a dated milestone</td>
+<td>Accepted — extends D13e and D48</td>
+</tr>
+<tr>
+<td><a href="D52-time-you-can-resume-from/">D52</a></td>
+<td>Dates compare by the span they name, a source recounting a stage is not disputing it, and a value can end</td>
+<td>Accepted — amends D13d and D18</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema">Schema<a class="headerlink" href="#schema" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Decision</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="D09-edges-are-stored-once-in-a-canonical-direction-the-mirror-na/">D9</a></td>
+<td>Edges are stored once, in a canonical direction; the mirror name is an alias declared with <code>inverse_of</code></td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D09b-an-edge-is-a-claim-whose-value-is-an-entity/">D9b</a></td>
+<td>An edge is a claim whose value is an entity</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D09c-incoming-relations-group-by-the-other-entity/">D9c</a></td>
+<td>Incoming relations group by the other entity</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D09d-incoming-edges-are-always-a-set/">D9d</a></td>
+<td>Incoming edges are always a set</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D10-creation-rules-are-structured-identity-create-requires-cover/">D10</a></td>
+<td>Creation rules are structured (<code>identity.create_requires</code>), covering both properties and edges</td>
+<td>Accepted — softened by D13b; creation check as built in D13g; the promised name derivation delivered by D35 (for comparison only)</td>
+</tr>
+<tr>
+<td><a href="D10b-external-ids-are-implicit-properties/">D10b</a></td>
+<td>External ids are implicit properties</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D11-resolver-four-layers/">D11</a></td>
+<td>Resolver: four layers</td>
+<td>Accepted — amended by D11b</td>
+</tr>
+<tr>
+<td><a href="D12-fixtures-are-partial-records-not-name-strings/">D12</a></td>
+<td>Fixtures are partial records, not name strings</td>
+<td>Accepted — amended by D12d</td>
+</tr>
+<tr>
+<td><a href="D12b-entities-are-named-by-their-pack-s-name-fields/">D12b</a></td>
+<td>Entities are named by their pack's <code>name_fields</code></td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D12c-labels-are-looked-up-when-read-from-the-first-name-field/">D12c</a></td>
+<td>Labels are looked up when read, from the first name field</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D12d-fixtures-execute-and-pass-for-their-stated-reason/">D12d</a></td>
+<td>Fixtures execute, and must pass for the reason they give</td>
+<td>Accepted — amends D12</td>
+</tr>
+<tr>
+<td><a href="D13-illegal-status-transitions-are-flagged-never-rejected/">D13</a></td>
+<td>Illegal status transitions are flagged, never rejected</td>
+<td>Accepted — amended by D13b, D13d and D13e</td>
+</tr>
+<tr>
+<td><a href="D13b-the-engine-has-six-hard-rules-everything-else-in-a-pack-is-a/">D13b</a></td>
+<td>The engine has six hard rules; everything else in a pack is an optional hint that warns rather than refuses</td>
+<td>Accepted — amended by D33b (completeness hints are read at review) — amends D10 and D13; rule 5 amended by D13g</td>
+</tr>
+<tr>
+<td><a href="D13c-status-dwell-may-name-its-own-property/">D13c</a></td>
+<td><code>status_dwell</code> may name its own property</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D13d-a-transition-is-not-a-dispute/">D13d</a></td>
+<td>A transition is not a dispute</td>
+<td>Accepted — amended by D52 (dates compare by their span; an undated stage a source recounts is history) — amends D13</td>
+</tr>
+<tr>
+<td><a href="D13e-timelines-take-a-step-only-from-firm-evidence/">D13e</a></td>
+<td>Timelines take a step only from firm evidence</td>
+<td>Accepted — amends D13; extended by D49d (status as dated milestones)</td>
+</tr>
+<tr>
+<td><a href="D13f-staleness-rules-as-built/">D13f</a></td>
+<td>Staleness rules as built</td>
+<td>Accepted — implements D13; extended by D48 (expectations, and freshness by status)</td>
+</tr>
+<tr>
+<td><a href="D18-two-timelines/">D18</a></td>
+<td>Two timelines</td>
+<td>Accepted — clarified by D18d (staleness counts from the source date) — amended by D52 (a partial date compares as the span it names; a value can end)</td>
+</tr>
+<tr>
+<td><a href="D31i-a-name-is-only-split-where-the-source-says-how/">D31i</a></td>
+<td>A name is only split where the source's own convention says how</td>
+<td>Accepted — extended by D35 (storing a split is not comparing with one)</td>
+</tr>
+<tr>
+<td><a href="D33b-pack-completeness-is-checked-at-review/">D33b</a></td>
+<td>Pack completeness is checked at review, over the whole changeset</td>
+<td>Accepted — amends D13b</td>
+</tr>
+<tr>
+<td><a href="D46-a-channels-playbook-belongs-to-the-pack/">D46</a></td>
+<td>A channel's playbook belongs to the pack, and may apply only somewhere</td>
+<td>Accepted — amended by D55 (what runs learn about a channel is kept with it, after the pack's playbook)</td>
+</tr>
+<tr>
+<td><a href="D48-a-pack-says-what-every-entity-should-have/">D48</a></td>
+<td>A pack says what every entity of a type should have</td>
+<td>Accepted — extends D13f (staleness rules) with expectations; the same selection of built-in rules, not an expression language (D13b); extended by D49d (<code>status_dated</code>)</td>
+</tr>
+<tr>
+<td><a href="D50b-a-pack-ships-named-questions/">D50b</a></td>
+<td>A pack ships named questions; a graph may save its own</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D68-a-graph-records-its-packs-and-what-it-is-about/">D68</a></td>
+<td>A graph records the packs it is built on, and what it is about</td>
+<td>Accepted — amends D54 (where the title comes from), D47e (what a dataset pins) and D65 (which packs load); amended by D68b (a dataset is checked with the packs it pins)</td>
+</tr>
+<tr>
+<td><a href="D68b-a-new-pack-starts-from-a-working-one/">D68b</a></td>
+<td>A new pack starts from a working one, beside the packs kg ships</td>
+<td>Accepted — amends D65 (a project's <code>packs/</code> adds to the shipped packs); amended by D68d (what <code>kg schema test</code> loads)</td>
+</tr>
+<tr>
+<td><a href="D68d-schema-test-checks-a-projects-own-packs/">D68d</a></td>
+<td><code>kg schema test</code> checks a project's own packs, with what they import</td>
+<td>Accepted — amends D68b (what <code>kg schema test</code> loads once a project has its own packs)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="identity">Identity<a class="headerlink" href="#identity" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Decision</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="D11b-the-resolver-as-built/">D11b</a></td>
+<td>The resolver as built</td>
+<td>Accepted — amended by D32f (a value most of a type shares is not evidence) and D53 (separators: a different place counts against a match) — amends D11; amended by D56 (an exact name is an alias match even when stripping empties it)</td>
+</tr>
+<tr>
+<td><a href="D13g-hard-rule-5-creation-runs-the-resolver/">D13g</a></td>
+<td>Hard rule 5, as built: creating an entity runs the resolver</td>
+<td>Accepted — amended by D53 (a named rejection is recorded as a not-same) — amends D13b (rule 5) and D10</td>
+</tr>
+<tr>
+<td><a href="D20-merge-entities-a-b-stages-a-same-as-record-always-confirmed/">D20</a></td>
+<td><code>merge-entities A B</code> stages a same-as record; always confirmed; undoable</td>
+<td>Accepted — amended by D20b and D20c</td>
+</tr>
+<tr>
+<td><a href="D20b-entity-merges-wait-and-reads-follow-them/">D20b</a></td>
+<td>Entity merges wait for a human; afterwards every read follows them</td>
+<td>Accepted — amends D20</td>
+</tr>
+<tr>
+<td><a href="D20c-a-merged-name-becomes-an-alias/">D20c</a></td>
+<td>A merged-away entity's name becomes an alias</td>
+<td>Accepted — amends D20b</td>
+</tr>
+<tr>
+<td><a href="D21-duplicates-are-hunted-not-just-fixed-when-noticed/">D21</a></td>
+<td>Duplicates are hunted, not just fixed when noticed</td>
+<td>Accepted — implemented by D21b</td>
+</tr>
+<tr>
+<td><a href="D21b-duplicates-as-built/">D21b</a></td>
+<td>Duplicates as built</td>
+<td>Accepted — amended by D53 (a rejection named at creation is kept) — implements D21</td>
+</tr>
+<tr>
+<td><a href="D31g-an-importer-defers-what-it-cannot-decide/">D31g</a></td>
+<td>An importer defers what it cannot decide, and a person's answer closes it</td>
+<td>Accepted — extends D22</td>
+</tr>
+<tr>
+<td><a href="D31j-a-name-we-matched-by-is-an-alias-not-a-rival-name/">D31j</a></td>
+<td>A name an import matched by is an alias, not a rival for the primary name</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D32f-a-value-most-of-a-type-shares-is-not-evidence/">D32f</a></td>
+<td>A value most of a type shares is not evidence that two records match</td>
+<td>Accepted — amends D11b</td>
+</tr>
+<tr>
+<td><a href="D34b-a-new-entity-from-a-document-carries-only-its-name/">D34b</a></td>
+<td>An entity proposed from a document carries only its name</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D35-a-name-is-split-to-compare-it-never-to-store-it/">D35</a></td>
+<td>A name is split to compare it, never to store it</td>
+<td>Accepted — completes D10; extends D31i rather than reopening it</td>
+</tr>
+<tr>
+<td><a href="D36b-two-names-numbered-differently-are-two-things/">D36b</a></td>
+<td>Two names numbered differently are two things</td>
+<td>Accepted — extends D11b</td>
+</tr>
+<tr>
+<td><a href="D37b-a-shared-registered-office-is-not-a-relationship/">D37b</a></td>
+<td>A shared registered office is not a relationship</td>
+<td>Accepted — applies D32f to a new field</td>
+</tr>
+<tr>
+<td><a href="D53-identity-decisions-are-kept-and-place-counts-against-a-match/">D53</a></td>
+<td>A rejection named at creation is kept, a different place counts against a match, and a renamed candidate is pointed out</td>
+<td>Accepted — amends D11b, D13g and D21b</td>
+</tr>
+<tr>
+<td><a href="D67e-a-subset-name-is-not-a-proposal-on-its-own/">D67e</a></td>
+<td>A subset name is not a proposal on its own</td>
+<td>Accepted — amends D11b and D53</td>
+</tr>
+</tbody>
+</table>
+<h2 id="evidence">Evidence<a class="headerlink" href="#evidence" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Decision</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="D15-source-and-event-are-separate/">D15</a></td>
+<td>Source and event are separate</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D15b-a-source-s-text-snapshot-backfills/">D15b</a></td>
+<td>A source's text snapshot backfills</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D25a-bulk-machine-readable-records-get-one-event-per-batch-not-pe/">D25a</a></td>
+<td>Bulk machine-readable records get one event per batch, not per row</td>
+<td>Accepted — clarified by D31c (a batch is a record: a CSV row, an API object) and by D35c (a member's line in a division list is itself a record)</td>
+</tr>
+<tr>
+<td><a href="D31c-a-machine-readable-source-is-snapshotted-canonically/">D31c</a></td>
+<td>A machine-readable source is snapshotted canonically, and a record quotes itself</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D32b-a-status-read-off-a-forecast-is-a-forecast/">D32b</a></td>
+<td>A status read off a forecast is itself a forecast</td>
+<td>Accepted — amends D31e</td>
+</tr>
+<tr>
+<td><a href="D34c-a-second-page-from-one-publisher-changes-nothing/">D34c</a></td>
+<td>A second page from one publisher is not a second source</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D39-fetching-is-off-until-the-user-says-otherwise/">D39</a></td>
+<td>Fetching is off until the user says otherwise, and there is one gate</td>
+<td>Accepted — amended by D55 (<code>fetch: record</code>: fetching only while a research run is recorded)</td>
+</tr>
+<tr>
+<td><a href="D39b-a-fetch-gives-you-a-page-not-an-article/">D39b</a></td>
+<td>A fetch gives you a page, not an article</td>
+<td>Accepted — amended by D58 (a PDF is read for its text layer; a scanned one is refused)</td>
+</tr>
+<tr>
+<td><a href="D41-every-reading-of-a-source-is-kept/">D41</a></td>
+<td>Every reading of a source is kept, and an event is bound to the one it was checked against</td>
+<td>Accepted — completes D15</td>
+</tr>
+<tr>
+<td><a href="D41b-the-graph-can-be-asked-to-prove-itself/">D41b</a></td>
+<td>The graph can be asked to prove itself</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D42-a-quote-has-to-point-at-a-passage/">D42</a></td>
+<td>A quote has to point at a passage</td>
+<td>Accepted — strengthens hard rule 6</td>
+</tr>
+<tr>
+<td><a href="D44c-a-value-its-quote-does-not-contain-is-flagged/">D44c</a></td>
+<td>A value its own quote does not contain is flagged, not refused</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D45b-coverage-is-a-cited-count/">D45b</a></td>
+<td>Coverage: "the set is N" is a cited statement</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D47d-page-texts-travel-only-for-official-and-open-sources/">D47d</a></td>
+<td>Page texts travel only for official and open sources; one not shared is "not held here", not missing</td>
+<td>Accepted — implements D47 (its open question on captures)</td>
+</tr>
+<tr>
+<td><a href="D47f-a-row-can-be-kept-local/">D47f</a></td>
+<td>A row can be kept local, and a private term stops an export</td>
+<td>Accepted — extends D45c (local-only channels) to graph rows</td>
+</tr>
+<tr>
+<td><a href="D49b-support-is-sorted-by-rules-then-a-checker/">D49b</a></td>
+<td>Whether a quote supports its value is sorted by rules, then a checker, and never merges</td>
+<td>Accepted — amended by D49g (a value an authority's page shows as it stands is dated by its reading)</td>
+</tr>
+<tr>
+<td><a href="D49g-a-value-an-authoritys-page-shows-as-it-stands-is-dated-by-its-reading/">D49g</a></td>
+<td>A value an authority's page shows as it stands is dated by its reading</td>
+<td>Accepted — amends D49b</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reading">Reading<a class="headerlink" href="#reading" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Decision</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="D14-brief-layout/">D14</a></td>
+<td>Brief layout</td>
+<td>Accepted — amended by D14d, D14e and D14f</td>
+</tr>
+<tr>
+<td><a href="D14a-open-questions-are-first-class/">D14a</a></td>
+<td>Open questions are first-class</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D14b-compiled-truth-is-versioned-staged-like-any-other-write/">D14b</a></td>
+<td>Compiled truth is versioned, staged like any other write</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D14c-deferred-items-have-a-lifecycle/">D14c</a></td>
+<td>Deferred items have a lifecycle</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D14d-entity-pages-render-in-the-pack-s-declared-property-order/">D14d</a></td>
+<td>Entity pages render in the pack's declared property order</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D14e-required-but-missing-means-never-stored/">D14e</a></td>
+<td>"Required but missing" means never stored</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D14f-the-brief-compact-by-default-attention-only/">D14f</a></td>
+<td>The brief: compact by default, attention only</td>
+<td>Accepted — amends D14</td>
+</tr>
+<tr>
+<td><a href="D14g-notes-are-staged-and-closed-by-new-rows/">D14g</a></td>
+<td>Notes are staged, and closed by new rows</td>
+<td>Accepted — implements D14a, D14b, D14c</td>
+</tr>
+<tr>
+<td><a href="D14h-what-needs-verifying/">D14h</a></td>
+<td>What needs verifying</td>
+<td>Accepted — implements D14</td>
+</tr>
+<tr>
+<td><a href="D23-both-research-modes-are-first-class-deep-one-entity-and-wide/">D23</a></td>
+<td>Both research modes are first-class: deep (one entity) and wide (a field or set)</td>
+<td>Accepted — implemented by D23b</td>
+</tr>
+<tr>
+<td><a href="D23b-wide-mode-as-built/">D23b</a></td>
+<td>Wide mode as built</td>
+<td>Accepted — amended by D32d (what is true of the set is not a ranking) — implements D23</td>
+</tr>
+<tr>
+<td><a href="D31h-an-edge-with-nothing-confirmed-still-shows-its-name/">D31h</a></td>
+<td>An edge with nothing confirmed still shows its name</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D32c-thin-sourcing-is-one-fact-about-an-entity/">D32c</a></td>
+<td>Thin sourcing is one fact about an entity, not one per property</td>
+<td>Accepted — amends D14</td>
+</tr>
+<tr>
+<td><a href="D32d-what-is-true-of-a-whole-set-is-not-a-ranking/">D32d</a></td>
+<td>What is true of a whole set is not a reason to rank within it</td>
+<td>Accepted — amends D23b</td>
+</tr>
+<tr>
+<td><a href="D32e-identical-forecasts-print-once/">D32e</a></td>
+<td>Identical forecasts print once</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D33c-review-groups-by-entity-and-asks-once-per-change/">D33c</a></td>
+<td>Review groups by entity, counts evidence, and asks once per change</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D33f-stale-says-the-source-is-old/">D33f</a></td>
+<td>"Stale" says the source is old, not that you neglected it</td>
+<td>Accepted — clarifies D18d</td>
+</tr>
+<tr>
+<td><a href="D35d-a-value-we-worked-out-says-so-on-the-page/">D35d</a></td>
+<td>A value we worked out says so on the page</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D38b-a-name-is-cut-when-it-labels-somebody-elses-line/">D38b</a></td>
+<td>A name is cut when it labels somebody else's line</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D40-a-path-is-as-strong-as-its-weakest-hop/">D40</a></td>
+<td>A path is a chain of claims, and it is as strong as its weakest hop</td>
+<td>Accepted — supersedes D27b</td>
+</tr>
+<tr>
+<td><a href="D40b-a-path-walks-what-the-graph-currently-believes/">D40b</a></td>
+<td>A path walks what the graph currently believes</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D40c-no-path-is-an-answer/">D40c</a></td>
+<td>"No path" is an answer, and it says how hard it looked</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D40d-a-path-through-a-crowded-node-is-not-a-connection/">D40d</a></td>
+<td>A path through a crowded node is shared participation, not a connection</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D44b-kg-trace-is-the-audit-view/">D44b</a></td>
+<td><code>kg trace</code> is the audit view</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D45-a-scope-is-a-population-with-written-rules/">D45</a></td>
+<td>A scope is a population with written rules</td>
+<td>Accepted — amended by D47l (a shared scope's definition is a dataset file)</td>
+</tr>
+<tr>
+<td><a href="D45c-channels-sweeps-and-candidates/">D45c</a></td>
+<td>Channels, sweeps and candidates: where we looked, and what it pointed at</td>
+<td>Accepted — amended by D47m (the sweep log belongs to a changeset and travels in its bundle) D57 (a scope's own rule selects its channels) and D59 (an outside list is a channel, and how much of it is held is counted), and D64 (a finder may exclude a candidate by a rule the scope declares)</td>
+</tr>
+<tr>
+<td><a href="D47o-a-reader-is-told-what-a-writer-had-not-seen/">D47o</a></td>
+<td>A reader is told what a writer had not seen</td>
+<td>Accepted — implements D47 (part 4); extends D14b (compiled truth) and D47i (staleness)</td>
+</tr>
+<tr>
+<td><a href="D48b-kg-gaps-reports-a-whole-set-by-rule/">D48b</a></td>
+<td><code>kg gaps</code> reports a whole set by rule, with peers and coverage</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D50-what-we-believe-is-a-table-read-with-read-only-sql/">D50</a></td>
+<td>What we believe is a table, read with read-only SQL</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D50c-related-to-x-is-computed-never-stored/">D50c</a></td>
+<td>"Related to X" is computed from current relations, and never stored</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D64c-a-reader-reads-as-a-persons-browser-would-and-no-further/">D64c</a></td>
+<td>A reader reads as a person's browser would, and no further</td>
+<td>Accepted — amends D64b, extends D39 and D55</td>
+</tr>
+</tbody>
+</table>
+<h2 id="surfaces">Surfaces<a class="headerlink" href="#surfaces" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Decision</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="D16-kg-check-takes-structured-mentions-from-the-agent-and-is-oth/">D16</a></td>
+<td><code>kg check</code> takes structured mentions from the agent, and is otherwise deterministic</td>
+<td>Accepted — completed by D34 (the verdicts, and the order they run in); amended by D56 (<code>--report</code> checks a research run's report, still without a model)</td>
+</tr>
+<tr>
+<td><a href="D17-mcp-mapping/">D17</a></td>
+<td>MCP mapping</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D17b-the-mcp-sdk-is-a-core-dependency-on-v2/">D17b</a></td>
+<td>The MCP SDK is a core dependency, on v2</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D28-skill-md-is-updated-in-the-slice-that-changes-it-and-documen/">D28</a></td>
+<td><code>SKILL.md</code> is updated in the slice that changes it and documents only commands that exist</td>
+<td>Accepted — amended by D71 (its options are read from the CLI)</td>
+</tr>
+<tr>
+<td><a href="D34-check-as-built/">D34</a></td>
+<td><code>kg check</code> as built: seven verdicts, and the quote first</td>
+<td>Accepted — completes D16; amended by D56 (<code>kg check --report</code>)</td>
+</tr>
+<tr>
+<td><a href="D45d-the-sweep-plan-is-runner-neutral/">D45d</a></td>
+<td>The sweep plan is data, for whatever does the research</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D46b-the-brief-is-the-prompt-generated/">D46b</a></td>
+<td>The brief is the prompt, generated</td>
+<td>Accepted — amended by D55 (without <code>--channel</code>, one prompt for a research run over the scope; nothing local in any brief)</td>
+</tr>
+<tr>
+<td><a href="D47n-a-lease-is-local-until-there-is-a-server/">D47n</a></td>
+<td>A claim on a channel is local until there is a server to hold it</td>
+<td>Accepted — implements D47 (part 4); leases across people are held by the hosted peer (D51c)</td>
+</tr>
+<tr>
+<td><a href="D47p-kg-log-says-who-contributed-what/">D47p</a></td>
+<td><code>kg log</code> says who contributed what, and where</td>
+<td>Accepted — implements D47 (part 4)</td>
+</tr>
+<tr>
+<td><a href="D49-a-sets-gaps-become-research-tasks/">D49</a></td>
+<td>A set's gaps become research tasks, and what comes back is one batch</td>
+<td>Accepted — amended by D55 (a research run's searches are logged as a refresh's are; tasks also carry a plain question) and D56 (a confirmed gap is held back too)</td>
+</tr>
+<tr>
+<td><a href="D49c-the-review-queue-decides-one-proposal-at-a-time-or-by-filter/">D49c</a></td>
+<td>The review queue decides one proposal at a time, or many by filter</td>
+<td>Accepted — amended by D49f (the page shows each quote in its capture, both support reasons, a header per entity, and an agent's advice)</td>
+</tr>
+<tr>
+<td><a href="D49f-the-review-page-shows-each-quote-in-its-capture-and-an-agents-advice/">D49f</a></td>
+<td>The review page shows each quote in its capture, and an agent's advice beside it</td>
+<td>Accepted — amends D49c</td>
+</tr>
+<tr>
+<td><a href="D51-a-hosted-server-is-a-peer-over-http/">D51</a></td>
+<td>A hosted server is a peer, serving the same tools over HTTP</td>
+<td>Accepted — implements D47 (part 9); amends D2</td>
+</tr>
+<tr>
+<td><a href="D51b-github-sign-in-and-the-token-is-the-identity/">D51b</a></td>
+<td>People sign in with GitHub, and the token is the identity</td>
+<td>Accepted — verifies D47b's declared owner on a hosted peer</td>
+</tr>
+<tr>
+<td><a href="D51e-datasette-at-data-behind-the-same-sign-in/">D51e</a></td>
+<td>A peer shows what it holds in Datasette, at /data, behind the same sign-in</td>
+<td>Accepted — amended by D54 (a front page, readable views, ids as links) — extends D51 and D50</td>
+</tr>
+<tr>
+<td><a href="D54-the-data-pages-say-what-they-show/">D54</a></td>
+<td>The data pages say what they show: a front page, readable views, ids as links, one page per entity</td>
+<td>Accepted — amends D51e and D50</td>
+</tr>
+<tr>
+<td><a href="D55-a-research-run-starts-from-one-prompt-and-leaves-what-it-learnt/">D55</a></td>
+<td>A research run starts from one prompt and leaves what it learnt for the next</td>
+<td>Accepted — amends D46, D46b, D46c, D49 and D39; amended by D56 (a report is checked before it is recorded, and every URL it cites is accounted for) and D60 (the prompt asks what the run used)</td>
+</tr>
+<tr>
+<td><a href="D56-a-report-is-checked-before-it-is-recorded-and-every-url-accounted-for/">D56</a></td>
+<td>A report is checked before it is recorded, and every URL it cites is accounted for</td>
+<td>Accepted — amends D55, D49, D16, D34 and D11b</td>
+</tr>
+<tr>
+<td><a href="D57-scottish-planning-from-the-councils-own-pages-and-a-public-site/">D57</a></td>
+<td>Scottish planning is read from the councils' own pages, never who wrote in, and a scope can be published as a public site</td>
+<td>Accepted — amends D36c, D47 and D45c; amended by D58 (a page read recently is not read again; PlanIt places each application) and D59 (region is derived from the council by the pack's place list), and D62 (an elected representative is named for what they did in office; the site's titled-person check steps over the office holders it holds), and D64 (one planning importer reads every nation's portals and casework; <code>scottish-planning</code> is its old name), and D57b (an application with no known status is open for comment while its deadline lasts)</td>
+</tr>
+<tr>
+<td><a href="D57b-an-application-with-no-known-status-is-open-while-its-deadline-lasts/">D57b</a></td>
+<td>An application with no known status is open while its deadline lasts</td>
+<td>Accepted — amends D57</td>
+</tr>
+<tr>
+<td><a href="D58-read-a-page-once-place-each-site-and-quote-what-the-developer-says/">D58</a></td>
+<td>Read a page once, place each site on a map, and quote what the developer says it will build</td>
+<td>Accepted — amends D57 and D39b; amended by D63 (one polite reader, <code>Visit.read</code>, for every web importer) and D64 (an application's own easting and northing places it too)</td>
+</tr>
+<tr>
+<td><a href="D59-an-outside-list-is-a-channel-and-how-much-of-it-we-hold-is-a-count/">D59</a></td>
+<td>An outside list is a channel, and how much of it we hold is a count</td>
+<td>Accepted — amends D45c and D57; amended by D64 (England's and Wales's councils and postcodes are in the place lists)</td>
+</tr>
+<tr>
+<td><a href="D60-a-runs-usage-is-disclosed-by-whoever-ran-it-and-its-footprint-is-a-cited-range/">D60</a></td>
+<td>A run's usage is disclosed by whoever ran it, and its footprint is a cited range</td>
+<td>Accepted — amends D55 and D47e</td>
+</tr>
+<tr>
+<td><a href="D62-an-elected-representative-is-named-for-what-they-did-in-office/">D62</a></td>
+<td>An elected representative is named for what they did in office, from the official record; nobody else is</td>
+<td>Accepted — amends D57</td>
+</tr>
+<tr>
+<td><a href="D64-one-planning-importer-reads-every-portal-and-casework-service-and-a-search-finds-candidates/">D64</a></td>
+<td>One planning importer reads every portal product and casework service, and a search finds applications as candidates</td>
+<td>Accepted — amends D57, D58, D59 and D45c</td>
+</tr>
+<tr>
+<td><a href="D66-the-data-products-publish-nothing-kept-local-and-a-site-tells-what-its-scope-holds/">D66</a></td>
+<td>The data products publish nothing kept local, and a site tells what its scope holds</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D66e-a-site-links-a-source-as-written-and-an-application-to-its-site/">D66e</a></td>
+<td>A site links a source as it was written, and an application to its site</td>
+<td>Accepted — extends D66</td>
+</tr>
+<tr>
+<td><a href="D66f-a-site-is-sectioned-as-its-pack-says-each-section-speaking-of-its-own-government/">D66f</a></td>
+<td>A site is sectioned as its pack says, each section speaking of its own government</td>
+<td>Accepted — extends D64 and D66</td>
+</tr>
+<tr>
+<td><a href="D66g-a-site-shows-forecasts-who-accepted-each-value-and-where-to-send-a-correction/">D66g</a></td>
+<td>A site shows forecasts, who accepted each value, and where to send a correction</td>
+<td>Accepted — extends D57, D58 and D66</td>
+</tr>
+<tr>
+<td><a href="D66h-a-value-partly-kept-local-is-shown-as-its-public-claims-say-it/">D66h</a></td>
+<td>A value partly kept local is shown as its public claims say it</td>
+<td>Accepted — extends D66</td>
+</tr>
+<tr>
+<td><a href="D66i-a-site-no-application-places-is-pinned-by-its-own-status/">D66i</a></td>
+<td>A site no application places is pinned by its own status</td>
+<td>Accepted — amends D58 and D66</td>
+</tr>
+<tr>
+<td><a href="D67-a-brief-names-what-kg-accepts-and-a-property-named-for-a-relation-is-that-relation/">D67</a></td>
+<td>A brief names what kg accepts, and a property named for a relation is that relation</td>
+<td>Accepted — amends D46b</td>
+</tr>
+<tr>
+<td><a href="D67b-a-later-report-settles-an-open-candidate/">D67b</a></td>
+<td>A later report settles an open candidate</td>
+<td>Accepted — amends D45c and D59</td>
+</tr>
+<tr>
+<td><a href="D67c-an-outside-list-is-imported-matched-and-compared/">D67c</a></td>
+<td>An outside list is imported from a file, matched, and compared</td>
+<td>Accepted — extends D59</td>
+</tr>
+<tr>
+<td><a href="D67d-a-channels-brief-carries-only-the-decisions-that-bear-on-it/">D67d</a></td>
+<td>A channel's brief carries only the decisions that bear on it</td>
+<td>Accepted — amends D46b</td>
+</tr>
+<tr>
+<td><a href="D68c-the-front-page-is-the-home-page-and-the-database-page-lists-tables/">D68c</a></td>
+<td>The front page is <code>/</code>, grouped by pack; the database page is its tables</td>
+<td>Accepted — amends D54 (where the front page is shown, and how it is laid out)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="build">Build<a class="headerlink" href="#build" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Decision</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="D22-importers-are-packs-of-code-not-engine-features/">D22</a></td>
+<td>Importers are packs of code, not engine features</td>
+<td>Accepted — extended by D31g (what an importer defers), D31 (batches are atomic) and D33e (what it reports instead of asking)</td>
+</tr>
+<tr>
+<td><a href="D25-the-politician-pack-is-split-in-two/">D25</a></td>
+<td>The politician pack is split in two</td>
+<td>Superseded in part by D25b (politicians now run through every slice); Popolo stays parked</td>
+</tr>
+<tr>
+<td><a href="D25b-both-packs-run-through-every-slice/">D25b</a></td>
+<td>Both packs run through every slice</td>
+<td>Accepted — supersedes the postponement in D25</td>
+</tr>
+<tr>
+<td><a href="D26-repo-layout-install-and-test-strategy/">D26</a></td>
+<td>Repo layout, install and test strategy</td>
+<td>Accepted — amended by D26b–D26f; amended by D69 (the config is <code>~/.analects/analects.yaml</code>)</td>
+</tr>
+<tr>
+<td><a href="D26b-the-skill-is-guarded-by-a-drift-test/">D26b</a></td>
+<td>The skill is guarded by a drift test</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D26c-a-golden-session-is-not-enough-on-its-own/">D26c</a></td>
+<td>A golden session is not enough on its own</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D26d-a-golden-session-pins-its-own-date/">D26d</a></td>
+<td>A golden session pins its own date</td>
+<td>Accepted — amended by D26f (the clock is pinned too)</td>
+</tr>
+<tr>
+<td><a href="D26e-golden-runners-must-open-their-read-connection-after-the-wri/">D26e</a></td>
+<td>Golden runners must open their read connection after the writes</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D26f-golden-sessions-pin-the-clock-too/">D26f</a></td>
+<td>Golden sessions pin the clock, not just the read date</td>
+<td>Accepted — amends D26d; amended by D26g</td>
+</tr>
+<tr>
+<td><a href="D26g-a-pinned-clock-pins-the-date-too/">D26g</a></td>
+<td>A pinned clock pins the date too</td>
+<td>Accepted — amends D26f</td>
+</tr>
+<tr>
+<td><a href="D29-test-data-about-people-uses-fictional-people/">D29</a></td>
+<td>~~Test data about people uses fictional people~~</td>
+<td>Superseded by D29b</td>
+</tr>
+<tr>
+<td><a href="D29b-real-people-only-through-real-sources/">D29b</a></td>
+<td>Real people, only through real sources</td>
+<td>Accepted — supersedes D29</td>
+</tr>
+<tr>
+<td><a href="D30-decisions-are-adrs-design-md-is-the-current-design/">D30</a></td>
+<td>Decisions are ADRs; DESIGN.md is the current design</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D33e-an-import-merges-itself-and-says-what-it-skipped/">D33e</a></td>
+<td>An import merges itself, and reports what a stricter policy would have asked</td>
+<td>Accepted — extends D22</td>
+</tr>
+<tr>
+<td><a href="D35b-a-record-may-look-an-entity-up-without-being-allowed-to-cr/">D35b</a></td>
+<td>A record may look an entity up without being allowed to create it</td>
+<td>Accepted — extends D22</td>
+</tr>
+<tr>
+<td><a href="D35c-an-entity-one-record-created-can-be-used-by-the-next/">D35c</a></td>
+<td>An entity one record created can be used by the next</td>
+<td>Accepted — extends D22; clarifies D25a</td>
+</tr>
+<tr>
+<td><a href="D43-a-demo-is-an-investigation-run-through-the-real-cli/">D43</a></td>
+<td>A demo is an investigation, run through the real CLI, and tested</td>
+<td>Accepted — amended by D65 (the demos are <code>examples/</code>, one investigation per data product)</td>
+</tr>
+<tr>
+<td><a href="D47i-verify-is-the-ci-gate/">D47i</a></td>
+<td><code>kg bundle verify</code> is the gate a contribution passes before a person looks</td>
+<td>Accepted — implements D47 (part 3); amended by D65 (CI installs kg from the public code, <code>KG_SOURCE</code>)</td>
+</tr>
+<tr>
+<td><a href="D63-one-polite-reader-for-every-web-importer-and-current-values-from-the-engine/">D63</a></td>
+<td>One polite reader for every web importer, and current values from the engine</td>
+<td>Accepted — amends D58 and D61</td>
+</tr>
+<tr>
+<td><a href="D65-kg-is-published-as-an-installable-tool-with-public-docs-and-nothing-private/">D65</a></td>
+<td>kg is published as an installable tool with public docs, and nothing private goes with it</td>
+<td>Accepted — amends D43 (the demos are examples) and D47i (a dataset's CI installs kg from the public code); amended by D69 (kg is renamed Analects) D70 (it is published to PyPI from a GitHub release) and D71 (the public repository is named)</td>
+</tr>
+<tr>
+<td><a href="D69-kg-is-renamed-analects-and-the-old-names-keep-working/">D69</a></td>
+<td>kg is renamed Analects, and the old names keep working</td>
+<td>Accepted — amends D26 (where the config lives) and D65 (the package, the command and the layout)</td>
+</tr>
+<tr>
+<td><a href="D70-a-github-release-publishes-analects-to-pypi-by-trusted-publishing/">D70</a></td>
+<td>A GitHub release publishes analects to PyPI by trusted publishing</td>
+<td>Accepted — amends D65 (how the tool is installed)</td>
+</tr>
+<tr>
+<td><a href="D71-before-the-public-repository-the-agent-surface-is-read-from-the-cli-and-fixtures-keep-only-what-is-read/">D71</a></td>
+<td>Before the public repository: the agent surface is read from the CLI, and fixtures keep only what is read</td>
+<td>Accepted — amends D28 (what <code>help --agent</code> lists)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="findings">Findings<a class="headerlink" href="#findings" title="Permanent link">&para;</a></h2>
+<p>Decisions forced by one real source rather than by the engine. Each pack's
+<code>FINDINGS.md</code> summarises the ones about its sources.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Decision</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="D36-a-register-with-no-category-for-the-thing-you-are-looking/">D36</a></td>
+<td>A register with no category for the thing you are looking for is still the best evidence about it</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D36c-the-national-planning-dataset-cannot-answer-this-question/">D36c</a></td>
+<td>The national planning dataset cannot answer this question, so we do not pretend it can</td>
+<td>Accepted — replaces the <code>uk-planning</code> bullet in the slice-9 plan; amended by D57 (Scottish applications are read from the councils' own portals)</td>
+</tr>
+<tr>
+<td><a href="D37-the-company-register-is-what-turns-a-name-into-a-node/">D37</a></td>
+<td>The company register is what turns a name into a node</td>
+<td>Accepted — amended by D61 (the API now reads who controls each company; individuals are counted, never named)</td>
+</tr>
+<tr>
+<td><a href="D38-an-utterance-is-not-always-a-statement/">D38</a></td>
+<td>An utterance is not always a statement, and a skip is reported</td>
+<td>Accepted — extends D22</td>
+</tr>
+<tr>
+<td><a href="D38c-two-offices-in-one-department-are-told-apart-by-the-sourc/">D38c</a></td>
+<td>Two offices in one department are told apart by the source's own id</td>
+<td>Accepted — closes a slice-8 gap</td>
+</tr>
+<tr>
+<td><a href="D39c-an-aggregators-citation-is-parked-not-dropped/">D39c</a></td>
+<td>An aggregator's citation is parked, not dropped</td>
+<td>Accepted — closes the slice-5 gap</td>
+</tr>
+<tr>
+<td><a href="D40e-the-register-is-imported-first/">D40e</a></td>
+<td>The register is imported first</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D61-who-is-behind-a-company-is-its-chain-of-controlling-companies/">D61</a></td>
+<td>Who is behind a company is its chain of controlling companies, from the register; people are counted, never named</td>
+<td>Accepted — amends D37; amended by D63 (the company pages read what the graph believes, as of the day the site is built)</td>
+</tr>
+<tr>
+<td><a href="D62b-holyrood-publishes-every-vote-a-council-only-its-minute/">D62b</a></td>
+<td>Holyrood publishes every member's vote as data; a council publishes its committee's vote only in a minute</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D64b-england-and-wales-planning-is-a-handful-of-portal-products-and-three-casework-services/">D64b</a></td>
+<td>England and Wales publish planning on a handful of portal products, and their casework on three services</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D66b-placing-scotland-council-lists-and-the-us-product-what-the-sources-gave/">D66b</a></td>
+<td>Placing Scotland, the councils' own lists, and the US product: what the sources gave</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D66c-an-answer-to-a-screening-or-scoping-request-grants-nothing/">D66c</a></td>
+<td>An answer to a screening or scoping request grants nothing</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><a href="D66d-a-council-pages-withdrawals-decision-dates-and-neighbour-consultations/">D66d</a></td>
+<td>A withdrawn application is withdrawn, a decision is dated by its decided date, and a neighbour's consultation names no authority</td>
+<td>Accepted — extends D66c</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "search.suggest", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
